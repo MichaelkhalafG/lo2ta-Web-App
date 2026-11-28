@@ -86,11 +86,11 @@ return [
         ],
         'published' => [
             'subject' => 'Your unit :reference is published',
-            'body' => 'Your unit is on Lokta with the code :reference. Interested buyers contact us, and we come back to you.',
+            'body' => 'Your unit is on Lokta with the code :reference. When a buyer is interested, they contact us and we get back to you.',
         ],
         'published_verified' => [
             'subject' => 'Your unit :reference is published as verified',
-            'body' => 'Your unit is on Lokta with the code :reference and the "verified" mark, after we reviewed its documents. Interested buyers contact us, and we come back to you.',
+            'body' => 'Your unit is on Lokta with the code :reference and the "verified" mark, after we reviewed its documents. When a buyer is interested, they contact us and we get back to you.',
         ],
         'verified' => [
             'subject' => 'Your unit :reference is now verified',

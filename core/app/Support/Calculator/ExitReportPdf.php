@@ -32,6 +32,43 @@ final class ExitReportPdf
      */
     public function generate(Unit $unit, string $kind, string $locale): ?ExitReport
     {
+        $built = $this->build($unit, $kind, $locale);
+        if ($built === null) {
+            return null;
+        }
+        [$html, $results, $bandText] = $built;
+
+        $path = UploadService::randomName('exit-reports', 'pdf');
+        Storage::disk(UploadService::PRIVATE_DISK)->put($path, self::render($html, $locale, $bandText));
+
+        return $unit->exitReports()->create([
+            'kind' => $kind,
+            'locale' => $locale,
+            'inputs' => $results['inputs'],
+            'settings_snapshot' => $results['settings'],
+            'results' => $results,
+            'pdf_path' => $path,
+            'generated_at' => now(),
+        ]);
+    }
+
+    /**
+     * The report's HTML before it becomes a PDF (the wording checks of part 8.2 read it); null while the unit has no
+     * figures yet.
+     *
+     * @param  'declared'|'verified'  $kind
+     */
+    public function html(Unit $unit, string $kind, string $locale): ?string
+    {
+        return $this->build($unit, $kind, $locale)[0] ?? null;
+    }
+
+    /**
+     * @param  'declared'|'verified'  $kind
+     * @return array{0: string, 1: array<string, mixed>, 2: string|null}|null the HTML, the results, the band's text
+     */
+    private function build(Unit $unit, string $kind, string $locale): ?array
+    {
         $results = $this->calculator->forUnit($unit);
         if ($results === null) {
             return null;
@@ -60,18 +97,7 @@ final class ExitReportPdf
             'date' => now()->format('Y-m-d'),
         ])->render();
 
-        $path = UploadService::randomName('exit-reports', 'pdf');
-        Storage::disk(UploadService::PRIVATE_DISK)->put($path, self::render($html, $locale, $band !== null ? $label($band) : null));
-
-        return $unit->exitReports()->create([
-            'kind' => $kind,
-            'locale' => $locale,
-            'inputs' => $results['inputs'],
-            'settings_snapshot' => $results['settings'],
-            'results' => $results,
-            'pdf_path' => $path,
-            'generated_at' => now(),
-        ]);
+        return [$html, $results, $band !== null ? $label($band) : null];
     }
 
     /**

@@ -881,6 +881,16 @@ Michael's answers (2026-11-28): all A.
 | D118 | Our crawler in the repository (`scripts/seo/crawl.mjs`): GET only, same origin, paced, one retry, an honest user agent, no cookies. Seeds: both home pages and the sitemaps; follows the links in the server HTML. Per page PASS/FAIL: status, lang and dir, title (60 characters at most, unique), one h1, valid structured data; indexable pages: description (50 to 165 characters), self canonical, the three hreflang links (reciprocal), Open Graph; private pages: noindex; filtered pages: `noindex, follow` and a canonical to the clean page (H2). `--expect-index` fails a noindex public page (after launch, H1) | reused for the live checks in phase 9 (handover 6, 8) | 1 file |
 | D119 | Measuring: local production builds (core on 8061, the site built and started without a host flag), cold cache, one page at a time. Weight and load time by our own headless Chrome script (desktop 1280 unthrottled; mobile 390 with Lighthouse's slow 4G and a 4x slower CPU: LCP, CLS, TBT as long tasks after the first paint); Lighthouse 12 median of 3 per page and form. Scripts and results in the pause folders, outside the repository (handover 5.4) | numbers that compare like with like | none |
 
+**Part 8.2 (2026-11-28; English review, register `docs/ENGLISH_REVIEW_2026-11-28.md`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D120 | The Egyptian market word "over" (a price above what the owner paid) becomes "markup" in every text of ours and in our English of the client's texts (H7); the legal texts keep it and are listed for Eng. Enas (H8). «» quotation marks become "" in English | the site already said "No markup"; English readers do not know "over" | text only |
+| D121 | Site-text changes go into the seed data (`database/data/site_texts*.php`); the seeder only adds rows, so scratch's existing rows got the same English changes by a script that touches a row only while it still holds the old wording. The first production deploy seeds fresh, so no deploy step | the seeder never overwrites a text someone may have edited (K7) | 1 script on scratch |
+| D122 | Exit report: English turns standard Latin ligatures off (they had no text mapping, so "Difference" copied as "Dierence", PLAN 4.4); a lump refund row is "Refund period"; a one-value difference is one value; "EGP 0" and "EGP 50,000" as every amount. The HTML step is a public `html()` so a test reads the wording | found by reading the rendered English PDF | template lines |
+| D123 | Removed what was out of date: the My-account notice saying selling and requests open "in later phases" (both are live) and the unused coming-soon page; the dashboard sidebar's "Built in a later phase." on Features and Settings is now "Not available yet." (both screens are still open, phase 9 report) | staff and users read the screens as they are | 3 files |
+| D124 | The English listing page scrolled sideways by 134 px on phones: the type tabs sit in a fieldset, which browsers keep at least as wide as its content, so the strip grew instead of scrolling; and the tabs' hidden radio inputs were positioned against the page, not the strip, so the strip could not clip them. The fieldset may now shrink (min-width 0) and is the inputs' positioning box (relative) | found by the 8.1 browser run | 1 class |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1350,6 +1360,8 @@ first payment and all client texts) is a contract matter for Michael.
 
 **Phase 8: English, SEO, quality** (plan approved 2026-11-28, section 2.8, H1-H15)
 - [x] 8.1 Baseline and tools: own crawler, page weight, load time on simulated 4G, Lighthouse (2026-11-28, D118-D119)
+- [x] 8.2 English review of the site, dashboard, e-mails and exit report (2026-11-28, D120-D124,
+      `docs/ENGLISH_REVIEW_2026-11-28.md`)
 - [ ] Every page and e-mail complete in English
 - [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
 - [ ] Page weight, images, accessibility pass

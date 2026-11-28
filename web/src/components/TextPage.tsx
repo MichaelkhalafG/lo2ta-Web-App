@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { siteTexts, text } from "@/lib/core";
 import { pageMetadata } from "@/lib/page";
-import { ComingSoon } from "./ComingSoon";
 import { Body, ContentPage } from "./ContentPage";
 
 /**
@@ -68,17 +66,4 @@ export async function TextPage({
       })}
     </ContentPage>
   );
-}
-
-/** Metadata for a page built in a later phase, titled from the navigation labels. */
-export async function laterPageMetadata(navKey: string, path: string, locale: Locale): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: "nav" });
-
-  return pageMetadata(path, locale, t(navKey));
-}
-
-export async function LaterPage({ navKey, label }: { navKey: string; label: string }) {
-  const t = await getTranslations("nav");
-
-  return <ComingSoon title={t(navKey)} label={label} />;
 }

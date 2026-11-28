@@ -70,3 +70,23 @@ it('serves the report only to the unit owner', function () {
     $other = User::factory()->create();
     $this->get("/api/v1/me/units/{$unit->public_id}/exit-report", sellerHeaders($other, '198.51.100.3'))->assertNotFound();
 });
+
+// Part 8.2 English review: a one-value cancellation rate shows one difference, a lump refund is not "(years)", every
+// amount carries the currency, and English turns off Latin ligatures so "Difference" copies as written (PLAN 4.4).
+it('words the English report plainly, with selectable text, and leaves Arabic shaping alone', function () {
+    $unit = completeDraft($this->seller, ['serial' => 125]);
+    $settings = app(Settings::class);
+    expect($settings->get('refund_rule'))->toBe('lump')
+        ->and($settings->get('penalty_min_bp'))->toBe($settings->get('penalty_max_bp'));
+
+    $en = (string) app(ExitReportPdf::class)->html($unit, 'declared', 'en');
+    $text = (string) preg_replace('/\s+/', ' ', html_entity_decode((string) preg_replace('/<[^>]+>/', ' ', $en), ENT_QUOTES));
+    expect($en)->toContain('font-feature-settings: "liga" 0')
+        ->and($text)->toContain('Refund period In one payment')
+        ->and($text)->not->toContain('Refund period (years)')
+        ->and($text)->toContain("Lokta's commission for the seller EGP 0")
+        ->and($text)->not->toMatch('/Difference EGP ([\d,]+) – \1/')
+        ->and($text)->not->toMatch('/[\d,]+ EGP/');
+
+    expect((string) app(ExitReportPdf::class)->html($unit, 'declared', 'ar'))->not->toContain('font-feature-settings');
+});

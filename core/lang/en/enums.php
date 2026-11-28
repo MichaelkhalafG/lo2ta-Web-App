@@ -95,7 +95,7 @@ return [
         'published_verified' => 'Publish as verified',
     ],
     'DeclarationKind' => [
-        'no_over' => 'No over price',
+        'no_over' => 'No markup',
         'owner_not_broker' => 'I am the owner, not a broker',
         'data_matches' => 'The data matches my contract and documents',
         'terms_privacy' => 'I accept the terms and privacy policy',

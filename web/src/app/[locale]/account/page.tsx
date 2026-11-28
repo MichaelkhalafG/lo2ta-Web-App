@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AccountPage } from "@/components/account/AccountPage";
 import { ProfileForm, ResendVerification } from "@/components/account/AccountParts";
-import { Notice } from "@/components/account/Form";
 import { Link } from "@/i18n/navigation";
 import { accountMetadata, requireAccount } from "@/lib/guard";
 import { pageLocale } from "@/lib/page";
@@ -46,7 +45,6 @@ export default async function AccountOverviewPage({ params }: PageProps<"/[local
         </Link>
       </div>
 
-      <Notice tone="info">{t("later")}</Notice>
 
       <section className="flex max-w-xl flex-col gap-5">
         <h2 className="text-h3">{t("details")}</h2>

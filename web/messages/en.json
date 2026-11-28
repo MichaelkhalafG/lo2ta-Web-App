@@ -40,7 +40,6 @@
   },
   "common": {
     "currency": "EGP",
-    "comingSoon": "This page is built in a later phase.",
     "home": "Home"
   },
   "account": {
@@ -117,7 +116,6 @@
       "budgetSet": "Registered. You can change it any time.",
       "budgetNone": "No budget registered yet.",
       "favorites": "Saved units",
-      "later": "Your units for sale and your requests will appear here once selling and unit requests open in later phases.",
       "details": "Your details",
       "save": "Save details",
       "saved": "Your details were saved.",
@@ -323,12 +321,12 @@
     "step3": {
       "title": "Price and installments",
       "intro": "Type the figures as in your contract and payment receipts. The report beside you updates as you type.",
-      "noOver": "No over price, ever: the most you ask is what you paid.",
+      "noOver": "No markup, ever: the most you can ask is what you paid.",
       "contract": "Contract",
       "total": "Total contract price",
       "totalHint": "As written in the developer's contract",
       "paid": "Total paid to date",
-      "paidHint": "Paid cannot be more than the contract price",
+      "paidHint": "The amount paid cannot be more than the contract price",
       "market": "Your estimate for a similar unit today",
       "marketHint": "Your estimate; the team may review it",
       "installments": "Remaining installments",
@@ -478,7 +476,7 @@
     },
     "landing": {
       "metaTitle": "Sell your unit",
-      "metaDescription": "List your installment unit contract on Lokta: 0% commission for the seller, and no over price.",
+      "metaDescription": "List your installment unit contract on Lokta: 0% commission for the seller, and no markup.",
       "title": "Sell your unit",
       "intro": "List your contract for transfer in 6 steps. We review the details and documents and show the unit to serious buyers.",
       "points": {
@@ -487,7 +485,7 @@
           "body": "No commission for the seller. The developer's transfer fee is paid by you directly to the developer."
         },
         "noOver": {
-          "title": "No over price",
+          "title": "No markup",
           "body": "The most you ask is what you actually paid."
         },
         "review": {
@@ -619,7 +617,7 @@
       "sort": "Sort",
       "sorts": {
         "default": "Suggested",
-        "owner_low": "Least to the owner",
+        "owner_low": "Lowest amount to the owner",
         "installment_low": "Lowest installment",
         "newest": "Newest"
       },
@@ -702,7 +700,7 @@
       "toOwner": "Asked by the owner",
       "ownerFrom": "The owner accepts from {amount}",
       "arrears": "of which {amount} goes to the developer to settle arrears",
-      "noOver": "At most what he paid; no over price",
+      "noOver": "At most what the owner paid; no markup",
       "toDeveloper": "Left to the developer",
       "fee": "Lokta fee for the buyer (1%)",
       "feeWhen": "Due only on completion of the transfer",
@@ -841,7 +839,7 @@
       "lateFeesNote": "1% of the overdue installments, settled with them"
     },
     "buyer": {
-      "contract": "Contract price (the old one)",
+      "contract": "Original contract price",
       "contractHint": "The price in the seller's contract, in EGP.",
       "today": "Developer's price today for a similar unit",
       "todayHint": "Approximate: what the developer asks today for the same type of unit.",
@@ -883,7 +881,7 @@
         "refundFixed": "{years, plural, one {Paid back over # year} other {Paid back over # years}}",
         "lateFee": "{rate} of each late installment, charged once",
         "transferFee": "{rate} of the contract price",
-        "transferFeeFixed": "A fixed EGP {amount}",
+        "transferFeeFixed": "A fixed fee of EGP {amount}",
         "discountRate": "{rate} a year, the Central Bank of Egypt's overnight deposit rate",
         "refundLump": "Paid back in one payment",
         "maintenanceMoves": "Moves to the buyer with the transfer. For information; not in the figures.",

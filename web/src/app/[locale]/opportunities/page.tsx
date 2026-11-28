@@ -77,7 +77,7 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
           className="group flex flex-col gap-3 md:flex-row md:flex-wrap md:items-stretch md:gap-0 md:rounded-sm md:border md:border-line-strong"
         >
           {listView ? <input type="hidden" name="view" value="list" /> : null}
-          <fieldset className="flex overflow-x-auto rounded-sm border border-line-strong [scrollbar-width:none] md:order-1 md:rounded-none md:border-0">
+          <fieldset className="relative flex min-w-0 overflow-x-auto rounded-sm border border-line-strong [scrollbar-width:none] md:order-1 md:rounded-none md:border-0">
             <legend className="sr-only">{t("types")}</legend>
             {[undefined, ...TYPES].map((type) => (
               <label

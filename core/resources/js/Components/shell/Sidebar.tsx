@@ -99,7 +99,7 @@ function Item({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
     );
 
     if (later) {
-        const note = t('shell.later_hint', 'تُبنى في مرحلة لاحقة.');
+        const note = t('shell.later_hint', 'غير متاحة بعد.');
 
         return (
             <li>

@@ -29,7 +29,7 @@ return [
         'Button that closes the no-over modal (row 8)', 'legal'],
     ['seller.step3.recover_paid', 'seller',
         'تسترد ما دفعته، بدون أوفر.',
-        'You recover what you paid, with no over.',
+        'You recover what you paid, with no markup.',
         'Note on step 3 (PLAN 2.2.2)'],
     ['seller.step3.buyer_continues', 'seller',
         'المشتري يكمل باقي الأقساط كما هي.',

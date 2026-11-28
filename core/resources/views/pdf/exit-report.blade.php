@@ -10,7 +10,7 @@
 <html dir="{{ $dir }}">
 <head>
 <style>
-    body { font-family: alexandria; color: #141820; font-size: 10.5pt; line-height: 1.6; }
+    body { font-family: alexandria; color: #141820; font-size: 10.5pt; line-height: 1.6;@if ($locale === 'en') font-feature-settings: "liga" 0;@endif }
     h1 { font-size: 18pt; margin: 0 0 2mm; }
     h2 { font-size: 12pt; margin: 7mm 0 2mm; border-bottom: 0.3mm solid #B9B2A3; padding-bottom: 1mm; }
     .meta { color: #4A5262; font-size: 9.5pt; }
@@ -51,7 +51,11 @@
             <tr><td>{{ $label('late_fees') }}</td><td class="v">{{ $egp }} −{{ $n($c['late_fees']) }}</td></tr>
         @endif
         <tr><td>{{ $label('refund') }}</td><td class="v">{{ $egp }} {{ $span($c['refund_min'], $c['refund_max']) }}</td></tr>
-        <tr><td>{{ $label('refund_years') }}</td><td class="v">{{ ($c['refund_rule'] ?? null) === 'lump' ? $label('assume.refund_lump') : $c['refund_years'] }}</td></tr>
+        @if (($c['refund_rule'] ?? null) === 'lump')
+            <tr><td>{{ $label('assume.refund') }}</td><td class="v">{{ $label('assume.refund_lump') }}</td></tr>
+        @else
+            <tr><td>{{ $label('refund_years') }}</td><td class="v">{{ $c['refund_years'] }}</td></tr>
+        @endif
         @if ($c['refund_pv_min'] !== null)
             <tr><td>{{ $label('refund_pv') }}</td><td class="v">{{ $egp }} {{ $n($c['refund_pv_min']) }}</td></tr>
         @endif
@@ -70,13 +74,13 @@
         @if ($t['arrears_self'] > 0)
             <tr><td>{{ $label('arrears_self') }}</td><td class="v">{{ $egp }} {{ $n($t['arrears_self']) }}</td></tr>
         @endif
-        <tr><td>{{ $label('lokta_fee') }}</td><td class="v">0</td></tr>
+        <tr><td>{{ $label('lokta_fee') }}</td><td class="v">{{ $egp }} 0</td></tr>
         <tr class="net"><td>{{ $label('net') }}</td><td class="v gold">{{ $egp }} {{ $n($t['net']) }}</td></tr>
     </table>
 
     <h2>{{ $label('difference') }}</h2>
     <table>
-        <tr class="net"><td>{{ $label('difference') }}</td><td class="v gold">{{ $egp }} {{ $n($r['advantage_min']) }} – {{ $n($r['advantage_max']) }}</td></tr>
+        <tr class="net"><td>{{ $label('difference') }}</td><td class="v gold">{{ $egp }} {{ $span($r['advantage_min'], $r['advantage_max']) }}</td></tr>
     </table>
 
     @php
@@ -87,7 +91,7 @@
         $assumptions = [
             ['assume.penalty', ($settings['penalty_min_bp'] === $settings['penalty_max_bp'] ? $pct($settings['penalty_min_bp']) : $pct($settings['penalty_min_bp']).' – '.$pct($settings['penalty_max_bp'])).' · '.$label('assume.basis_'.$settings['penalty_basis']), array_intersect(['penalty_min_bp', 'penalty_max_bp', 'penalty_basis'], $p) !== [], 'cancellation', ['penalty_min_bp', 'penalty_max_bp', 'penalty_basis']],
             ['assume.refund', match ($settings['refund_rule']) { 'fixed' => (string) $settings['refund_years_fixed'], 'lump' => $label('assume.refund_lump'), default => $label('assume.refund_mirror') }, array_intersect(['refund_rule', 'refund_years_fixed'], $p) !== [], 'refund', ['refund_rule', 'refund_years_fixed']],
-            ['assume.transfer_fee', $t['transfer_fee_bp'] !== null ? $pct($t['transfer_fee_bp']) : $n($t['transfer_fee']).' '.$egp, $t['transfer_fee_source'] === 'setting' && array_intersect(['transfer_fee_mode', 'transfer_fee_bp', 'transfer_fee_fixed'], $p) !== [], $t['transfer_fee_source'] === 'setting' ? 'transfer_fee' : null, ['transfer_fee_mode', 'transfer_fee_bp', 'transfer_fee_fixed']],
+            ['assume.transfer_fee', $t['transfer_fee_bp'] !== null ? $pct($t['transfer_fee_bp']) : $egp.' '.$n($t['transfer_fee']), $t['transfer_fee_source'] === 'setting' && array_intersect(['transfer_fee_mode', 'transfer_fee_bp', 'transfer_fee_fixed'], $p) !== [], $t['transfer_fee_source'] === 'setting' ? 'transfer_fee' : null, ['transfer_fee_mode', 'transfer_fee_bp', 'transfer_fee_fixed']],
             ['assume.late_fee', $pct($settings['late_fee_bp']), in_array('late_fee_bp', $p, true), 'late_fee', ['late_fee_bp']],
         ];
     @endphp
