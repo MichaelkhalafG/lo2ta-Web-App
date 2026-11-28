@@ -891,6 +891,13 @@ Michael's answers (2026-11-28): all A.
 | D123 | Removed what was out of date: the My-account notice saying selling and requests open "in later phases" (both are live) and the unused coming-soon page; the dashboard sidebar's "Built in a later phase." on Features and Settings is now "Not available yet." (both screens are still open, phase 9 report) | staff and users read the screens as they are | 3 files |
 | D124 | The English listing page scrolled sideways by 134 px on phones: the type tabs sit in a fieldset, which browsers keep at least as wide as its content, so the strip grew instead of scrolling; and the tabs' hidden radio inputs were positioned against the page, not the strip, so the strip could not clip them. The fieldset may now shrink (min-width 0) and is the inputs' positioning box (relative) | found by the 8.1 browser run | 1 class |
 
+**Part 8.3 (2026-11-28; page weight):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D125 | The browser gets only the text groups its client components use (5.3 point 1): the root layout sends the error, not-found and loading texts; each section's own `layout.tsx` (account, the manage-unit page, calculator, contact, developers, sign-in pages, sell, the wizard steps, the unit page) sends its groups through `ClientMessages`. An unknown group path fails the build. A test follows every page's imports to its client components and fails when a group they ask for is not sent | the whole catalogue (44 KB in Arabic) was in every page's HTML; HTML is now about half | delete the section layouts |
+| D126 | Pages that render no text-using client component (home, listing, compounds, how it works, FAQ, about, legal pages) get only the base groups. Render modes are unchanged (static pages stay static) | the catalogue was there only for the client components | none |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1362,6 +1369,7 @@ first payment and all client texts) is a contract matter for Michael.
 - [x] 8.1 Baseline and tools: own crawler, page weight, load time on simulated 4G, Lighthouse (2026-11-28, D118-D119)
 - [x] 8.2 English review of the site, dashboard, e-mails and exit report (2026-11-28, D120-D124,
       `docs/ENGLISH_REVIEW_2026-11-28.md`)
+- [x] 8.3 Page weight: the browser gets only the texts each section's client components use (2026-11-28, D125-D126)
 - [ ] Every page and e-mail complete in English
 - [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
 - [ ] Page weight, images, accessibility pass

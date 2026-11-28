@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/header/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { localeDir, routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/seo";
+import { ClientMessages } from "@/components/ClientMessages";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -40,13 +41,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} dir={localeDir[locale]} className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-bg-0 text-text-1">
-        <NextIntlClientProvider>
+        {/* Only the base text groups; each section's layout adds its own (phase 8.3). */}
+        <ClientMessages locale={locale} groups={[]}>
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
           <SiteFooter />
-        </NextIntlClientProvider>
+        </ClientMessages>
       </body>
     </html>
   );
