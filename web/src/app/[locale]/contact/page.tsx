@@ -22,7 +22,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
   return (
     <>
-      <TextPage group="contact" locale={locale} label="LK-A4" sections={[{ body: "contact.body" }]} />
+      <TextPage path={PATH} group="contact" locale={locale} label="LK-A4" sections={[{ body: "contact.body" }]} />
       <section className="px-gutter-mobile pb-20 md:px-gutter md:pb-24">
         <div className="mx-auto flex max-w-3xl flex-col gap-6">
           <h2 className="text-h3">{t("contactTitle")}</h2>

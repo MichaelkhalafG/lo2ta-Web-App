@@ -7,6 +7,10 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   // Pages use ISR (handover 2.2). Cache Components stay off until decided separately.
   poweredByHeader: false,
+  // Metadata (title, description, canonical, hreflang, Open Graph) always in the head of the server HTML, for every
+  // visitor: Next streams it into the body for user agents it does not know as bots, and many crawlers read only
+  // the raw HTML (handover 5.1; phase 8.4 crawl).
+  htmlLimitedBots: /.*/,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV === "production") }];
   },

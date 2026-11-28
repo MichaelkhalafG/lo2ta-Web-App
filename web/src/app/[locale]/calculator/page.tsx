@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Crumbs } from "@/components/JsonLd";
 import { BuyerCalculator, SellerCalculator } from "@/components/tools/Calculator";
 import { ValuesList } from "@/components/tools/ValuesList";
 import { Link } from "@/i18n/navigation";
 import { marketValues, publicSettings, siteTexts, text } from "@/lib/core";
-import { pageLocale, pageMetadata } from "@/lib/page";
+import { describe, pageLocale, pageMetadata } from "@/lib/page";
+import { isVariant } from "@/lib/seo";
 import { calculatorTab } from "@/lib/tools";
 
 const PATH = "/calculator";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/calculator">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/calculator">): Promise<Metadata> {
   const locale = await pageLocale(params);
   const texts = await siteTexts("calculator", locale);
 
-  return pageMetadata(PATH, locale, text(texts, "calculator.title"), text(texts, "calculator.intro"));
+  // The buyer tab (?tab=buyer) is a view of the same page (H2).
+  return pageMetadata(PATH, locale, text(texts, "calculator.title"), await describe(locale, "calculator"), { kind: isVariant(await searchParams) ? "variant" : "public" });
 }
 
 /**
@@ -34,6 +37,7 @@ export default async function CalculatorPage({ params, searchParams }: PageProps
 
   return (
     <article className="flex flex-col gap-12 px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-20 md:pb-24">
+      <Crumbs locale={locale} trail={[[text(texts, "calculator.title"), PATH]]} />
       <header className="flex max-w-3xl flex-col gap-5">
         <span className="font-mono text-annotation text-text-3" dir="ltr">
           LK-T1

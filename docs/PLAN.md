@@ -898,6 +898,22 @@ Michael's answers (2026-11-28): all A.
 | D125 | The browser gets only the text groups its client components use (5.3 point 1): the root layout sends the error, not-found and loading texts; each section's own `layout.tsx` (account, the manage-unit page, calculator, contact, developers, sign-in pages, sell, the wizard steps, the unit page) sends its groups through `ClientMessages`. An unknown group path fails the build. A test follows every page's imports to its client components and fails when a group they ask for is not sent | the whole catalogue (44 KB in Arabic) was in every page's HTML; HTML is now about half | delete the section layouts |
 | D126 | Pages that render no text-using client component (home, listing, compounds, how it works, FAQ, about, legal pages) get only the base groups. Render modes are unchanged (static pages stay static) | the catalogue was there only for the client components | none |
 
+**Part 8.4 (2026-11-28; SEO):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D127 | H1 as built: `SITE_INDEXABLE` ("true" only) in the web's environment at build and run; every page gets its robots from its kind (public, variant, private): before launch all noindex, nofollow; after it, public pages `index, follow, max-image-preview:large` (handover 5.1) | a preview or local build can never be indexed by mistake | 1 helper |
+| D128 | H2 as built: any query parameter other than `page` makes a variant (filters, sort, the list view, the calculator's buyer tab, the open request panel, an error notice): noindex, follow, canonical to the clean page; a numbered page keeps `?page=n` in its canonical | one rule for every page | 1 helper |
+| D129 | Metadata always in the head of the server HTML (`htmlLimitedBots: /.*/`): Next streamed it into the body of per-request pages for user agents it does not know as bots, which our crawler caught (titles "missing" on units and the listing) | many crawlers read only the raw HTML (handover 5.1) | 1 line |
+| D130 | Descriptions (H9) in `meta.descriptions` of both message files, 86 to 151 characters; a unit's and a compound's built from its own names and figures; every description fitted to 160 characters at a word | the crawler's 50-165 range | text only |
+| D131 | Unit titles: "{title} · {code}" with the site name when it fits 60 characters, without it when that makes it fit, cut at a word only beyond that (2 of 52 local units); the code is never cut | 5.2 point 2, handover 5.1 | 1 function |
+| D132 | Structured data: Organization and WebSite on the home page (H4: the names in both languages, the site address and the logo; no SearchAction), BreadcrumbList on every page below home, FAQPage on the FAQ (plain text answers), ItemList of unit pages on the listing and compound pages and of compound pages on the index; RealEstateListing kept with the paid amount (H5) | 5.2 point 5 | 1 file |
+| D133 | Open Graph (H3): `public/og/lokta-ar.png` and `lokta-en.png` (1200 x 630) drawn by headless Chrome from the site's own fonts and colours (so the Arabic is shaped by the browser), and `public/logo.png` (512 px) from the current mark for the Organization logo; units use their first public photo, compound pages the first unit's photo. All three files are to be redrawn when the client's final logo arrives | a generated image would shape Arabic badly | 3 files |
+| D134 | Sitemaps: `/sitemap.xml` (index) and six files `/sitemaps/{pages,units,compounds}-{ar,en}.xml`, each entry with its hreflang alternates; units (published and reserved, not held) with their date and public listing photos; compounds with at least one unit and the latest date of the compound or its units; static pages without a date (none invented). Data from a new core route `GET /api/v1/sitemap` (server key; public slugs, dates and photo copies only; covered by the private-fields scan) | 5.2 point 3 | 1 route, 2 web routes |
+| D135 | robots.txt: everything allowed except `/api/`, no prefix rules, the sitemap index named; private and filtered pages say noindex in the page itself, so they are not blocked (H2) | 5.2 point 4 | 1 file |
+| D136 | The language link goes straight to the other language's address (Arabic without a prefix): next-intl's link went through `/ar/...`, which redirected (307) to the same page, 50 times in the baseline crawl | real links (5.1 point 6), no redirect hop | 1 component |
+| D137 | Crawler rules: a numbered page keeps `?page=n` in its canonical; "https://site" and "https://site/" are the same address; a public page that says noindex on purpose (a compound with no unit, Q14) is noted, and fails only if the sitemap lists it; every sitemap URL must answer 200, be public and (after launch) be indexable | the rules match H2 and Q14 | script |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1370,6 +1386,7 @@ first payment and all client texts) is a contract matter for Michael.
 - [x] 8.2 English review of the site, dashboard, e-mails and exit report (2026-11-28, D120-D124,
       `docs/ENGLISH_REVIEW_2026-11-28.md`)
 - [x] 8.3 Page weight: the browser gets only the texts each section's client components use (2026-11-28, D125-D126)
+- [x] 8.4 SEO: indexing switch, robots, sitemaps, metadata, structured data, Open Graph (2026-11-28, D127-D137)
 - [ ] Every page and e-mail complete in English
 - [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
 - [ ] Page weight, images, accessibility pass

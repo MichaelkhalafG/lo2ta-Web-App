@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Crumbs, JsonLd } from "@/components/JsonLd";
 import { FeaturedCard } from "@/components/listing/FeaturedCard";
 import { FilterForm } from "@/components/listing/FilterForm";
 import { ShowMore } from "@/components/listing/ShowMore";
@@ -9,8 +10,8 @@ import { cardWords } from "@/lib/cardWords";
 import { areaTree, siteTexts, text } from "@/lib/core";
 import { filterQuery, INSTALLMENT_STEPS, isFiltered, money, OWNER_STEPS, panelFilterCount, parseFilters, placeName, showsFeatured, SORTS, TYPES } from "@/lib/listing";
 import { unitList } from "@/lib/listingServer";
-import { pageLocale } from "@/lib/page";
-import { alternates } from "@/lib/seo";
+import { itemList } from "@/lib/jsonLd";
+import { describe, pageLocale, pageMetadata } from "@/lib/page";
 
 const PATH = "/opportunities";
 
@@ -26,12 +27,10 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
   const t = await getTranslations({ locale, namespace: "listing.page" });
   const path = filters.page ? `${PATH}?page=${filters.page}` : PATH;
 
-  return {
-    title: filters.page ? t("titlePage", { title: text(texts, "opportunities.title"), page: filters.page }) : text(texts, "opportunities.title"),
-    description: text(texts, "opportunities.intro"),
-    alternates: alternates(path, locale),
-    ...(isFiltered(filters) ? { robots: { index: false, follow: true } } : {}),
-  };
+  const title = filters.page ? t("titlePage", { title: text(texts, "opportunities.title"), page: filters.page }) : text(texts, "opportunities.title");
+
+  // A filter, a sort or the list view is a variant of the page (H2): noindex, follow, canonical to the clean page.
+  return pageMetadata(path, locale, title, await describe(locale, "opportunities"), { kind: isFiltered(filters) || filters.view !== undefined ? "variant" : "public" });
 }
 
 export default async function OpportunitiesPage({ params, searchParams }: PageProps<"/[locale]/opportunities">) {
@@ -63,6 +62,8 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
 
   return (
     <section className="px-gutter-mobile pt-10 pb-20 md:px-gutter md:pt-16 md:pb-24">
+      <Crumbs locale={locale} trail={[[text(texts, "opportunities.title"), PATH]]} />
+      {list.data.length > 0 ? <JsonLd data={itemList(list.data.filter((u) => u.slug).map((u) => `/units/${u.slug}`), locale)} /> : null}
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
         <header className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end lg:gap-8">
           <h1 className="text-h1-m md:text-h1 xl:text-display">{text(texts, "opportunities.title")}</h1>

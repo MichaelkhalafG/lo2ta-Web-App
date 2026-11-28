@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Body } from "@/components/ContentPage";
+import { Crumbs } from "@/components/JsonLd";
 import { ValuesList } from "@/components/tools/ValuesList";
 import { indicators, marketValues, publicSettings, siteTexts, text } from "@/lib/core";
 import { money } from "@/lib/listing";
-import { pageLocale, pageMetadata } from "@/lib/page";
+import { describe, pageLocale, pageMetadata } from "@/lib/page";
 import { monthYear, type Indicator } from "@/lib/tools";
 
 export const revalidate = 300;
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/reports"
   const locale = await pageLocale(params);
   const texts = await siteTexts("reports", locale);
 
-  return pageMetadata(PATH, locale, text(texts, "reports.title"), text(texts, "reports.intro"));
+  return pageMetadata(PATH, locale, text(texts, "reports.title"), await describe(locale, "reports"));
 }
 
 function indicatorValue(item: Indicator): string {
@@ -37,6 +38,7 @@ export default async function ReportsPage({ params }: PageProps<"/[locale]/repor
 
   return (
     <article className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-20 md:pb-24">
+      <Crumbs locale={locale} trail={[[text(texts, "reports.title"), PATH]]} />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
         <header className="flex flex-col gap-5">
           <span className="font-mono text-annotation text-text-3" dir="ltr">

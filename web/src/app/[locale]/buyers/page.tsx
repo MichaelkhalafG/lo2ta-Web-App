@@ -16,6 +16,7 @@ export default async function BuyersPage({ params }: PageProps<"/[locale]/buyers
 
   return (
     <TextPage
+      path={PATH}
       group="buyers"
       locale={locale}
       label="LK-B0"

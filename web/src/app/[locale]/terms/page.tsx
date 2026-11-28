@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { siteTexts, text } from "@/lib/core";
-import { pageLocale, pageMetadata } from "@/lib/page";
-import { TextPage } from "@/components/TextPage";
+import { pageLocale } from "@/lib/page";
+import { TextPage, textPageMetadata } from "@/components/TextPage";
 
 export const revalidate = 300;
 
@@ -9,8 +8,7 @@ const PATH = "/terms";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/terms">): Promise<Metadata> {
   const locale = await pageLocale(params);
-  const texts = await siteTexts("legal", locale);
-  return pageMetadata(PATH, locale, text(texts, "legal.terms.title"));
+  return textPageMetadata("legal", PATH, locale, { titleKey: "legal.terms.title", descriptionKey: "terms" });
 }
 
 export default async function TermsPage({ params }: PageProps<"/[locale]/terms">) {
@@ -18,6 +16,7 @@ export default async function TermsPage({ params }: PageProps<"/[locale]/terms">
 
   return (
     <TextPage
+      path={PATH}
       group="legal"
       locale={locale}
       label="LK-L2"

@@ -16,6 +16,7 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
 
   return (
     <TextPage
+      path={PATH}
       group="how"
       locale={locale}
       label="LK-A1"

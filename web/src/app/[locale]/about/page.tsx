@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Body, ContentPage } from "@/components/ContentPage";
+import { Crumbs } from "@/components/JsonLd";
 import { textPageMetadata } from "@/components/TextPage";
 import { siteTexts, text } from "@/lib/core";
 import { pageLocale } from "@/lib/page";
@@ -26,6 +27,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
   return (
     <ContentPage label="LK-A2" title={text(texts, "about.title")} intro={text(texts, "about.intro")}>
+      <Crumbs locale={locale} trail={[[text(texts, "about.title"), PATH]]} />
       <Body text={text(texts, "about.story")} />
 
       <section aria-labelledby="about-how" className="flex flex-col gap-4">

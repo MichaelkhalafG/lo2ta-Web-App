@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\ReferenceController;
 use App\Http\Controllers\Api\V1\Seller\DocumentsController as SellerDocumentsController;
 use App\Http\Controllers\Api\V1\Seller\PhotosController as SellerPhotosController;
 use App\Http\Controllers\Api\V1\Seller\UnitsController as SellerUnitsController;
+use App\Http\Controllers\Api\V1\SitemapController;
 use App\Http\Controllers\Api\V1\ToolsController;
 use App\Http\Controllers\Api\V1\UnitsController;
 use App\Support\Seller\SellerUnits;
@@ -57,6 +58,8 @@ Route::prefix('v1')->group(function (): void {
 
         Route::get('units', [UnitsController::class, 'index']);
         Route::get('units/{code}', [UnitsController::class, 'show'])->where('code', '[A-Za-z0-9-]{3,16}');
+        // The sitemaps' data (phase 8.4): public slugs, dates and public photo copies only.
+        Route::get('sitemap', SitemapController::class);
 
         // Accounts (PLAN 2.1): e-mail and password only.
         Route::prefix('auth')->group(function (): void {

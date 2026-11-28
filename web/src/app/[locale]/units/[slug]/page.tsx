@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { FavoriteButton } from "@/components/account/FavoriteButton";
+import { Crumbs } from "@/components/JsonLd";
 import { RequestPanel } from "@/components/listing/RequestPanel";
 import { UnitGallery } from "@/components/listing/UnitGallery";
 import { MoneyRow, NorthArrow, PlanLine, SectionHead } from "@/components/listing/UnitMarks";
@@ -10,8 +11,9 @@ import { Link } from "@/i18n/navigation";
 import { siteTexts, text } from "@/lib/core";
 import { codeFromSlug, money, monthYear, type UnitDetail } from "@/lib/listing";
 import { unitByCode } from "@/lib/listingServer";
-import { pageLocale } from "@/lib/page";
-import { alternates, localizedPath, siteUrl } from "@/lib/seo";
+import { jsonLdText } from "@/lib/jsonLd";
+import { describe, pageLocale, pageMetadata } from "@/lib/page";
+import { fitTitle, isVariant, localizedPath, robotsFor, siteUrl } from "@/lib/seo";
 
 /*
  * The unit page (board 06.3, PLAN 2.5 unit page row): the card's fields plus specs, the payment plan with the computed
@@ -33,20 +35,32 @@ async function load(params: Promise<{ locale: string; slug: string }>) {
   return { locale, slug, unit };
 }
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/units/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/units/[slug]">): Promise<Metadata> {
   const { locale, unit } = await load(params);
   if (!unit || !unit.slug) {
-    return { robots: { index: false, follow: false } };
+    return { robots: robotsFor("private") };
   }
   const cover = unit.photos.find((p) => p.kind === "photo");
-  const title = `${unit.title} · ${unit.code}`;
+  // 60 characters at most: the title and code with the site name; without the name when that is what makes it fit;
+  // cut at a word only when even that is too long (handover 5.1: never lose the type or the code).
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const full = `${unit.title} · ${unit.code}`;
+  const absolute = full.length + ` | ${t("siteName")}`.length > 60;
+  const title = full.length <= 60 ? full : `${fitTitle(unit.title, 60 - ` · ${unit.code}`.length)} · ${unit.code}`;
+  const place = [unit.compound?.name, unit.location?.area?.name].filter(Boolean).join(locale === "ar" ? "، " : ", ");
+  const description = await describe(locale, "unit", {
+    title: unit.title,
+    place: place || "—",
+    price: money(unit.money.total_price ?? 0),
+    owner: money(unit.money.owner_from ?? unit.money.paid_amount ?? 0),
+    code: unit.code,
+  });
 
-  return {
-    title,
-    description: [unit.compound?.name, unit.location?.area?.name, unit.size_m2 ? `${Number(unit.size_m2)} m²` : null].filter(Boolean).join(" · "),
-    alternates: alternates(`/units/${unit.slug}`, locale),
-    openGraph: { title, ...(cover ? { images: [{ url: cover.src, width: cover.width, height: cover.height }] } : {}) },
-  };
+  return pageMetadata(`/units/${unit.slug}`, locale, title, description, {
+    ...(cover ? { image: { url: cover.src, width: cover.width, height: cover.height } } : {}),
+    kind: isVariant(await searchParams) ? "variant" : "public",
+    absolute,
+  });
 }
 
 /** The sheet has three parts: specs, payment plan, location. */
@@ -73,6 +87,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
   return (
     <article className="px-gutter-mobile pt-8 pb-20 md:px-gutter md:pt-12 md:pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(unit, locale) }} />
+      <Crumbs locale={locale} trail={[[t("opportunities"), "/opportunities"], ...(unit.compound ? [[unit.compound.name, `/compounds/${unit.compound.slug}`] as [string, string]] : []), [unit.title, path]]} />
       <div className="mx-auto flex max-w-7xl flex-col gap-8">
         <nav aria-label={t("breadcrumb")} className="flex flex-wrap items-center gap-x-2 text-small text-text-3">
           <Link href="/opportunities" className="inline-flex min-h-control-md items-center hover:text-text-1">
@@ -404,5 +419,5 @@ function jsonLd(unit: UnitDetail, locale: "ar" | "en"): string {
   };
 
   // "<" escaped so a text can never close the script tag.
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return jsonLdText(data);
 }

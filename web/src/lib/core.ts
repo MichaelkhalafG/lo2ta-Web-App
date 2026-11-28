@@ -106,3 +106,8 @@ export async function marketValues(locale: Locale): Promise<import("./tools").Ma
 export async function indicators(locale: Locale): Promise<import("./tools").Indicator[]> {
   return (await coreGet<{ data: import("./tools").Indicator[] }>("indicators", locale, ["tools"])).data;
 }
+
+/** The sitemaps' data (phase 8.4): public slugs, dates and public photo copies only. */
+export async function sitemapData(): Promise<import("./sitemap").SitemapData> {
+  return (await coreGet<{ data: import("./sitemap").SitemapData }>("sitemap", "ar", ["units", "places"])).data;
+}

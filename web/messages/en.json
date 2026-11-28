@@ -1,6 +1,23 @@
 {
   "meta": {
-    "siteName": "Lokta"
+    "siteName": "Lokta",
+    "descriptions": {
+      "home": "Buy installment property contracts at the original contract price: pay the owner what they paid, then continue the installments. Sellers pay 0%.",
+      "opportunities": "Apartments, offices, shops and land on installments, transferred by their owners at the original contract price, with what you pay and what is left.",
+      "compounds": "Compounds with units for transfer on Lokta: each has its own page with the installment contracts available in it now.",
+      "developers": "Lokta for property developers: a buyer able to pay continues a defaulting owner's installments, and the transfer happens at your office, on your terms.",
+      "calculator": "Exit calculator: compare cancelling your installment contract with the developer against selling it through Lokta, using the market values we publish.",
+      "reports": "The values behind Lokta's exit calculator and exit report: cancellation deductions, refunds and fees, each with the month it was last checked.",
+      "how": "How Lokta works: sellers list their installment contract in six steps, buyers request a unit, and we follow the transfer at the developer to the end.",
+      "about": "The architect and the lawyer behind Lokta, and why they built a marketplace for transferring installment property contracts in Egypt.",
+      "faq": "Answers on transfers, installments, fees, documents and the exit report: what Lokta charges, who sees your documents and how long the review takes.",
+      "contact": "Contact the Lokta team: send your message with the form and we reply by e-mail. If your question is about a unit, include its code.",
+      "buyers": "Take over an installment unit at its original contract price: pay the owner what they paid and continue the installments. A 1% fee on completion only.",
+      "privacy": "How Lokta collects, uses and protects your data: what the review team sees, what never appears on the site, and how long ID copies are kept.",
+      "terms": "The terms for using Lokta: accounts, the rules for sellers and buyers, the fees, the transfer at the developer, and the estimates of the calculator.",
+      "unit": "{title}, {place}: contract price EGP {price}, you pay the owner EGP {owner}. Unit {code} on Lokta, with its payment plan and figures.",
+      "compound": "Units for transfer in {name} ({place}) at their original contract prices, listed by their owners. See each unit's figures on Lokta."
+    }
   },
   "nav": {
     "main": "Main menu",

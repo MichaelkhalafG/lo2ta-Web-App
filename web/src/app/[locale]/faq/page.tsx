@@ -16,6 +16,7 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
 
   return (
     <TextPage
+      path={PATH}
       group="faq"
       locale={locale}
       label="LK-A3"

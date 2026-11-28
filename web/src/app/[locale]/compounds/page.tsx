@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Crumbs, JsonLd } from "@/components/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { siteTexts, text } from "@/lib/core";
 import { compoundIndex } from "@/lib/listingServer";
-import { pageLocale, pageMetadata } from "@/lib/page";
+import { itemList } from "@/lib/jsonLd";
+import { describe, pageLocale, pageMetadata } from "@/lib/page";
 
 const PATH = "/compounds";
 
@@ -11,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/compound
   const locale = await pageLocale(params);
   const texts = await siteTexts("compounds", locale);
 
-  return pageMetadata(PATH, locale, text(texts, "compounds.title"), text(texts, "compounds.intro"));
+  return pageMetadata(PATH, locale, text(texts, "compounds.title"), await describe(locale, "compounds"));
 }
 
 /** The compounds index (PLAN 1.2, 5.1 point 4): every compound, linked, with its count of available units. */
@@ -23,6 +25,8 @@ export default async function CompoundsPage({ params }: PageProps<"/[locale]/com
 
   return (
     <section className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-16 md:pb-24">
+      <Crumbs locale={locale} trail={[[text(texts, "compounds.title"), PATH]]} />
+      {withUnits.length > 0 ? <JsonLd data={itemList(withUnits.map((c) => `/compounds/${c.slug}`), locale)} /> : null}
       <div className="mx-auto flex max-w-6xl flex-col gap-10">
         <header className="flex flex-col gap-3">
           <span className="font-mono text-annotation text-text-3" dir="ltr">

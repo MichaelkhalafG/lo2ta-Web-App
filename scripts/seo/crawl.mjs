@@ -128,7 +128,7 @@ while (queue.length > 0 && pages.length < maxPages) {
   }
   if (!res.type.includes("text/html")) continue;
   const p = parse(res.body);
-  page.meta = { title: p.title, description: p.description, robots: p.robots, lang: p.lang, dir: p.dir, h1: p.h1, canonical: p.canonical, og: p.og, ld: p.ld.map((x) => x["@type"] ?? (x.__invalid ? "INVALID" : "?")) };
+  page.meta = { title: p.title, description: p.description, robots: p.robots, lang: p.lang, dir: p.dir, h1: p.h1, canonical: p.canonical, og: p.og, ld: p.ld.flatMap((x) => (Array.isArray(x) ? x : [x])).map((x) => x["@type"] ?? (x.__invalid ? "INVALID" : "?")) };
   for (const href of p.hrefs) {
     const u = sameOrigin(href, url);
     if (u && !/\.(pdf|png|jpe?g|webp|svg|xml|txt)$/i.test(u.pathname)) queue.push(u.origin + u.pathname + u.search);
@@ -139,7 +139,12 @@ while (queue.length > 0 && pages.length < maxPages) {
   const noindex = /noindex/i.test(p.robots ?? "");
   const isPrivate = PRIVATE.test(path);
   const filtered = new URL(url).search.replace(/^\?/, "").split("&").some((kv) => kv && !/^page=\d+$/.test(kv));
-  const self = origin + path + (new URL(url).search && !filtered ? new URL(url).search : "");
+  // The page number stays in a canonical (a numbered page is its own page); every other parameter goes (H2).
+  const pageParam = new URL(url).searchParams.get("page");
+  const clean = origin + path + (pageParam && /^\d+$/.test(pageParam) && pageParam !== "1" ? `?page=${pageParam}` : "");
+  const self = clean;
+  // "https://site" and "https://site/" are the same address.
+  const same = (a, b) => (a ?? "").replace(/\/(\?|$)/, "$1") === (b ?? "").replace(/\/(\?|$)/, "$1");
   const c = page.checks;
   const ok = (name, pass, note = "") => (c[name] = pass ? "PASS" : `FAIL${note ? ": " + note : ""}`);
 
@@ -154,14 +159,18 @@ while (queue.length > 0 && pages.length < maxPages) {
     continue;
   }
   if (filtered) {
-    ok("filtered page noindex,follow", noindex && /follow/i.test(p.robots ?? "") && !/nofollow/i.test(p.robots ?? ""), p.robots ?? "none");
-    ok("filtered page canonical to the clean page", p.canonical.length === 1 && p.canonical[0] === origin + path, p.canonical.join(" "));
+    // Before launch every page is noindex, nofollow (H1); after it, a variant is noindex, follow (H2).
+    const followOk = expectIndex ? /follow/i.test(p.robots ?? "") && !/nofollow/i.test(p.robots ?? "") : true;
+    ok("filtered page noindex,follow", noindex && followOk, p.robots ?? "none");
+    ok("filtered page canonical to the clean page", p.canonical.length === 1 && same(p.canonical[0], clean), p.canonical.join(" "));
     continue;
   }
-  ok("indexable", expectIndex ? !noindex : true, p.robots ?? "");
-  if (!expectIndex && noindex) c["indexable"] = "NOTE: noindex (before launch, H1)";
+  // A public page may say noindex on purpose (a compound with no unit, Q14); the sitemap check below fails it only if the
+  // sitemap lists it. Before launch every page says noindex (H1).
+  c["indexable"] = !noindex ? "PASS" : expectIndex ? "NOTE: noindex on purpose, not in the sitemap (checked below)" : "NOTE: noindex (before launch, H1)";
+  page.noindex = noindex;
   ok("description", Boolean(p.description) && p.description.length >= DESCRIPTION_RANGE[0] && p.description.length <= DESCRIPTION_RANGE[1], p.description ? `${p.description.length} chars` : "missing");
-  ok("canonical self", p.canonical.length === 1 && p.canonical[0] === self, p.canonical.join(" ") || "missing");
+  ok("canonical self", p.canonical.length === 1 && same(p.canonical[0], self), p.canonical.join(" ") || "missing");
   const langs = p.alternates.map((a) => a.lang);
   ok("hreflang set", HREFLANGS.every((l) => langs.includes(l)) && p.alternates.every((a) => /^https?:\/\//.test(a.href ?? "")), langs.join(","));
   ok("og title, description, image", Boolean(p.og["og:title"] && p.og["og:description"] && p.og["og:image"]), Object.entries(p.og).filter(([, v]) => !v).map(([k]) => k).join(","));
@@ -185,7 +194,8 @@ for (const pg of pages) if (pg.checks.description) pg.checks["unique title"] = t
 // The sitemap lists only pages that answer 200 and are not private.
 const sitemapProblems = [...sitemapUrls].filter((u) => {
   const pg = byUrl.get(u.replace(/^https?:\/\/[^/]+/, origin).replace(/\/$/, ""));
-  return !pg || pg.status !== 200 || PRIVATE.test(new URL(u).pathname);
+  // Every sitemap URL answers 200, is public, and (after launch) is indexable.
+  return !pg || pg.status !== 200 || PRIVATE.test(new URL(u).pathname) || (expectIndex && pg.noindex);
 });
 
 const failed = pages.filter((pg) => Object.values(pg.checks).some((v) => v.startsWith("FAIL")));

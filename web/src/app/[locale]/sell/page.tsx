@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Notice } from "@/components/account/Form";
+import { Crumbs } from "@/components/JsonLd";
 import { StartSelling } from "@/components/sell/StartSelling";
 import { Link } from "@/i18n/navigation";
 import { currentAccount } from "@/lib/account";
 import { siteTexts, text } from "@/lib/core";
 import { returnQuery } from "@/lib/intent";
 import { pageLocale, pageMetadata } from "@/lib/page";
+import { isVariant } from "@/lib/seo";
 import { sellerUnits } from "@/lib/sellServer";
 
 const PATH = "/sell";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/sell">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/sell">): Promise<Metadata> {
   const locale = await pageLocale(params);
   const t = await getTranslations({ locale, namespace: "sell.landing" });
 
-  return pageMetadata(PATH, locale, t("metaTitle"), t("metaDescription"));
+  // "?error=" after a failed start is a variant of the page (H2).
+  return pageMetadata(PATH, locale, t("metaTitle"), t("metaDescription"), { kind: isVariant(await searchParams) ? "variant" : "public" });
 }
 
 /**
@@ -31,6 +34,7 @@ export default async function SellPage({ params, searchParams }: PageProps<"/[lo
 
   return (
     <section className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-20 md:pb-24">
+      <Crumbs locale={locale} trail={[[t("metaTitle"), PATH]]} />
       <div className="mx-auto flex max-w-4xl flex-col gap-10">
         <header className="flex flex-col gap-4">
           <span className="font-mono text-annotation text-text-3" dir="ltr">

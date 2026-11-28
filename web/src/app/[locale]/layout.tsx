@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/header/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { localeDir, routing } from "@/i18n/routing";
-import { siteUrl } from "@/lib/seo";
+import { robotsFor, siteUrl } from "@/lib/seo";
 import { ClientMessages } from "@/components/ClientMessages";
 import { fontVariables } from "../fonts";
 import "../globals.css";
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: t("siteName"), template: `%s | ${t("siteName")}` },
-    // Noindex until launch; switched in the SEO phase, not here.
-    robots: { index: false, follow: false },
+    // H1: indexed only when SITE_INDEXABLE is "true" (production, from launch); pages override for H2 and private pages.
+    robots: robotsFor("public"),
   };
 }
 

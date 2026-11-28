@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { Crumbs, JsonLd } from "@/components/JsonLd";
 import { UnitCard } from "@/components/listing/UnitCard";
 import { Link } from "@/i18n/navigation";
 import { cardWords } from "@/lib/cardWords";
 import { compoundPage } from "@/lib/listingServer";
-import { pageLocale } from "@/lib/page";
-import { alternates } from "@/lib/seo";
+import { itemList } from "@/lib/jsonLd";
+import { describe, pageLocale, pageMetadata } from "@/lib/page";
+import { robotsFor } from "@/lib/seo";
 
 /**
  * A compound page (PLAN 1.2, 2.5 compound row): name, developer, place, intro, and its unit cards. Indexed from one
@@ -17,16 +19,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/compound
   const { slug } = await params;
   const compound = await compoundPage(slug, locale);
   if (!compound) {
-    return { robots: { index: false, follow: false } };
+    return { robots: robotsFor("private") };
   }
   const t = await getTranslations({ locale, namespace: "listing.compounds" });
+  const cover = compound.units.find((u) => u.cover)?.cover;
+  const description = await describe(locale, "compound", { name: compound.name, place: compound.place.join(locale === "ar" ? "، " : ", ") });
 
-  return {
-    title: t("pageTitle", { name: compound.name }),
-    description: [compound.developer?.name, compound.place.join("، ")].filter(Boolean).join(" · "),
-    alternates: alternates(`/compounds/${compound.slug}`, locale),
-    ...(compound.units.length === 0 ? { robots: { index: false, follow: true } } : {}),
-  };
+  return pageMetadata(`/compounds/${compound.slug}`, locale, t("pageTitle", { name: compound.name }), description, {
+    ...(cover ? { image: { url: cover.src, width: cover.width, height: cover.height } } : {}),
+    kind: compound.units.length === 0 ? "variant" : "public",
+  });
 }
 
 export default async function CompoundPage({ params }: PageProps<"/[locale]/compounds/[slug]">) {
@@ -40,6 +42,8 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
 
   return (
     <section className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-16 md:pb-24">
+      <Crumbs locale={locale} trail={[[t("index"), "/compounds"], [compound.name, `/compounds/${compound.slug}`]]} />
+      {compound.units.length > 0 ? <JsonLd data={itemList(compound.units.filter((u) => u.slug).map((u) => `/units/${u.slug}`), locale)} /> : null}
       <div className="mx-auto flex max-w-7xl flex-col gap-8">
         <nav aria-label={t("breadcrumb")} className="flex gap-2 text-small text-text-3">
           <Link href="/compounds" className="hover:text-text-1">

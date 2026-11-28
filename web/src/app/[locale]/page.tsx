@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowButton } from "@/components/ArrowButton";
 import { Arrow } from "@/components/Arrow";
 import { HeroFigure } from "@/components/home/HeroFigure";
+import { JsonLd } from "@/components/JsonLd";
 import { UnitCard, type CardWords } from "@/components/listing/UnitCard";
 import { VerifiedStamp } from "@/components/VerifiedStamp";
 import { cardWords } from "@/lib/cardWords";
@@ -11,8 +12,9 @@ import { unitList } from "@/lib/listingServer";
 import { Link } from "@/i18n/navigation";
 import { siteTexts, text } from "@/lib/core";
 import { paths } from "@/lib/nav";
-import { pageLocale } from "@/lib/page";
-import { alternates } from "@/lib/seo";
+import { organization, website } from "@/lib/jsonLd";
+import { describe, pageLocale } from "@/lib/page";
+import { alternates, social } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -25,13 +27,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   const texts = await siteTexts("home", locale);
 
   // The home page shares the layout's segment, so the title template does not reach it: the full title is set here.
-  return {
-    title: {
-      absolute: `${t("siteName")} · ${["title_1", "title_2", "title_3"].map((k) => text(texts, `home.hero.${k}`)).join(" ")}`,
-    },
-    description: text(texts, "home.hero.lead"),
-    alternates: alternates("/", locale),
-  };
+  const title = `${t("siteName")} · ${["title_1", "title_2", "title_3"].map((k) => text(texts, `home.hero.${k}`)).join(" ")}`;
+  const description = await describe(locale, "home");
+
+  return { title: { absolute: title }, description, alternates: alternates("/", locale), ...social("/", locale, title, description) };
 }
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -45,6 +44,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <JsonLd data={[organization(locale), website(locale)]} />
       <Hero tx={tx} currency={common("currency")} sheet={unit("code")} />
       <Review tx={tx} />
       <SellerBand tx={tx} />

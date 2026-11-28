@@ -138,6 +138,12 @@ the settings cache; before that the cached settings list does not know the key a
 `/dashboard/lists/compounds`, `/dashboard/lists/developers` (with their POST and PUT), `/dashboard/site-texts` and
 `/dashboard/site-texts/{siteText}`; `?export=csv` on the five list screens (admin only).
 
+**Phase 8 (SEO, part 8.4):** the web app's environment gets `SITE_INDEXABLE=true` in production **at launch only**
+(H1; every other build stays noindex), and `SITE_URL` must be the public address (canonical links, sitemaps, Open
+Graph). The new core route `GET /api/v1/sitemap` goes on the API allow-list (section 3). After launch, submit
+`https://loktaeg.com/sitemap.xml` in Search Console and Bing Webmaster Tools (phase 9). Check with
+`node scripts/seo/crawl.mjs https://loktaeg.com --expect-index` (GET only, paced).
+
 **Phase 7 on the first deploy (parts 7.1 to 7.7, summary):** run the migrations in order
 (`2026_11_27_100000_create_admin_password_links_table`, `2026_11_28_100000_add_people_suspension`,
 `2026_11_28_100100_create_deals_and_commissions`, `2026_11_28_100200_add_inbox_handling`,

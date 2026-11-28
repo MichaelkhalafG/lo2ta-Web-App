@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { siteTexts, text } from "@/lib/core";
-import { pageLocale, pageMetadata } from "@/lib/page";
-import { TextPage } from "@/components/TextPage";
+import { pageLocale } from "@/lib/page";
+import { TextPage, textPageMetadata } from "@/components/TextPage";
 
 export const revalidate = 300;
 
@@ -9,8 +8,7 @@ const PATH = "/privacy";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
   const locale = await pageLocale(params);
-  const texts = await siteTexts("legal", locale);
-  return pageMetadata(PATH, locale, text(texts, "legal.privacy.title"));
+  return textPageMetadata("legal", PATH, locale, { titleKey: "legal.privacy.title", descriptionKey: "privacy" });
 }
 
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/privacy">) {
@@ -18,6 +16,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
 
   return (
     <TextPage
+      path={PATH}
       group="legal"
       locale={locale}
       label="LK-L1"

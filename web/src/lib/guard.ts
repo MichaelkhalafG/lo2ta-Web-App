@@ -4,7 +4,7 @@ import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { currentAccount, type Account } from "./account";
 import { returnQuery } from "./intent";
-import { alternates } from "./seo";
+import { alternates, robotsFor } from "./seo";
 
 /** The signed-in account for an account page, or a redirect to sign-in that comes back to `path`. */
 export async function requireAccount(locale: Locale, path: string): Promise<Account> {
@@ -20,5 +20,5 @@ export async function requireAccount(locale: Locale, path: string): Promise<Acco
 export async function accountMetadata(locale: Locale, path: string, titleKey: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "account" });
 
-  return { title: t(titleKey), robots: { index: false, follow: false }, alternates: alternates(path, locale) };
+  return { title: t(titleKey), robots: robotsFor("private"), alternates: alternates(path, locale) };
 }
