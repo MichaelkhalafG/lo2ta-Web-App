@@ -845,6 +845,42 @@ to Q23-Q26 are in 8.2. Build choices for Q23, Q24 and Q26:
 | D116 | Withdrawal requests during a deal (Q24): a new admin-only ability `decide-withdrawals` on the route; the reviewer still sees the request, with "waiting for an admin" | Michael's answer to Q24 | 1 route |
 | D117 | A draft's files (Q26): every staff role gets "not found" for a draft's documents and photos, before any other check. A refused document is logged as `document.view_refused` with `draft: true`; photo openings were never logged and still are not. The seller's own file routes are unchanged | Michael's answer to Q26 | 2 lines |
 
+### 2.8 English, SEO and quality (phase 8; plan approved by Michael 2026-11-28)
+
+Parts, built in this order, each ending with the checks, a browser run (Arabic and English, 1280 and 390), a pause
+save and a commit script chained after the previous one and rehearsed on a throwaway clone: 8.1 baseline and tools
+(own crawler, page weight, load time on simulated 4G, Lighthouse); 8.2 English review (site, dashboard, e-mails, exit
+report); 8.3 page weight (text catalogue per page); 8.4 SEO; 8.5 images and fonts; 8.6 accessibility (site and
+dashboard); 8.7 Content Security Policy (site, dashboard, API); 8.8 closing pass against the baseline and the budgets.
+Basic SEO only, as agreed: no blog, no IndexNow, no analytics or pixels.
+
+Michael's answers (2026-11-28): all A.
+
+| # | Decision |
+|---|---|
+| H1 | Indexing is an environment flag, off by default, switched on only in production at launch (a Phase 9 step) |
+| H2 | Filtered and sorted listing pages: `noindex, follow` with a canonical to the clean page, not blocked in robots.txt; numbered pages stay indexable and self-canonical (changes 5.2 point 4) |
+| H3 | Open Graph: one static branded image per language; unit pages use their first public photo, compound pages the project image |
+| H4 | Organization markup now with the name in both languages, the site address (URL) and the logo; phone, postal address, legal name and founding year when the client supplies them (section 6 rows 15, 16) |
+| H5 | The unit markup's Offer price stays the paid amount (what the buyer pays the seller, shown on the page) |
+| H6 | No llms.txt now |
+| H7 | Client texts whose English is our translation: literal phrasing fixed in our English only, the Arabic never touched, every change listed for the client |
+| H8 | Texts awaiting legal review: English problems listed for Eng. Enas, nothing changed |
+| H9 | Meta descriptions written by us in both languages in the message files, marked ours for the client to review |
+| H10 | CSP: cached public pages get a strict policy with scripts from the site itself plus Next's inline start-up scripts; pages built per request (account, selling, sign-in) and the dashboard get per-request nonces |
+| H11 | The CSP is enforced at launch, after a local sweep shows nothing blocked on any page |
+| H12 | WCAG 2.2 AA; a failing colour token gets the smallest change that passes, before and after in the report |
+| H13 | Touch targets at least 24 px everywhere, 44 px for main actions and navigation on phones |
+| H14 | Targets (local production builds, Lighthouse median of 3): performance desktop 95+, mobile 85+; accessibility 100 (95 at least); best practices 95+; SEO 100 (indexing switched on locally); HTML 60 KB or less compressed; first-load JS 200 KB or less compressed; mobile first view 500 KB or less (unit page 700 KB); simulated 4G: LCP 2.5 s or less, CLS 0.1 or less, TBT 200 ms or less |
+| H15 | Lighthouse 12 from npm in a scratch folder outside the repository |
+
+**Part 8.1 (2026-11-28; baseline and tools):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D118 | Our crawler in the repository (`scripts/seo/crawl.mjs`): GET only, same origin, paced, one retry, an honest user agent, no cookies. Seeds: both home pages and the sitemaps; follows the links in the server HTML. Per page PASS/FAIL: status, lang and dir, title (60 characters at most, unique), one h1, valid structured data; indexable pages: description (50 to 165 characters), self canonical, the three hreflang links (reciprocal), Open Graph; private pages: noindex; filtered pages: `noindex, follow` and a canonical to the clean page (H2). `--expect-index` fails a noindex public page (after launch, H1) | reused for the live checks in phase 9 (handover 6, 8) | 1 file |
+| D119 | Measuring: local production builds (core on 8061, the site built and started without a host flag), cold cache, one page at a time. Weight and load time by our own headless Chrome script (desktop 1280 unthrottled; mobile 390 with Lighthouse's slow 4G and a 4x slower CPU: LCP, CLS, TBT as long tasks after the first paint); Lighthouse 12 median of 3 per page and form. Scripts and results in the pause folders, outside the repository (handover 5.4) | numbers that compare like with like | none |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1132,7 +1168,8 @@ Each item is a proposal for Michael to accept or drop.
 1. Canonical + hreflang (ar-EG, en, x-default) on **every** page (aqarexit misses them on home and legal pages).
 2. Unique titles per page with a length budget; unit titles: compound + type + bedrooms + area + code.
 3. Sitemap index split by type and language, real `lastmod` from data, listed units only; no 4 MB single file.
-4. robots.txt without prefix traps (aqarexit's `/buy` rule blocks `/buyers`), filtered listing URLs disallowed.
+4. robots.txt without prefix traps (aqarexit's `/buy` rule blocks `/buyers`); filtered and sorted listing URLs are
+   `noindex, follow` with a canonical to the clean page, not disallowed (Michael 2026-11-28, H2).
 5. Structured data: Organization + WebSite on home, BreadcrumbList everywhere, FAQPage on the FAQ,
    `RealEstateListing` with an `Offer` on unit pages (instead of a bare Product), ItemList on listings and compound
    pages.
@@ -1311,7 +1348,8 @@ first payment and all client texts) is a contract matter for Michael.
       a draft's files answer "not found" to staff, Michael's answer to Q26, D117)
 - [x] Morning review 2026-11-28: D79-D112 accepted; Q23, Q24 and Q26 built (D113-D117), Q25 not built
 
-**Phase 8: English, SEO, quality**
+**Phase 8: English, SEO, quality** (plan approved 2026-11-28, section 2.8, H1-H15)
+- [x] 8.1 Baseline and tools: own crawler, page weight, load time on simulated 4G, Lighthouse (2026-11-28, D118-D119)
 - [ ] Every page and e-mail complete in English
 - [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
 - [ ] Page weight, images, accessibility pass
