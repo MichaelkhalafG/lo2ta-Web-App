@@ -20,7 +20,7 @@ export function RevisionBlock({ rows, className }: { rows: Revision[]; className
     }
 
     return (
-        <div className={cn('overflow-x-auto border-t-2 border-foreground', className)}>
+        <div tabIndex={0} role="region" aria-label={t('table.scroll_region')} className={cn('overflow-x-auto border-t-2 border-foreground', className)}>
             <table className="w-full border-collapse text-sm">
                 <thead>
                     <tr className="border-b text-xs text-muted-foreground">

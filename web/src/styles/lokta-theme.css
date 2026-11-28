@@ -124,6 +124,10 @@
     color-scheme: dark;
     background: var(--color-bg-0);
     color: var(--color-text-1);
+    touch-action: manipulation;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
   body {
     font-family: var(--font-sans);
@@ -161,4 +165,13 @@ body:has([data-wizard]) [data-site-chrome] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-draw, .animate-fade, .lk-rule { animation: none; }
+}
+
+/*
+ * Chrome keeps keyboard focus inside a date input's own parts: the input then matches neither :focus nor
+ * :focus-visible, only :focus-within (phase 8.6 keyboard walk). Outside the layers, so no utility can hide it.
+ */
+input[type='date']:focus-within {
+  outline: var(--stroke-active) solid var(--color-text-1);
+  outline-offset: 3px;
 }

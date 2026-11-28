@@ -276,7 +276,7 @@ function SourcesTable({ value }: { value: MarketValue }) {
                                         {source.ref}
                                     </span>
                                     {source.url ? (
-                                        <a href={source.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium hover:underline">
+                                        <a href={source.url} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-6 items-center gap-1 font-medium hover:underline">
                                             {source.publisher}
                                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                                         </a>
@@ -446,7 +446,7 @@ function PoliciesCard({ policies, developers }: { policies: Policy[]; developers
                                         <span className="font-medium">{policy.developer_name ?? '—'}</span>
                                         {policy.approved ? <Badge variant="success">{t('calculator.policy_approved')}</Badge> : <Badge variant="warning">{t('calculator.policy_not_approved')}</Badge>}
                                     </div>
-                                    <a href={policy.source_url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:underline">
+                                    <a href={policy.source_url} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-6 items-center gap-1 text-xs text-muted-foreground hover:underline">
                                         {policy.source_title}
                                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                     </a>

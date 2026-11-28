@@ -65,7 +65,7 @@ function UserMenu() {
             <DropdownMenuTrigger asChild>
                 <button
                     type="button"
-                    className="flex items-center gap-2 py-1 ps-3 pe-1 text-sm transition-colors hover:bg-accent"
+                    className="flex min-h-11 items-center gap-2 py-1 ps-3 pe-1 text-sm transition-colors hover:bg-accent md:min-h-10"
                     aria-label={t('shell.user_account', 'حساب المستخدم')}
                 >
                     <span className="hidden max-w-[12rem] truncate font-medium sm:block">{admin.name}</span>
@@ -114,7 +114,7 @@ function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
                     return (
                         <li key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
                             {crumb.href !== undefined && !last ? (
-                                <Link href={crumb.href} className="truncate hover:text-foreground hover:underline">
+                                <Link href={crumb.href} className="block truncate leading-6 hover:text-foreground hover:underline">
                                     {crumb.label}
                                 </Link>
                             ) : (

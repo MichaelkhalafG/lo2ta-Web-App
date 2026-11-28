@@ -76,7 +76,7 @@ export default function MatchingIndex({ mode, subject, rows, pick }: Props) {
                         {rows.map((row) => (
                             <li key={row.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
                                 <div className="min-w-0 space-y-1">
-                                    <Link href={mode === 'unit' ? `/dashboard/people/${row.id}` : `/dashboard/units/${row.id}`} className="font-medium underline-offset-4 hover:underline">
+                                    <Link href={mode === 'unit' ? `/dashboard/people/${row.id}` : `/dashboard/units/${row.id}`} className="inline-flex min-h-6 items-center font-medium underline-offset-4 hover:underline">
                                         {row.title}
                                     </Link>
                                     {row.subtitle ? (

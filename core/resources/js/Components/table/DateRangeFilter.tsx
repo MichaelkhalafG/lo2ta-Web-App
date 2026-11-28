@@ -82,7 +82,7 @@ export function DateRangeFilter({
                     <button
                         key={preset.key}
                         type="button"
-                        className="rounded px-1.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        className="inline-flex min-h-6 items-center rounded px-1.5 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         onClick={() => {
                             const [start, end] = preset.range();
                             onChange(start, end);
@@ -94,7 +94,7 @@ export function DateRangeFilter({
                 {from === null && to === null ? null : (
                     <button
                         type="button"
-                        className="rounded px-1.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        className="inline-flex min-h-6 items-center rounded px-1.5 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         onClick={() => onChange(null, null)}
                     >
                         {t('table.range_clear', 'كل المدة')}

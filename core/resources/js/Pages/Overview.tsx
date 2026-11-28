@@ -66,7 +66,7 @@ export default function Overview({ units, texts, legalReview, provisionalSetting
                             <ul className="flex flex-wrap gap-1.5">
                                 {provisionalSettings.map((s) => (
                                     <li key={s.key}>
-                                        <Badge variant="warning" title={s.key}>
+                                        <Badge variant="warning">
                                             {s.label}
                                         </Badge>
                                     </li>

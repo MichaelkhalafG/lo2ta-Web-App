@@ -244,7 +244,7 @@ function Slot({
               </a>
               {d.status === "needs_replacement" ? <span className="text-warning">{t("needsReplacement")}{d.note ? `: ${d.note}` : ""}</span> : null}
               {canRemove ? (
-                <button type="button" onClick={() => onRemove(d)} className="ms-auto text-text-3 hover:text-error">
+                <button type="button" onClick={() => onRemove(d)} className="ms-auto inline-flex min-h-11 items-center px-2 text-text-3 hover:text-error md:min-h-8">
                   {t("remove")}
                 </button>
               ) : null}

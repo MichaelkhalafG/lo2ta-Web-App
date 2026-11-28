@@ -922,6 +922,16 @@ Michael's answers (2026-11-28): all A.
 | D139 | Cards use the card copy; the unit gallery gives tiles and the phone strip a `srcset` of the card and the full copy (the browser picks by width), the first photo eager with high priority, the rest lazy; the enlarged viewer and Open Graph keep the full copy | phones fetch the small copy | markup only |
 | D140 | Fonts stay self-hosted, one file per script by unicode-range (the Latin-ext file is never fetched for our texts); only the two Alexandria files a page needs are preloaded; IBM Plex Mono (annotations) is fetched when used, no longer preloaded ahead of the main fonts and the first image | 91 KB of fonts per page, now with the right priority | 1 line |
 
+**Part 8.6 (2026-11-28; accessibility, WCAG 2.2 AA, H12, H13):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D141 | The audit: axe-core 4.10.2 (the engine inside Lighthouse; scratch install) on 48 pages (18 public, 11 of the seller's, 19 of the dashboard) in Arabic and English at 1280 and 390, with a touch-target scan at 390 and a keyboard walk (40 Tab stops a page: a visible focus mark, not under a fixed bar); and a check that every screen-reader name is in the page's language. Results before and after in the pause folder | one repeatable measure for both apps | none |
+| D142 | Contrast (H12): no colour token changed. Every text token passes AA on every surface it is used on (axe: 0 contrast findings on rendered pages). The only pairs under AA are not used as text on that colour: text-3 on surface-3 (surface-3 is never a text background), line-strong on surface-2 and 3 (the hover state of outlined buttons, which carry visible text, so their border is not what identifies them, 1.4.11), and paper-line on paper (a decorative rule) | H12: the smallest change that passes is none | none |
+| D143 | Touch targets (H13): site: the logo link, the compound breadcrumb and the wizard's photo and document controls are 44 px on phones (32 px from md up); dashboard: the shared button is 44 px on phones (36-40 from md up), the account menu 44, and sort headers, date presets, breadcrumbs, links in tables, source links and the matching list's links at least 24 px. What stays under 44 on phones are 24 px table controls (sort headers, date presets, toggle switches, links in tables), which meet the 24 px rule and are not main actions | AA everywhere, 44 for main actions and navigation on phones | classes |
+| D144 | Names and focus: the logo link was named "Main menu" (the navigation's label); now "Lokta, home page" / "لقطة، الصفحة الرئيسية". The listing's phone filters switch has its own name and is out of the way on wide screens (axe). The history table's sideways scroll area is reachable and named (axe). A keyboard-focused date input matches only `:focus-within` in Chrome: both apps outline it there, outside the CSS layers so no utility hides it. The dashboard overview's badges no longer carry the internal setting key as a tooltip (read out by screen readers) | found by the audit | lines |
+| D145 | Both apps honour `prefers-reduced-motion` (animations and transitions cut to nothing) and set `touch-action: manipulation`; the dashboard gets `theme-color` (the site had it) | web interface guidelines | CSS |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1396,6 +1406,7 @@ first payment and all client texts) is a contract matter for Michael.
 - [x] 8.3 Page weight: the browser gets only the texts each section's client components use (2026-11-28, D125-D126)
 - [x] 8.4 SEO: indexing switch, robots, sitemaps, metadata, structured data, Open Graph (2026-11-28, D127-D137)
 - [x] 8.5 Images and fonts: card copies of photos with srcset, font preloads (2026-11-28, D138-D140)
+- [x] 8.6 Accessibility pass of the site and the dashboard, WCAG 2.2 AA (2026-11-28, D141-D145)
 - [ ] Every page and e-mail complete in English
 - [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
 - [ ] Page weight, images, accessibility pass

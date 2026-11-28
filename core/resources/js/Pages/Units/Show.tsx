@@ -142,7 +142,7 @@ export default function UnitShow(props: Props) {
                     {[unit.code, unit.reference].filter(Boolean).join(' · ')}
                 </span>
                 {unit.public_url ? (
-                    <a href={unit.public_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm underline underline-offset-4">
+                    <a href={unit.public_url} target="_blank" rel="noreferrer" className="inline-flex min-h-6 items-center gap-1 text-sm underline underline-offset-4">
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         {t('units.open_public')}
                     </a>
@@ -270,7 +270,7 @@ function DecisionCard({ unit, blockers, can, lastReview, noteFields }: Props) {
             ) : null}
             {can.flags ? <FlagsBlock unit={unit} canVerify={can.verify} /> : null}
             {can.flags ? (
-                <Link href={`/dashboard/matching?unit=${unit.id}`} className="block text-sm underline underline-offset-4">
+                <Link href={`/dashboard/matching?unit=${unit.id}`} className="block text-sm leading-6 underline underline-offset-4">
                     {t('matching.find_buyers')}
                 </Link>
             ) : null}
@@ -787,7 +787,7 @@ function DuplicatesCard({ duplicates, overrides }: Props) {
                         <span>{t(`duplicates.kinds.${d.kind}`, d.kind)}</span>
                         <span className="text-muted-foreground">{t(`duplicates.stages.${d.stage}`, d.stage)}</span>
                         {d.other && d.other_id ? (
-                            <Link href={`/dashboard/units/${d.other_id}`} className="font-mono underline underline-offset-4" dir="ltr">
+                            <Link href={`/dashboard/units/${d.other_id}`} className="inline-flex min-h-6 items-center font-mono underline underline-offset-4" dir="ltr">
                                 {t('units.duplicates.with', { unit: d.other })}
                             </Link>
                         ) : null}

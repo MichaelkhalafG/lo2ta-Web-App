@@ -132,7 +132,7 @@ export function PhotoManager({
               <div className="flex flex-wrap items-center gap-2 text-micro">
                 {p.is_cover ? <span className="text-gold">{t("cover")}</span> : null}
                 {p.is_hidden ? <span className="text-warning">{t("hidden")}</span> : null}
-                <label className="flex items-center gap-1 text-text-2">
+                <label className="flex min-h-11 items-center gap-1 text-text-2 md:min-h-6">
                   <input
                     type="checkbox"
                     checked={p.is_project_image}
@@ -143,17 +143,17 @@ export function PhotoManager({
                 </label>
               </div>
               <div className="flex items-center gap-1 text-small">
-                <button type="button" disabled={i === 0} onClick={() => move(p.id, i - 1)} className="px-2 text-text-2 disabled:opacity-30" aria-label={t("moveEarlier")}>
+                <button type="button" disabled={i === 0} onClick={() => move(p.id, i - 1)} className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-text-2 disabled:opacity-30 md:min-h-8 md:min-w-8" aria-label={t("moveEarlier")}>
                   <span aria-hidden="true" className="inline-block rtl:rotate-180">
                     ←
                   </span>
                 </button>
-                <button type="button" disabled={i === photos.length - 1} onClick={() => move(p.id, i + 1)} className="px-2 text-text-2 disabled:opacity-30" aria-label={t("moveLater")}>
+                <button type="button" disabled={i === photos.length - 1} onClick={() => move(p.id, i + 1)} className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-text-2 disabled:opacity-30 md:min-h-8 md:min-w-8" aria-label={t("moveLater")}>
                   <span aria-hidden="true" className="inline-block rtl:rotate-180">
                     →
                   </span>
                 </button>
-                <button type="button" onClick={() => void remove(p)} className="ms-auto text-text-3 hover:text-error">
+                <button type="button" onClick={() => void remove(p)} className="ms-auto inline-flex min-h-11 items-center px-2 text-text-3 hover:text-error md:min-h-8">
                   {t("remove")}
                 </button>
               </div>
@@ -198,7 +198,7 @@ export function PhotoManager({
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- private image, see above */}
             <img src={`/api/seller/${unit.id}/photos/${plan.id}`} alt={t("floorPlan")} className="h-24 w-32 rounded-sm object-contain" />
-            <button type="button" onClick={() => void remove(plan)} className="text-small text-text-3 hover:text-error">
+            <button type="button" onClick={() => void remove(plan)} className="inline-flex min-h-11 items-center px-2 text-small text-text-3 hover:text-error md:min-h-8">
               {t("remove")}
             </button>
           </div>

@@ -336,7 +336,7 @@ export function DataTable<Row>({
                                     <button
                                         type="button"
                                         onClick={() => toggleSort(sortName(column.key))}
-                                        className="inline-flex items-center gap-1 rounded transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                        className="inline-flex min-h-6 items-center gap-1 rounded transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                     >
                                         {column.header}
                                         {meta.sort !== sortName(column.key) ? (

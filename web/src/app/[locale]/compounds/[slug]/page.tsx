@@ -46,7 +46,7 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
       {compound.units.length > 0 ? <JsonLd data={itemList(compound.units.filter((u) => u.slug).map((u) => `/units/${u.slug}`), locale)} /> : null}
       <div className="mx-auto flex max-w-7xl flex-col gap-8">
         <nav aria-label={t("breadcrumb")} className="flex gap-2 text-small text-text-3">
-          <Link href="/compounds" className="hover:text-text-1">
+          <Link href="/compounds" className="inline-flex min-h-control-md items-center hover:text-text-1">
             {t("index")}
           </Link>
           <span aria-hidden="true">/</span>

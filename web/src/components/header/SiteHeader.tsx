@@ -42,7 +42,7 @@ export async function SiteHeader() {
       </a>
       <div className="flex h-header items-stretch justify-between ps-gutter-mobile pe-gutter-mobile xl:ps-12 xl:pe-10">
         <div className="flex items-center gap-7">
-          <Link href="/" aria-label={t("main")} className="flex items-center">
+          <Link href="/" aria-label={t("homeLink")} className="flex min-h-11 items-center">
             <Wordmark />
           </Link>
           <nav aria-label={t("main")} className="hidden self-stretch text-body whitespace-nowrap text-text-2 xl:flex">

@@ -91,7 +91,7 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
             ))}
           </fieldset>
 
-          <input type="checkbox" id="filters-toggle" className="peer/filters sr-only" aria-controls="filters-panel" />
+          <input type="checkbox" id="filters-toggle" className="peer/filters sr-only md:hidden" aria-controls="filters-panel" aria-label={t("filters")} />
           <div className="grid grid-cols-2 rounded-sm border border-line-strong md:contents">
             <label
               htmlFor="filters-toggle"

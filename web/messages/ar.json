@@ -46,7 +46,8 @@
     "menu": "القائمة",
     "closeMenu": "إغلاق القائمة",
     "switchLanguage": "English",
-    "switchLanguageLabel": "View this page in English"
+    "switchLanguageLabel": "View this page in English",
+    "homeLink": "لقطة، الصفحة الرئيسية"
   },
   "footer": {
     "platform": "المنصّة",
