@@ -73,3 +73,29 @@ it('makes the session cookie Secure in production unless told otherwise (M4)', f
         ->and($read(['APP_ENV' => 'local', 'SESSION_SECURE_COOKIE' => null]))->toBeFalse()
         ->and($read(['APP_ENV' => 'production', 'SESSION_SECURE_COOKIE' => 'false']))->toBeFalse();
 });
+
+// Phase 8.7 (H10, H11): the enforced Content-Security-Policy.
+it('gives every dashboard page a fresh nonce policy that its own scripts carry, and the API nothing at all', function () {
+    $first = $this->get('/dashboard/login');
+    $policy = (string) $first->headers->get('Content-Security-Policy');
+    preg_match("/script-src 'self' 'nonce-([A-Za-z0-9+\/=]+)'/", $policy, $m);
+    expect($m[1] ?? null)->not->toBeNull()
+        ->and($policy)->not->toContain('unsafe-eval')
+        ->and($policy)->toContain("object-src 'none'")->toContain("base-uri 'self'")->toContain("form-action 'self'")
+        ->and($policy)->toContain("frame-ancestors 'none'");
+    // Only the style directive may allow inline (React style attributes); scripts never.
+    expect(preg_match("/script-src[^;]*'unsafe-inline'/", $policy))->toBe(0);
+    // Every script tag of the page carries this request's nonce.
+    preg_match_all('/<script\b[^>]*>/i', (string) $first->getContent(), $tags);
+    foreach ($tags[0] as $tag) {
+        if (! str_contains($tag, 'application/json')) {
+            expect($tag)->toContain('nonce="'.$m[1].'"');
+        }
+    }
+    // A new request, a new nonce.
+    preg_match("/'nonce-([^']+)'/", (string) $this->get('/dashboard/login')->headers->get('Content-Security-Policy'), $again);
+    expect($again[1] ?? null)->not->toBe($m[1]);
+
+    $this->getJson('/api/v1/areas', apiHeaders())->assertHeader('Content-Security-Policy', SecurityHeaders::DENY_ALL);
+    $this->get('/')->assertHeader('Content-Security-Policy', SecurityHeaders::DENY_ALL);
+});

@@ -932,6 +932,16 @@ Michael's answers (2026-11-28): all A.
 | D144 | Names and focus: the logo link was named "Main menu" (the navigation's label); now "Lokta, home page" / "لقطة، الصفحة الرئيسية". The listing's phone filters switch has its own name and is out of the way on wide screens (axe). The history table's sideways scroll area is reachable and named (axe). A keyboard-focused date input matches only `:focus-within` in Chrome: both apps outline it there, outside the CSS layers so no utility hides it. The dashboard overview's badges no longer carry the internal setting key as a tooltip (read out by screen readers) | found by the audit | lines |
 | D145 | Both apps honour `prefers-reduced-motion` (animations and transitions cut to nothing) and set `touch-action: manipulation`; the dashboard gets `theme-color` (the site had it) | web interface guidelines | CSS |
 
+**Part 8.7 (2026-11-28; Content Security Policy, H10, H11, enforced):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D146 | Site, cached pages (static or ISR): `script-src 'self' 'unsafe-inline'` (Next's inline start-up scripts), styles `'self' 'unsafe-inline'`, images from the site, `data:`, `blob:` and the core's public address, fonts and connections to the site only, workers `'self' blob:`, no frames, objects or media, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `upgrade-insecure-requests` in production. No `unsafe-eval` in production (development only, for Next's dev build) | H10 | 1 file (`web/src/lib/csp.ts`) |
+| D147 | Site, pages built per request for one person (account, the sell page and wizard, sign-in, registration, password reset, e-mail confirmation): the same policy with a fresh 16-byte nonce and `'strict-dynamic'` instead of `'unsafe-inline'`. The proxy (`web/src/proxy.ts`) sets it on the request it hands to the render (Next puts the nonce on its scripts) and on the answer; a policy header sent by the visitor is dropped first. "Forgot password" is prerendered, so it keeps the cached-page policy (the sweep caught its scripts blocked under a nonce) | H10 | 1 file |
+| D148 | The wizard's HEIC converter uses heic-to's CSP build (the same version, 1.6.7, without `new Function`); it runs in a `blob:` worker. Checked with an invented HEIC photo uploaded through step 5 under the enforced policy (converted, uploaded, nothing blocked; the test photo removed again) | eval is never allowed | 1 import |
+| D149 | Dashboard: every page gets a fresh nonce from Laravel's Vite helper, which puts it on its tags: `script-src 'self' 'nonce-…'` (no inline script, no eval), styles `'self' 'unsafe-inline'` (React style attributes), images `'self' data: blob:`, no frames or objects, `base-uri` and `form-action 'self'`, `frame-ancestors 'none'`; the Vite dev server is allowed only outside production while it runs. Every other core answer (the API, redirects, errors) gets `default-src 'none'`; a file download keeps its own sandbox policy | H10 | 1 middleware |
+| D150 | Enforced from the start (H11): the sweep (public pages, the seller's pages and the dashboard in both languages, plus calculator, gallery, filters, language link, sign-in, favorite, request panel, wizard autosave and HEIC upload, dashboard sorting, navigation and dialogs) found nothing blocked after D147's fix | H11 | none |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1407,6 +1417,7 @@ first payment and all client texts) is a contract matter for Michael.
 - [x] 8.4 SEO: indexing switch, robots, sitemaps, metadata, structured data, Open Graph (2026-11-28, D127-D137)
 - [x] 8.5 Images and fonts: card copies of photos with srcset, font preloads (2026-11-28, D138-D140)
 - [x] 8.6 Accessibility pass of the site and the dashboard, WCAG 2.2 AA (2026-11-28, D141-D145)
+- [x] 8.7 Content Security Policy on the site, the dashboard and the API, enforced (2026-11-28, D146-D150)
 - [ ] Every page and e-mail complete in English
 - [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
 - [ ] Page weight, images, accessibility pass

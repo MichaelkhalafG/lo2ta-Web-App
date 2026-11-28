@@ -44,7 +44,8 @@ export async function prepareImage(file: File, maxSide: number): Promise<File | 
     // Safari reads HEIC itself; elsewhere the decoder is loaded now, never before.
     bitmap = await decode(file);
     if (!bitmap) {
-      const { heicTo } = await import("heic-to/next");
+      // The CSP build: the same decoder without eval, so it runs under the site's policy (phase 8.7, H10).
+      const { heicTo } = await import("heic-to/csp");
       bitmap = await heicTo({ blob: file, type: "bitmap" }).catch(() => null);
     }
   }
