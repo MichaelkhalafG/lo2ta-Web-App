@@ -942,6 +942,14 @@ Michael's answers (2026-11-28): all A.
 | D149 | Dashboard: every page gets a fresh nonce from Laravel's Vite helper, which puts it on its tags: `script-src 'self' 'nonce-…'` (no inline script, no eval), styles `'self' 'unsafe-inline'` (React style attributes), images `'self' data: blob:`, no frames or objects, `base-uri` and `form-action 'self'`, `frame-ancestors 'none'`; the Vite dev server is allowed only outside production while it runs. Every other core answer (the API, redirects, errors) gets `default-src 'none'`; a file download keeps its own sandbox policy | H10 | 1 middleware |
 | D150 | Enforced from the start (H11): the sweep (public pages, the seller's pages and the dashboard in both languages, plus calculator, gallery, filters, language link, sign-in, favorite, request panel, wizard autosave and HEIC upload, dashboard sorting, navigation and dialogs) found nothing blocked after D147's fix | H11 | none |
 
+**Part 8.8 (2026-11-28; closing pass):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D151 | Closing measurements as the baseline (D119), on a build with indexing on (H14): weight and 4G load time three times, the median per page and metric, with the best of three for TBT; Lighthouse 12 median of 3. Another project's session ran on the machine at the same time: CPU load was logged every 30 s (18:41 to 19:43 Cairo) and the timing figures are marked as measured under load | Michael 2026-11-28: report TBT under load, median and best | none |
+| D152 | The compound page gets a hidden level-2 heading (the unit count) above its cards, whose own headings are level 3: Lighthouse's heading-order audit (accessibility 98 on that page) | H14 accessibility 100 | 1 line |
+| D153 | Review against the React and Next.js practices (vercel-react-best-practices): render modes of every page unchanged from the baseline build (static stays static; robots and sitemaps added); texts per section (8.3), the HEIC decoder loaded only when needed, fonts and the first photo with priority, no new client-side waterfalls; no change needed | the closing review of the plan | none |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1409,7 +1417,7 @@ first payment and all client texts) is a contract matter for Michael.
       a draft's files answer "not found" to staff, Michael's answer to Q26, D117)
 - [x] Morning review 2026-11-28: D79-D112 accepted; Q23, Q24 and Q26 built (D113-D117), Q25 not built
 
-**Phase 8: English, SEO, quality** (plan approved 2026-11-28, section 2.8, H1-H15)
+**Phase 8: English, SEO, quality** (plan approved 2026-11-28, section 2.8, H1-H15; built 2026-11-28, D118-D153)
 - [x] 8.1 Baseline and tools: own crawler, page weight, load time on simulated 4G, Lighthouse (2026-11-28, D118-D119)
 - [x] 8.2 English review of the site, dashboard, e-mails and exit report (2026-11-28, D120-D124,
       `docs/ENGLISH_REVIEW_2026-11-28.md`)
@@ -1418,9 +1426,9 @@ first payment and all client texts) is a contract matter for Michael.
 - [x] 8.5 Images and fonts: card copies of photos with srcset, font preloads (2026-11-28, D138-D140)
 - [x] 8.6 Accessibility pass of the site and the dashboard, WCAG 2.2 AA (2026-11-28, D141-D145)
 - [x] 8.7 Content Security Policy on the site, the dashboard and the API, enforced (2026-11-28, D146-D150)
-- [ ] Every page and e-mail complete in English
-- [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
-- [ ] Page weight, images, accessibility pass
+- [x] Every page and e-mail complete in English (8.2)
+- [x] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL) (8.4, 8.8)
+- [x] Page weight, images, accessibility pass (8.3, 8.5, 8.6); Content Security Policy (8.7); closing pass (8.8, D151-D153)
 
 **Phase 9: Delivery**
 - [ ] Placeholder report from the dashboard: every text still waiting for the client

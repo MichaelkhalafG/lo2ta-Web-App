@@ -60,11 +60,15 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
         {compound.units.length === 0 ? (
           <p className="rounded-sm border border-line bg-surface-1 p-8 text-center text-body text-text-2">{t("empty")}</p>
         ) : (
+          <>
+          {/* The cards' own headings are h3: this level keeps the outline in order for screen readers (8.8). */}
+          <h2 className="sr-only">{t("count", { count: compound.units.length })}</h2>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {compound.units.map((unit) => (
               <UnitCard key={unit.code} unit={unit} words={words} />
             ))}
           </div>
+          </>
         )}
         <Link href={`/opportunities`} className="inline-flex min-h-control-md items-center self-start text-small text-text-1 underline underline-offset-4">
           {t("all")}

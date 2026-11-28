@@ -138,6 +138,12 @@ the settings cache; before that the cached settings list does not know the key a
 `/dashboard/lists/compounds`, `/dashboard/lists/developers` (with their POST and PUT), `/dashboard/site-texts` and
 `/dashboard/site-texts/{siteText}`; `?export=csv` on the five list screens (admin only).
 
+**Phase 8 on the first deploy (summary):** migration `2026_11_28_100400_add_photo_card_copies` after the Phase 7 ones,
+then `php artisan photos:card-copies` (dry run first); web environment: `SITE_URL` (public address), `CORE_PUBLIC_URL`
+(only if the photos are served from another address than `CORE_API_URL`), and `SITE_INDEXABLE=true` only at launch;
+the API allow-list gets `GET /api/v1/sitemap`; the host adds no Content-Security-Policy of its own. After launch:
+submit the sitemap in Search Console and Bing, and run `node scripts/seo/crawl.mjs https://loktaeg.com --expect-index`.
+
 **Phase 8 (Content Security Policy, part 8.7):** the policies are enforced by the apps themselves; the host must not
 add its own `Content-Security-Policy` header (two policies would both apply). If the public photos are served from
 another address than `CORE_API_URL` (a CDN, or core reached internally), set `CORE_PUBLIC_URL` in the web app's
