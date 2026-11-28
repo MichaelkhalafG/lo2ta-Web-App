@@ -35,6 +35,8 @@ class UnitPhoto extends Model
             'sort' => 'integer',
             'width' => 'integer',
             'height' => 'integer',
+            'card_width' => 'integer',
+            'card_height' => 'integer',
             'bytes' => 'integer',
         ];
     }

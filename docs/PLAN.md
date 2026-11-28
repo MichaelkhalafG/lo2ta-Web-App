@@ -914,6 +914,14 @@ Michael's answers (2026-11-28): all A.
 | D136 | The language link goes straight to the other language's address (Arabic without a prefix): next-intl's link went through `/ar/...`, which redirected (307) to the same page, 50 times in the baseline crawl | real links (5.1 point 6), no redirect hop | 1 component |
 | D137 | Crawler rules: a numbered page keeps `?page=n` in its canonical; "https://site" and "https://site/" are the same address; a public page that says noindex on purpose (a compound with no unit, Q14) is noted, and fails only if the sitemap lists it; every sitemap URL must answer 200, be public and (after launch) be indexable | the rules match H2 and Q14 | script |
 
+**Part 8.5 (2026-11-28; images and fonts):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D138 | Every public photo gets a second public copy at most 800 px wide (same WebP quality, its own random name; `unit_photos.public_card_path`, `card_width`, `card_height`), written at publish and deleted with the full copy on hiding, withdrawal or deletion. `php artisan photos:card-copies` (with `--dry-run`) makes it for photos published before; it skips a photo that has one | cards showed the up-to-2,000 px copy about 400 px wide (5.3 point 3: fixed widths) | 1 migration |
+| D139 | Cards use the card copy; the unit gallery gives tiles and the phone strip a `srcset` of the card and the full copy (the browser picks by width), the first photo eager with high priority, the rest lazy; the enlarged viewer and Open Graph keep the full copy | phones fetch the small copy | markup only |
+| D140 | Fonts stay self-hosted, one file per script by unicode-range (the Latin-ext file is never fetched for our texts); only the two Alexandria files a page needs are preloaded; IBM Plex Mono (annotations) is fetched when used, no longer preloaded ahead of the main fonts and the first image | 91 KB of fonts per page, now with the right priority | 1 line |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1387,6 +1395,7 @@ first payment and all client texts) is a contract matter for Michael.
       `docs/ENGLISH_REVIEW_2026-11-28.md`)
 - [x] 8.3 Page weight: the browser gets only the texts each section's client components use (2026-11-28, D125-D126)
 - [x] 8.4 SEO: indexing switch, robots, sitemaps, metadata, structured data, Open Graph (2026-11-28, D127-D137)
+- [x] 8.5 Images and fonts: card copies of photos with srcset, font preloads (2026-11-28, D138-D140)
 - [ ] Every page and e-mail complete in English
 - [ ] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL)
 - [ ] Page weight, images, accessibility pass

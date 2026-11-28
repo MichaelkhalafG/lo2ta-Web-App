@@ -138,6 +138,10 @@ the settings cache; before that the cached settings list does not know the key a
 `/dashboard/lists/compounds`, `/dashboard/lists/developers` (with their POST and PUT), `/dashboard/site-texts` and
 `/dashboard/site-texts/{siteText}`; `?export=csv` on the five list screens (admin only).
 
+**Phase 8 (images, part 8.5):** run the migration `2026_11_28_100400_add_photo_card_copies`, then once
+`php artisan photos:card-copies --dry-run` and `php artisan photos:card-copies` (card copies of photos published
+before; nothing to do on a first deploy with no units, safe to run again).
+
 **Phase 8 (SEO, part 8.4):** the web app's environment gets `SITE_INDEXABLE=true` in production **at launch only**
 (H1; every other build stays noindex), and `SITE_URL` must be the public address (canonical links, sitemaps, Open
 Graph). The new core route `GET /api/v1/sitemap` goes on the API allow-list (section 3). After launch, submit

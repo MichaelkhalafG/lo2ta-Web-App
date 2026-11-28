@@ -82,6 +82,12 @@ class UnitResource extends JsonResource
                 'src' => Storage::disk('public')->url((string) $p->public_path),
                 'width' => $p->width,
                 'height' => $p->height,
+                // The narrower public copy for thumbnails and phones (phase 8.5); null until it exists.
+                'card' => is_string($p->public_card_path) ? [
+                    'src' => Storage::disk('public')->url($p->public_card_path),
+                    'width' => $p->card_width,
+                    'height' => $p->card_height,
+                ] : null,
                 'is_project_image' => $p->is_project_image,
             ])->values()->all(),
             'money' => [

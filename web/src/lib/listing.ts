@@ -59,7 +59,8 @@ export type UnitDetail = {
   facade: string[] | null;
   description: string | null;
   features: { code: string; group: string; name: string }[];
-  photos: { kind: "photo" | "floor_plan"; src: string; width: number; height: number; is_project_image: boolean }[];
+  /** `card`: the narrower public copy (at most 800 px wide, phase 8.5) for thumbnails and phones; null until made. */
+  photos: { kind: "photo" | "floor_plan"; src: string; width: number; height: number; card?: { src: string; width: number; height: number } | null; is_project_image: boolean }[];
   money: {
     total_price: number | null;
     paid_amount: number | null;

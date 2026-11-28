@@ -150,8 +150,10 @@ final class UploadService
     public static function deletePhotoFiles(UnitPhoto $photo): void
     {
         Storage::disk(self::PRIVATE_DISK)->delete($photo->path);
-        if (is_string($photo->public_path)) {
-            Storage::disk(self::PUBLIC_DISK)->delete($photo->public_path);
+        foreach ([$photo->public_path, $photo->public_card_path] as $public) {
+            if (is_string($public)) {
+                Storage::disk(self::PUBLIC_DISK)->delete($public);
+            }
         }
     }
 

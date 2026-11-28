@@ -7,7 +7,7 @@
  * The viewer holds the photos in order, then the floor plan.
  */
 
-export type Picture = { src: string; width: number; height: number; is_project_image: boolean; kind: "photo" | "floor_plan" };
+export type Picture = { src: string; width: number; height: number; card?: { src: string; width: number; height: number } | null; is_project_image: boolean; kind: "photo" | "floor_plan" };
 
 export type GalleryLayout = {
   /** Every picture in viewer order: photos first, the floor plan last. */

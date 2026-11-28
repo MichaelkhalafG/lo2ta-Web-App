@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { arrowStep, galleryLayout, step, type Picture } from "@/lib/gallery";
 
+/** The card copy for small slots and phones, the full copy for wide ones (phase 8.5); none until a card copy exists. */
+function srcSet(p: Picture): string | undefined {
+  return p.card ? `${p.card.src} ${p.card.width}w, ${p.src} ${p.width}w` : undefined;
+}
+
 export type GalleryWords = {
   photos: string;
   photoN: string;
@@ -69,6 +74,8 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
         {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size WebP from core */}
         <img
           src={p.src}
+          srcSet={srcSet(p)}
+          sizes={i === 0 ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 20vw, 50vw"}
           alt={alt(i)}
           width={p.width}
           height={p.height}
@@ -136,7 +143,7 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
               className={`block aspect-[4/3] w-full shrink-0 snap-start ${p.kind === "floor_plan" ? "bg-bg-1" : "bg-surface-1"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size WebP from core */}
-              <img src={p.src} alt={alt(i)} width={p.width} height={p.height} loading={i === 0 ? undefined : "lazy"} className={`size-full ${p.kind === "floor_plan" ? "object-contain p-4" : "object-cover"}`} />
+              <img src={p.src} srcSet={srcSet(p)} sizes="100vw" alt={alt(i)} width={p.width} height={p.height} loading={i === 0 ? undefined : "lazy"} fetchPriority={i === 0 ? "high" : undefined} className={`size-full ${p.kind === "floor_plan" ? "object-contain p-4" : "object-cover"}`} />
             </a>
           ))}
         </div>

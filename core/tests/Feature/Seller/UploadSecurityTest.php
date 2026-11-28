@@ -364,3 +364,33 @@ it('refuses every seller route without a signed-in user or without the server ke
 
     expect(UnitDocument::query()->count())->toBe(0)->and(DocumentType::Contract->value)->toBe('contract');
 });
+
+// Phase 8.5 (PLAN 5.3 point 3): a narrower public copy for cards and thumbnails, under its own random name, removed
+// with the full copy; photos published before it get one from photos:card-copies (safe to run again).
+it('publishes a card copy at most 800 px wide under its own name, removes it on hiding, and backfills older photos', function () {
+    photoUpload($this->unit, $this->h, upload('p.jpg', testImage('jpeg', 1800, 1200)))->assertCreated();
+    $photo = UnitPhoto::query()->sole();
+
+    app(PhotoPublisher::class)->publish($photo);
+    $photo->refresh();
+    $card = (string) $photo->public_card_path;
+    [$width, $height] = getimagesizefromstring((string) Storage::disk(UploadService::PUBLIC_DISK)->get($card)) ?: [0, 0];
+    expect($card)->toMatch('/^units\/[a-f0-9]{40}\.webp$/')
+        ->and(basename($card))->not->toBe(basename((string) $photo->public_path))
+        ->and([$width, $height])->toBe([800, 533])
+        ->and([$photo->card_width, $photo->card_height])->toBe([800, 533]);
+
+    app(PhotoPublisher::class)->withdraw($photo);
+    expect(Storage::disk(UploadService::PUBLIC_DISK)->allFiles())->toBe([])
+        ->and($photo->refresh()->public_card_path)->toBeNull();
+
+    // A photo published before the card copy existed.
+    app(PhotoPublisher::class)->publish($photo);
+    Storage::disk(UploadService::PUBLIC_DISK)->delete((string) $photo->refresh()->public_card_path);
+    $photo->forceFill(['public_card_path' => null, 'card_width' => null, 'card_height' => null])->save();
+    $this->artisan('photos:card-copies', ['--dry-run' => true])->expectsOutput('would make 1 card copies')->assertSuccessful();
+    expect($photo->refresh()->public_card_path)->toBeNull();
+    $this->artisan('photos:card-copies')->expectsOutput('made 1 card copies of 1')->assertSuccessful();
+    expect(Storage::disk(UploadService::PUBLIC_DISK)->exists((string) $photo->refresh()->public_card_path))->toBeTrue();
+    $this->artisan('photos:card-copies')->expectsOutput('made 0 card copies of 0')->assertSuccessful();
+});

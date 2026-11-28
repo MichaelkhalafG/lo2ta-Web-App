@@ -65,6 +65,9 @@ export const plexMono = localFont({
   ],
   variable: "--font-plex-mono",
   display: "swap",
+  // Annotations only (sheet numbers, codes): fetched when a page uses them, not preloaded ahead of the main fonts
+  // and the first image (phase 8.5).
+  preload: false,
   // No generated Arial fallback face: Arial has Arabic and Latin glyphs, so it would catch characters meant for
   // the next Alexandria file in the stack (one file per script, by unicode-range).
   adjustFontFallback: false,

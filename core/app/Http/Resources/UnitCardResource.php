@@ -60,10 +60,11 @@ class UnitCardResource extends JsonResource
             'is_verified' => $unit->isVerified(),
             'deal_tag' => $unit->deal_tag,
             'is_reserved' => $unit->state->value === 'reserved',
+            // The card copy (at most 800 px wide, phase 8.5) when there is one; the full copy otherwise.
             'cover' => $cover instanceof UnitPhoto && is_string($cover->public_path) ? [
-                'src' => Storage::disk('public')->url($cover->public_path),
-                'width' => $cover->width,
-                'height' => $cover->height,
+                'src' => Storage::disk('public')->url($cover->public_card_path ?? $cover->public_path),
+                'width' => $cover->public_card_path !== null ? $cover->card_width : $cover->width,
+                'height' => $cover->public_card_path !== null ? $cover->card_height : $cover->height,
                 'is_project_image' => $cover->is_project_image,
             ] : null,
         ];

@@ -98,6 +98,29 @@ final class ImageSanitizer
         return $image;
     }
 
+    /**
+     * A smaller WebP of an already sanitized photo for cards and thumbnails (phase 8.5, PLAN 5.3 point 3): at most
+     * `$width` wide, same quality; a photo already that narrow is re-encoded as it is.
+     *
+     * @return array{bytes: string, width: int, height: int}
+     */
+    public static function narrower(string $webp, int $width): array
+    {
+        $image = @imagecreatefromstring($webp);
+        if (! $image instanceof GdImage) {
+            throw new UploadRefused('image_unreadable');
+        }
+        $w = imagesx($image);
+        $h = imagesy($image);
+        if ($w > $width) {
+            // Scale by width (a card is a fixed width), never above the original.
+            $image = self::fit($image, $w >= $h ? $width : max(1, (int) round($h * $width / $w)));
+        }
+        $out = self::encode($image, FileSniffer::WEBP);
+
+        return ['bytes' => $out['bytes'], 'width' => $out['width'], 'height' => $out['height']];
+    }
+
     private static function fit(GdImage $image, int $maxSide): GdImage
     {
         $width = imagesx($image);
