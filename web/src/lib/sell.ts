@@ -185,6 +185,24 @@ export function problemsOf(unit: SellerUnit, step: 1 | 2 | 3 | 4 | 5): ProblemMa
 /** The six steps of the seller form. */
 export const STEPS = 6;
 
+const STEP_FIELDS: Record<1 | 2 | 3 | 5, readonly string[]> = {
+  1: ["developer", "developer_other", "compound", "compound_other", "area", "area_other", "main_type", "sub_type", "contract_number", "unit_number", "contract_year", "contract_month"],
+  2: ["size_m2", "garden_m2", "roof_m2", "floor", "bedrooms", "bathrooms", "finishing", "delivery_status", "delivery_year", "delivery_month", "facade", "features"],
+  3: ["total_price", "paid_amount", "market_price_estimate", "installment_amount", "installment_frequency", "next_due_date", "years_left", "annual_extra_amount", "delivery_payment", "accepts_less", "lowest_accepted_amount", "has_overdue", "overdue_count", "overdue_amount", "overdue_settlement", "maintenance_due", "transfer_fee_bp", "transfer_fee_fixed"],
+  5: ["description"],
+};
+
+/** The step that holds a field the team commented on (its notes link there), or null for one no step shows. */
+export function stepOfField(field: string): 1 | 2 | 3 | 5 | null {
+  for (const step of [1, 2, 3, 5] as const) {
+    if (STEP_FIELDS[step].includes(field)) {
+      return step;
+    }
+  }
+
+  return null;
+}
+
 export type StepState = "done" | "current" | "open" | "locked";
 
 /**

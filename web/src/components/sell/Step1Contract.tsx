@@ -121,13 +121,18 @@ export function Step1Contract() {
         <Pills label={t("subType")} required value={values.sub_type} onChange={(v) => set("sub_type", v)} options={subTypes.map((s) => ({ value: s.code, label: s.label }))} error={errors.sub_type} />
       ) : null}
 
+      {/* The two private numbers with their note right under them (UX register U12: say it where it is typed). */}
+      <div className="flex flex-col gap-3">
+        <div className="grid gap-5 md:grid-cols-2">
+          <TextInput label={t("contractNumber")} required dir="ltr" maxLength={64} value={values.contract_number} onChange={(v) => set("contract_number", v)} error={errors.contract_number} />
+          <TextInput label={t("unitNumber")} required dir="ltr" maxLength={64} value={values.unit_number} onChange={(v) => set("unit_number", v)} error={errors.unit_number} />
+        </div>
+        <p className="text-small text-text-3">{t("private")}</p>
+      </div>
       <div className="grid gap-5 md:grid-cols-2">
-        <TextInput label={t("contractNumber")} required dir="ltr" maxLength={64} value={values.contract_number} onChange={(v) => set("contract_number", v)} error={errors.contract_number} />
-        <TextInput label={t("unitNumber")} required dir="ltr" maxLength={64} value={values.unit_number} onChange={(v) => set("unit_number", v)} error={errors.unit_number} />
         <SelectInput label={t("contractYear")} required placeholder={common("pick")} value={values.contract_year === null ? null : String(values.contract_year)} onChange={(v) => set("contract_year", v === null ? null : Number(v))} options={years.map((y) => ({ value: y, label: y }))} error={errors.contract_year} />
         <SelectInput label={t("contractMonth")} required placeholder={common("pick")} value={values.contract_month === null ? null : String(values.contract_month)} onChange={(v) => set("contract_month", v === null ? null : Number(v))} options={months.map((m) => ({ value: m, label: common(`month.${m}`) }))} error={errors.contract_month} />
       </div>
-      <p className="text-small text-text-3">{t("private")}</p>
 
       <StepNav nextLabel={t("next")} onNext={() => void next(`/sell/${unit.id}/2`)} />
     </WizardFrame>

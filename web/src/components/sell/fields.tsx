@@ -110,6 +110,8 @@ export function TextInput({
         dir={dir}
         maxLength={maxLength}
         placeholder={placeholder}
+        autoComplete="off"
+        spellCheck={dir === "ltr" ? false : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
         className={control}
@@ -145,6 +147,7 @@ export function MoneyInput({
         <input
           id={id}
           inputMode="numeric"
+          autoComplete="off"
           dir="ltr"
           value={formatMoney(value)}
           onChange={(e) => onChange(parseWhole(e.target.value))}
@@ -186,6 +189,7 @@ export function NumberInput({
         <input
           id={id}
           inputMode={decimal ? "decimal" : "numeric"}
+          autoComplete="off"
           dir="ltr"
           value={value === null ? "" : String(value)}
           onChange={(e) => onChange(decimal ? parseDecimal(e.target.value) : parseWhole(e.target.value))}

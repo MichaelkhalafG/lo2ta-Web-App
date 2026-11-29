@@ -128,7 +128,7 @@ export function PhotoManager({
               className="flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-2"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- a private, signed-in image; next/image would cache it */}
-              <img src={`/api/seller/${unit.id}/photos/${p.id}`} alt={t("photoAlt", { n: i + 1 })} className="aspect-[4/3] w-full rounded-sm object-cover" />
+              <img src={`/api/seller/${unit.id}/photos/${p.id}`} alt={t("photoAlt", { n: i + 1 })} width={p.width} height={p.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" />
               <div className="flex flex-wrap items-center gap-2 text-micro">
                 {p.is_cover ? <span className="text-gold">{t("cover")}</span> : null}
                 {p.is_hidden ? <span className="text-warning">{t("hidden")}</span> : null}
@@ -197,7 +197,7 @@ export function PhotoManager({
         {plan ? (
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- private image, see above */}
-            <img src={`/api/seller/${unit.id}/photos/${plan.id}`} alt={t("floorPlan")} className="h-24 w-32 rounded-sm object-contain" />
+            <img src={`/api/seller/${unit.id}/photos/${plan.id}`} alt={t("floorPlan")} width={plan.width} height={plan.height} loading="lazy" decoding="async" className="h-24 w-32 rounded-sm object-contain" />
             <button type="button" onClick={() => void remove(plan)} className="inline-flex min-h-11 items-center px-2 text-small text-text-3 hover:text-error md:min-h-8">
               {t("remove")}
             </button>

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { createContext, useContext, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { stepProgress, stepState, STEPS, type SellerReview } from "@/lib/sell";
+import { stepOfField, stepProgress, stepState, STEPS, type SellerReview } from "@/lib/sell";
 import { Wordmark } from "../Wordmark";
 import { useWizard } from "./WizardContext";
 
@@ -118,7 +118,7 @@ function Rail({ current }: { current: number }) {
   );
 }
 
-/** Phones and tablets: the step's name, 03 / 06 and the progress as a dimension line. */
+/** Phones and tablets: the step's name, 03 / 06, the progress as a dimension line and (phones) the saved stamp. */
 function TopProgress({ current }: { current: number }) {
   const t = useTranslations("sell.steps");
   const { unit } = useWizard();
@@ -139,13 +139,46 @@ function TopProgress({ current }: { current: number }) {
         <span className="absolute top-0 h-3.5 w-px bg-text-1" style={{ insetInlineStart: `${width}%` }} />
         <span className="absolute end-0 top-0 h-3.5 w-px bg-line-strong" />
       </div>
+      {/* Phones: the autosave stamp the wide header shows (UX register U1); one live region visible at a time. */}
+      <div className="md:hidden">
+        <SavedStamp />
+      </div>
     </div>
   );
 }
 
-/** What the team asked for when it sent the unit back (part 7.2): the reason, notes per field, documents to replace. */
-export function ReviewNotice({ review }: { review: SellerReview }) {
+/**
+ * What the team asked for when it sent the unit back (part 7.2): the reason, notes per field, documents to replace.
+ * Inside the form (`go` given) each field and document names a link to the step that holds it (design pass
+ * 2026-11-29), so the seller goes straight to what to fix; the current step's own fields stay plain text.
+ */
+export function ReviewNotice({
+  review,
+  go,
+}: {
+  review: SellerReview;
+  go?: { unitId: string; current: number; leave: (href: string) => Promise<void> } | undefined;
+}) {
   const t = useTranslations("sell.frame");
+  const target = (step: number | null, label: string) => {
+    if (!go || step === null || step === go.current) {
+      return label;
+    }
+    const href = `/sell/${go.unitId}/${step}`;
+
+    return (
+      <a
+        href={`./${step}`}
+        onClick={(e) => {
+          e.preventDefault();
+          void go.leave(href);
+        }}
+        className="text-text-1 underline underline-offset-4 hover:text-text-1"
+      >
+        {label}
+      </a>
+    );
+  };
 
   return (
     <div role="status" className="flex flex-col gap-3 rounded-sm border border-warning/60 bg-surface-1 p-5">
@@ -157,7 +190,7 @@ export function ReviewNotice({ review }: { review: SellerReview }) {
           <ul className="list-disc ps-5 text-small text-text-2">
             {review.fields.map((f) => (
               <li key={f.field}>
-                {f.label}: {f.note}
+                {target(stepOfField(f.field), f.label)}: {f.note}
               </li>
             ))}
           </ul>
@@ -169,7 +202,7 @@ export function ReviewNotice({ review }: { review: SellerReview }) {
           <ul className="list-disc ps-5 text-small text-text-2">
             {review.documents.map((d) => (
               <li key={d.type}>
-                {d.label}
+                {target(4, d.label)}
                 {d.note ? `: ${d.note}` : ""}
               </li>
             ))}
@@ -255,7 +288,7 @@ export function WizardFrame({
               </div>
               {intro ? <p className="max-w-2xl text-body text-text-2">{intro}</p> : null}
             </header>
-            {unit.review ? <ReviewNotice review={unit.review} /> : null}
+            {unit.review ? <ReviewNotice review={unit.review} go={{ unitId: unit.id, current: step, leave }} /> : null}
             {children}
           </section>
           {aside ? (
@@ -288,7 +321,7 @@ export function StepNav({
   disabled?: boolean;
   waiting?: string | null;
 }) {
-  const { unit } = useWizard();
+  const { unit, advancing } = useWizard();
   const leave = useLeave();
   const dock = useContext(DockContext);
 
@@ -321,8 +354,9 @@ export function StepNav({
         <button
           type="button"
           onClick={onNext}
-          disabled={disabled}
-          className="inline-flex h-control-lg flex-1 items-center justify-center gap-3 rounded-sm bg-gold px-6 text-[1rem] font-semibold text-on-gold transition-colors duration-150 hover:bg-gold-bright disabled:opacity-50 lg:flex-none"
+          disabled={disabled || advancing}
+          aria-busy={advancing || undefined}
+          className="inline-flex h-control-lg flex-1 items-center justify-center gap-3 rounded-sm bg-gold px-6 text-[1rem] font-semibold text-on-gold transition-colors duration-150 hover:bg-gold-bright disabled:opacity-50 aria-busy:cursor-wait lg:flex-none"
         >
           {nextLabel}
           <span aria-hidden="true" className="rtl:rotate-180">
