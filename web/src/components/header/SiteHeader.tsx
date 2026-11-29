@@ -3,13 +3,14 @@ import { Link } from "@/i18n/navigation";
 import { directLinks, menus, paths } from "@/lib/nav";
 import { LanguageLink } from "../LanguageLink";
 import { Wordmark } from "../Wordmark";
+import { AccountLink } from "./AccountLink";
 import { MobileMenu } from "./MobileMenu";
 import { NavLink } from "./NavLink";
 import { NavMenu } from "./NavMenu";
 
 /**
  * The site header (board 04 and 06.1): 80px, the wordmark and the grouped menu on the inline start, the audience
- * links, the language link and sign-in on the inline end. Below the xl breakpoint (1280 px) it becomes the phone menu:
+ * links, the language link and sign-in ("My account" once signed in, AccountLink) on the inline end. Below the xl breakpoint (1280 px) it becomes the phone menu:
  * the English labels need that width (the closing run of 2026-11-24 found the language link cut off at 1024 px).
  */
 export async function SiteHeader() {
@@ -73,9 +74,10 @@ export async function SiteHeader() {
             title={t("switchLanguageLabel")}
             className="text-text-2 transition-colors duration-150 hover:text-text-1"
           />
-          <Link href={paths.login} className="text-text-1">
-            {t("login")}
-          </Link>
+          <AccountLink
+            labels={{ login: t("login"), account: t("myAccount") }}
+            className="inline-flex min-h-11 items-center text-text-1"
+          />
         </div>
 
         <div className="flex items-center xl:hidden">
@@ -85,6 +87,7 @@ export async function SiteHeader() {
               open: t("menu"),
               close: t("closeMenu"),
               login: t("login"),
+              account: t("myAccount"),
               language: t("switchLanguage"),
               languageTitle: t("switchLanguageLabel"),
               legal: [

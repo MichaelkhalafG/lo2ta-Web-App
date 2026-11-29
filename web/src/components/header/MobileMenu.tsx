@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageLink } from "../LanguageLink";
+import { AccountLink } from "./AccountLink";
 import { Wordmark } from "../Wordmark";
 
 export type MobileGroup = { title: string | null; items: { href: string; label: string }[] };
@@ -15,7 +16,7 @@ export function MobileMenu({
   labels,
 }: {
   groups: MobileGroup[];
-  labels: { open: string; close: string; login: string; language: string; languageTitle: string; legal: { href: string; label: string }[] };
+  labels: { open: string; close: string; login: string; account: string; language: string; languageTitle: string; legal: { href: string; label: string }[] };
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
@@ -77,9 +78,7 @@ export function MobileMenu({
             </div>
           ))}
           <div className="flex items-center gap-6 text-text-2">
-            <Link href="/login" className="text-text-1">
-              {labels.login}
-            </Link>
+            <AccountLink labels={{ login: labels.login, account: labels.account }} className="inline-flex min-h-11 items-center text-text-1" />
             <LanguageLink label={labels.language} title={labels.languageTitle} />
           </div>
           <div className="flex gap-6 text-small text-text-3">

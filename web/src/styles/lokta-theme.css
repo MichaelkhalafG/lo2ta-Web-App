@@ -136,6 +136,10 @@
   }
   :focus-visible { outline: var(--stroke-active) solid var(--color-text-1); outline-offset: 3px; }
   a { color: inherit; text-underline-offset: 6px; }
+  /* Design pass 2026-11-29 (UX register U16): headings break into balanced lines, prose avoids a lone last word. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  ::selection { background: var(--color-surface-3); color: var(--color-text-1); }
 }
 
 @layer components {

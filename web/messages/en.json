@@ -47,7 +47,8 @@
     "closeMenu": "Close menu",
     "switchLanguage": "عربي",
     "switchLanguageLabel": "اعرض الصفحة دي بالعربي",
-    "homeLink": "Lokta, home page"
+    "homeLink": "Lokta, home page",
+    "myAccount": "My account"
   },
   "footer": {
     "platform": "Platform",

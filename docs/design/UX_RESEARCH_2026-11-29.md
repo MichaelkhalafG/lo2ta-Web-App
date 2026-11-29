@@ -1,0 +1,39 @@
+# UX research register (2026-11-29)
+
+The principles the design pass of 2026-11-29 was checked against, each with its public source. Read on 2026-11-29;
+where a source only summarises another, the original is named. The Lokta identity (Blueprint board, tokens, fonts,
+dark only, 2px corners, gold under 2% of a screen) is fixed: these principles shape how screens behave inside it,
+never its look.
+
+## Principles
+
+| # | Principle | What it asks of a screen | Source |
+|---|---|---|---|
+| U1 | Visibility of system status | Every action answers at once: a pending state while a request runs, then a clear result (saved, sent, refused). Nothing with consequences happens silently | Nielsen Norman Group, "10 Usability Heuristics for User Interface Design" (heuristic 1) and "Visibility of System Status": nngroup.com/articles/ten-usability-heuristics, nngroup.com/articles/visibility-system-status |
+| U2 | Response time limits | About 0.1 s feels instant, 1 s keeps the train of thought, 10 s is the limit of attention; past 1 s show progress | Jakob Nielsen, "Response Times: The 3 Important Limits" (after Miller 1968), NN/g topic page nngroup.com/topic/response-time; Laws of UX, "Doherty Threshold" (under 400 ms): lawsofux.com |
+| U3 | Match between the system and the real world | Labels in the user's words; a state shown the way the user thinks of it (signed in shows "My account", not "Sign in") | NN/g heuristic 2, nngroup.com/articles/ten-usability-heuristics |
+| U4 | Consistency and standards (Jakob's law) | The same thing looks and is named the same everywhere: one header style for tables, one wording per action through a flow; follow the patterns people know from other sites | NN/g heuristic 4; Laws of UX, "Jakob's Law": lawsofux.com |
+| U5 | Recognise, don't recall: keep the key facts in view | The figures a decision depends on (the deal panel on a unit, the exit report in the wizard, the decision box in review) stay in view while the user scrolls the detail | NN/g heuristic 6; Fitts's law (distance and size of the target), lawsofux.com |
+| U6 | Progressive disclosure | Show what most people need first; defer the rest one step away (the full payment schedule, advanced filters) | NN/g, "Progressive Disclosure": nngroup.com/articles/progressive-disclosure |
+| U7 | Error messages: near the field, plain, with the fix | The error sits next to its field, says what went wrong and how to fix it, never "invalid"; on submit the first field in error gets focus; a summary when there are several | NN/g, "Error-Message Guidelines": nngroup.com/articles/error-message-guidelines; GOV.UK Design System, "Error message", "Error summary" and the validation pattern: design-system.service.gov.uk/components/error-message, /components/error-summary, /patterns/validation |
+| U8 | Inline validation without nagging | Validate after the user leaves a field, not while typing; remove the error as soon as it is fixed | Baymard Institute, "Usability Testing of Inline Form Validation" (2024): baymard.com/blog/inline-form-validation |
+| U9 | Forms for phones | Labels above fields, the right input type, `inputmode` and `autocomplete` so the phone shows the right keyboard and fills what it knows; no spellcheck on e-mails and codes | web.dev, "Form attributes in depth": web.dev/learn/forms/attributes; Baymard, touch keyboard types: baymard.com/labs/touch-keyboard-types; Baymard, "Mobile forms: avoid inline labels": baymard.com/blog/mobile-forms-avoid-inline-labels |
+| U10 | Empty states that lead somewhere | An empty list says what will appear there and offers the next step (register a budget, browse units, start selling) | NN/g, "Designing Empty States in Complex Applications": nngroup.com/articles/empty-state-interface-design; Carbon Design System, "Empty states pattern": carbondesignsystem.com/patterns/empty-states-pattern |
+| U11 | Feedback messages by weight | Inline notice for a result tied to a form; a status line for background work (autosave); success, warning and error each with its own colour and words, announced politely to screen readers | Carbon Design System, "Notification pattern": carbondesignsystem.com/patterns/notification-pattern |
+| U12 | Trust through design quality and disclosure | Credibility comes from careful design with no visible mistakes, up-front disclosure of fees and rules, current content, and no needless walls before information | NN/g, "Trustworthiness in Web Design: 4 Credibility Factors": nngroup.com/articles/trustworthy-design and "Communicating Trustworthiness": nngroup.com/articles/communicating-trustworthiness |
+| U13 | Targets big enough for fingers | At least 24 × 24 CSS px everywhere (WCAG 2.2 AA), 44 px for main actions on touch screens | W3C, "What's New in WCAG 2.2" (2.5.8 Target Size Minimum): w3.org/WAI/standards-guidelines/wcag/new-in-22; Apple design tips (44 × 44 pt): developer.apple.com/design/tips |
+| U14 | Focus never hidden, help always in the same place | A focused control is never covered by a sticky bar (2.4.11); help and contact are in the same place on every page (3.2.6); no re-entering what was already given (3.3.7); sign-in without puzzles (3.3.8) | W3C, "What's New in WCAG 2.2": w3.org/WAI/standards-guidelines/wcag/new-in-22 |
+| U15 | Numbers that can be compared | Figures in columns and comparisons use tabular digits; numeric table columns line up at the end; units in the column head, not repeated | Shopify Polaris, "Data table": polaris.shopify.com/components/tables/data-table; Vercel, "Web Interface Guidelines": github.com/vercel-labs/web-interface-guidelines |
+| U16 | Headings that read as blocks | Headings break into balanced lines (no single word left on the last line); body text avoids orphans; line length under about 80 characters | Vercel, "Web Interface Guidelines" (text-wrap balance and pretty); Robert Bringhurst, "The Elements of Typographic Style" (measure) |
+| U17 | Sentence case, not capitals | Labels and table heads in sentence case: capitals slow reading and do not exist in Arabic, so the two languages drift apart | Carbon Design System, content guidance (sentence case): carbondesignsystem.com; Vercel, "Web Interface Guidelines" |
+| U18 | Motion only to explain | Motion answers an action or shows how something adds up; nothing loops; all of it stops under `prefers-reduced-motion` | Lokta Blueprint board (dimension lines draw in once); W3C WCAG 2.3.3; Vercel, "Web Interface Guidelines" |
+| U19 | Right-to-left first | Mirror the layout and directional icons (back and forward arrows); never mirror numbers, codes or media controls | Material Design, "Bidirectionality": m2.material.io/design/usability/bidirectionality.html; Wikimedia Codex, "Bidirectionality": doc.wikimedia.org/codex/latest/style-guide/bidirectionality.html |
+| U20 | Listing pages: price and action before the gallery details | On a property or product page the price and the main action stay reachable while the photos and details are read; on phones the action sits in a fixed bar | Baymard Institute, product page and mobile image gallery research (e.g. the gallery overlay examples at baymard.com/ecommerce-design-examples/42-image-gallery-overlay); the unit page's phone bar already follows it |
+| U21 | Choice overload | Fewer options at a decision point decide faster (Hick's law): one primary action per screen, the rest quieter | Laws of UX, "Hick's Law": lawsofux.com |
+
+## How the pass used them
+
+Each screen was checked in Arabic and English at 1280 and 390 against U1 to U21 and the Vercel Web Interface
+Guidelines (fetched 2026-11-29). The findings and the changes are in docs/PLAN.md section 2.9 (D items of stage 2),
+with before and after screenshots in the pause folders of the run. What would change the identity (a token, a font,
+a colour) was not changed and is listed as a question for Michael instead.
