@@ -122,7 +122,7 @@ export function UnitCard({ unit, words, list = false }: { unit: Card; words: Car
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3 text-small">
-          <span className="text-text-2">
+          <span className="min-w-0 text-text-2">
             {unit.installments.count && unit.installments.amount
               ? `${unit.installments.count} ${words.installments} ${unit.installments.frequency?.label ?? ""} × `
               : ""}
@@ -132,7 +132,7 @@ export function UnitCard({ unit, words, list = false }: { unit: Card; words: Car
               </span>
             ) : null}
           </span>
-          <Link href={href} className="inline-flex min-h-control-md items-center gap-1 text-text-1 hover:text-gold-bright">
+          <Link href={href} className="inline-flex min-h-control-md shrink-0 items-center gap-1 whitespace-nowrap text-text-1 hover:text-gold-bright">
             {words.open}{" "}
             <span aria-hidden="true" className="rtl:rotate-180">
               →

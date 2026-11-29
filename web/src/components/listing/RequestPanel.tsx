@@ -1,10 +1,11 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { requestUnitAction, type FormResult } from "@/lib/actions/requests";
 import { money } from "@/lib/listing";
 import { Honeypot, Notice, Submit } from "../account/Form";
+import { useFocusFirstError } from "@/lib/useFocusFirstError";
 
 const initial: FormResult = { ok: false };
 
@@ -32,6 +33,8 @@ export function RequestPanel({
   const locale = useLocale();
   const [open, setOpen] = useState(startOpen);
   const [state, action] = useActionState(requestUnitAction, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
   const e = state.errors ?? {};
 
   if (state.ok) {
@@ -46,7 +49,7 @@ export function RequestPanel({
   return (
     <div className="flex flex-col gap-3">
       {open ? (
-        <form action={action} className="flex flex-col gap-4" noValidate>
+        <form ref={formRef} action={action} className="flex flex-col gap-4" noValidate>
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="code" value={code} />
           <input type="hidden" name="next" value={path} />

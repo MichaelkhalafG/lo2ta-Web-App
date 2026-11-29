@@ -216,7 +216,15 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
         {featured ? <FeaturedCard unit={featured} words={words} label={t("weekDeal")} /> : null}
 
         {list.data.length === 0 ? (
-          <p className="rounded-sm border border-line bg-surface-1 p-8 text-center text-body text-text-2">{t("empty")}</p>
+          <div className="flex flex-col items-center gap-4 rounded-sm border border-line bg-surface-1 p-8 text-center">
+            <p className="text-body text-text-2">{t("empty")}</p>
+            {/* An empty result leads somewhere (UX register U10): back to every unit. */}
+            {isFiltered(filters) ? (
+              <Link href={PATH} className="inline-flex min-h-control-md items-center rounded-sm border border-line-strong px-4 text-small text-text-1 transition-colors duration-150 hover:bg-surface-2">
+                {t("clear")}
+              </Link>
+            ) : null}
+          </div>
         ) : (
           <div className={listView ? "flex flex-col gap-4" : "grid gap-5 sm:grid-cols-2 xl:grid-cols-3"}>
             {cards.map((unit) => (

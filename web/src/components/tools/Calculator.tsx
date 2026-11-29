@@ -1,13 +1,14 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useActionState, useId } from "react";
+import { useActionState, useId, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { buyerCalcAction, sellerCalcAction, type CalcState } from "@/lib/actions/tools";
 import { money } from "@/lib/listing";
 import { percent, type BuyerResult, type SellerResult } from "@/lib/tools";
 import { Field, Notice, Submit } from "../account/Form";
 import { ExitDrawing } from "./ExitDrawing";
+import { useFocusFirstError } from "@/lib/useFocusFirstError";
 
 /*
  * The calculator's two tabs (PLAN 4.1, Phase 6). Each form posts to a server action that asks core; the answer is
@@ -57,13 +58,15 @@ export function SellerCalculator({ deepLossBp, ctaHref, askYears, transferCondit
   const t = useTranslations("tools");
   const locale = useLocale();
   const [state, action] = useActionState(sellerCalcAction, sellerInitial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
   const e = state.errors ?? {};
   const v = state.values ?? {};
   const years = Array.from({ length: 30 }, (_, i) => i + 1);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-      <form action={action} className="flex flex-col gap-5" noValidate>
+      <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
         <input type="hidden" name="locale" value={locale} />
         {state.message && Object.keys(e).length === 0 ? <Notice tone="error">{state.message}</Notice> : null}
         <Field label={t("seller.total")} name="total_price" inputMode="numeric" dir="ltr" required defaultValue={v.total_price} error={e.total_price} hint={t("seller.totalHint")} autoComplete="off" />
@@ -182,12 +185,14 @@ export function BuyerCalculator() {
   const t = useTranslations("tools");
   const locale = useLocale();
   const [state, action] = useActionState(buyerCalcAction, buyerInitial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
   const e = state.errors ?? {};
   const v = state.values ?? {};
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-      <form action={action} className="flex flex-col gap-5" noValidate>
+      <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
         <input type="hidden" name="locale" value={locale} />
         {state.message && Object.keys(e).length === 0 ? <Notice tone="error">{state.message}</Notice> : null}
         <Field label={t("buyer.contract")} name="contract_price" inputMode="numeric" dir="ltr" required defaultValue={v.contract_price} error={e.contract_price} hint={t("buyer.contractHint")} autoComplete="off" />

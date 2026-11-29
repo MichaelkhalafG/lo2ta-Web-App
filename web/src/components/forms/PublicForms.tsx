@@ -1,9 +1,10 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { contactAction, partnershipAction, type FormResult } from "@/lib/actions/requests";
 import { Field, Honeypot, Notice, Submit } from "../account/Form";
+import { useFocusFirstError } from "@/lib/useFocusFirstError";
 
 /*
  * The contact and partnership forms (PLAN 2.6; Michael 2026-11-22: minimal fields, no automatic e-mail to the
@@ -43,6 +44,8 @@ export function ContactForm({ max }: { max: number }) {
   const t = useTranslations("forms");
   const locale = useLocale();
   const [state, action] = useActionState(contactAction, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
   const e = state.errors ?? {};
   const v = state.values ?? {};
 
@@ -51,7 +54,7 @@ export function ContactForm({ max }: { max: number }) {
   }
 
   return (
-    <form action={action} className="flex max-w-xl flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="flex max-w-xl flex-col gap-5" noValidate>
       <input type="hidden" name="locale" value={locale} />
       <Honeypot label="website" />
       {state.message && Object.keys(e).length === 0 ? <Notice tone="error">{state.message}</Notice> : null}
@@ -70,6 +73,8 @@ export function PartnershipForm({ max }: { max: number }) {
   const t = useTranslations("forms");
   const locale = useLocale();
   const [state, action] = useActionState(partnershipAction, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
   const e = state.errors ?? {};
   const v = state.values ?? {};
 
@@ -78,7 +83,7 @@ export function PartnershipForm({ max }: { max: number }) {
   }
 
   return (
-    <form action={action} className="flex max-w-xl flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="flex max-w-xl flex-col gap-5" noValidate>
       <input type="hidden" name="locale" value={locale} />
       <Honeypot label="website" />
       {state.message && Object.keys(e).length === 0 ? <Notice tone="error">{state.message}</Notice> : null}

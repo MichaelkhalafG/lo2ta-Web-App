@@ -232,6 +232,22 @@ function Picks({ tx, cards, recent, words, total }: { tx: Tx; cards: UnitCardDat
           {cards.map((unit) => (
             <UnitCard key={unit.code} unit={unit} words={words} />
           ))}
+          {/* Fewer finds than columns: the empty slot becomes the way on to every unit (design pass 2026-11-29),
+              drawn as an index sheet: the count of units, the link at its foot. */}
+          {cards.length < 3 ? (
+            <Link
+              href={paths.opportunities}
+              className={`group min-h-64 flex-col justify-between rounded-sm border border-line p-5 transition-colors duration-150 hover:border-line-strong hover:bg-surface-1 ${cards.length === 2 ? "hidden xl:flex" : "flex"}`}
+            >
+              <span className="text-h1 text-text-1 tabular" dir="ltr">
+                {total}
+              </span>
+              <span className="flex items-center justify-between gap-3 border-t border-line pt-3 text-body font-medium">
+                {tx("picks.all")}
+                <Arrow />
+              </span>
+            </Link>
+          ) : null}
         </div>
       )}
     </section>
