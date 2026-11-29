@@ -34,6 +34,19 @@ class FavoritesController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    /**
+     * Whether this unit is in my favorites: the unit page is cached for everyone, so its heart asks after load
+     * (open item from phase 8). It answers only about my own saved list, so it says nothing about a unit that is
+     * not public.
+     */
+    public function show(Request $request, string $code): JsonResponse
+    {
+        $user = MeController::user($request);
+        $saved = $user->favorites()->where('units.code', strtoupper($code))->exists();
+
+        return response()->json(['saved' => $saved]);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $user = MeController::user($request);

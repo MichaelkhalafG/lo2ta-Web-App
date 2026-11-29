@@ -179,18 +179,19 @@ export async function budgetAction(_prev: FormState, formData: FormData): Promis
 
 /**
  * The heart on a card or unit page. Signed out: go to sign-in and save the unit on the way back (return-to-action).
+ * Answers the heart's new state, so the button shows it at once (the unit page itself is cached for everyone).
  */
-export async function favoriteAction(formData: FormData): Promise<void> {
+export async function favoriteAction(_prev: boolean | null, formData: FormData): Promise<boolean | null> {
   const locale = localeOf(formData);
   const code = text(formData, "code").toUpperCase();
   const next = safeNext(formData.get("next"), "/");
+  const saved = formData.get("saved") === "1";
   if (!/^[A-Z0-9-]{3,16}$/.test(code)) {
-    return;
+    return saved;
   }
   if (!(await sessionToken())) {
     redirect({ href: `/login?${returnQuery(next, `favorite:${code}`)}`, locale });
   }
-  const saved = formData.get("saved") === "1";
   const result = saved
     ? await core("DELETE", `me/favorites/${code}`, locale, { auth: true })
     : await core("POST", "me/favorites", locale, { auth: true, body: { code } });
@@ -198,6 +199,26 @@ export async function favoriteAction(formData: FormData): Promise<void> {
     await endSession();
     redirect({ href: `/login?${returnQuery(next, `favorite:${code}`)}`, locale });
   }
+  if (!result.ok) {
+    return saved;
+  }
+  revalidatePath("/[locale]/account/favorites", "page");
+
+  return !saved;
+}
+
+/**
+ * Whether the signed-in visitor saved this unit. The unit page is cached for everyone, so its heart asks after load;
+ * signed out it answers null without calling core.
+ */
+export async function favoriteStateAction(code: unknown): Promise<boolean | null> {
+  const clean = typeof code === "string" ? code.trim().toUpperCase() : "";
+  if (!/^[A-Z0-9-]{3,16}$/.test(clean) || !(await sessionToken())) {
+    return null;
+  }
+  const result = await core<{ saved: boolean }>("GET", `me/favorites/${clean}`, routing.defaultLocale, { auth: true });
+
+  return result.ok ? result.data.saved === true : null;
 }
 
 async function signedOut(locale: Locale, next: string): Promise<never> {

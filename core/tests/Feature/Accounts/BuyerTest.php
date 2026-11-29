@@ -50,6 +50,30 @@ it('saves a favorite only while the unit is public and marks it when it leaves t
     expect($this->getJson('/api/v1/me/favorites', $auth)->json('data'))->toBe([]);
 });
 
+it('tells the unit page whether I saved this unit, and only about my own list', function () {
+    $user = User::factory()->create();
+    $other = User::factory()->create();
+    $auth = asUser($user);
+    $unit = Unit::factory()->published()->create();
+    $draft = Unit::factory()->create();
+
+    $this->getJson('/api/v1/me/favorites/'.$unit->code, $auth)->assertOk()->assertExactJson(['saved' => false]);
+    $this->postJson('/api/v1/me/favorites', ['code' => $unit->code], $auth)->assertCreated();
+    $this->getJson('/api/v1/me/favorites/'.strtolower((string) $unit->code), $auth)->assertOk()->assertExactJson(['saved' => true]);
+
+    // Another buyer's list is theirs: my saved unit is not saved for them.
+    $this->getJson('/api/v1/me/favorites/'.$unit->code, asUser($other))->assertOk()->assertExactJson(['saved' => false]);
+    // A unit that does not exist or is not public answers the same as one not saved.
+    $this->getJson('/api/v1/me/favorites/LK-XX-9999', $auth)->assertOk()->assertExactJson(['saved' => false]);
+    $this->getJson('/api/v1/me/favorites/'.$draft->id.'-x', $auth)->assertOk()->assertExactJson(['saved' => false]);
+    // Signed out, or without the server key: refused.
+    $this->getJson('/api/v1/me/favorites/'.$unit->code, apiHeaders())->assertUnauthorized();
+    $this->getJson('/api/v1/me/favorites/'.$unit->code)->assertUnauthorized();
+
+    $this->deleteJson('/api/v1/me/favorites/'.$unit->code, [], $auth)->assertNoContent();
+    $this->getJson('/api/v1/me/favorites/'.$unit->code, $auth)->assertOk()->assertExactJson(['saved' => false]);
+});
+
 it('registers a budget once, tells the team by e-mail the first time only, and lets the buyer edit it', function () {
     $this->seed(ReferenceSeeder::class);
     AdminUser::factory()->admin()->create(['email' => 'boss@example.test']);

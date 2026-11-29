@@ -8,18 +8,18 @@ use Illuminate\Support\Facades\Gate;
 
 /**
  * The dashboard sidebar (PLAN 1.3), built on the server so each role sees only its screens (PLAN 2.4: the reviewer
- * has no settings, site texts, staff, commissions or activity log). An item without a route yet carries a null
- * href and renders as "later"; its phase builds it.
+ * has no settings, site texts, staff, commissions or activity log). Every item has a route: a screen joins the
+ * sidebar when it exists (Michael 2026-11-29: Features and Settings left out until they are built).
  *
- * @phpstan-type NavItem array{key: string, label: string, icon: string, href: string|null, active: bool, badge: int|null}
+ * @phpstan-type NavItem array{key: string, label: string, icon: string, href: string, active: bool, badge: int|null}
  * @phpstan-type NavGroup array{key: string, label: string, items: list<NavItem>}
  */
 final class Navigation
 {
     /**
-     * [group => [[key, icon, route name or null, ability or null], …]]
+     * [group => [[key, icon, route name, ability or null], …]]
      *
-     * @var array<string, list<array{0: string, 1: string, 2: string|null, 3: string|null}>>
+     * @var array<string, list<array{0: string, 1: string, 2: string, 3: string|null}>>
      */
     private const GROUPS = [
         'home' => [
@@ -48,13 +48,11 @@ final class Navigation
             ['compounds', 'Building2', 'dashboard.lists.compounds', 'review-units'],
             ['developers', 'Building2', 'dashboard.lists.developers', 'review-units'],
             ['areas', 'MapPin', 'dashboard.lists.areas', 'review-units'],
-            ['features', 'Sparkles', null, null],
         ],
         'content' => [
             ['reports', 'FileText', 'dashboard.indicators', 'manage-settings'],
             ['calculator', 'Calculator', 'dashboard.calculator', 'manage-settings'],
             ['site_texts', 'FileText', 'dashboard.site_texts', 'manage-site-texts'],
-            ['settings', 'Settings2', null, 'manage-settings'],
         ],
         'admin' => [
             ['staff', 'ShieldCheck', 'dashboard.staff', 'manage-admins'],
@@ -80,8 +78,8 @@ final class Navigation
                     'key' => $key,
                     'label' => Text::get("nav_items.{$key}"),
                     'icon' => $icon,
-                    'href' => $route !== null ? route($route, [], false) : null,
-                    'active' => $route !== null && ($current === $route || str_starts_with((string) $current, $route.'.')),
+                    'href' => route($route, [], false),
+                    'active' => $current === $route || str_starts_with((string) $current, $route.'.'),
                     'badge' => null,
                 ];
             }

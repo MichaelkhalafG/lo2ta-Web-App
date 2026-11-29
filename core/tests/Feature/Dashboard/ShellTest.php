@@ -18,13 +18,13 @@ it('shares a sidebar built for the role: the reviewer never sees admin screens',
     $adminKeys = $keys($admin);
     $reviewerKeys = $keys($reviewer);
 
-    foreach (['commissions', 'site_texts', 'settings', 'staff', 'activity'] as $adminOnly) {
+    foreach (['commissions', 'site_texts', 'calculator', 'staff', 'activity'] as $adminOnly) {
         expect($adminKeys)->toContain($adminOnly)->and($reviewerKeys)->not->toContain($adminOnly);
     }
     expect($reviewerKeys)->toContain('overview')->toContain('review_queue');
 });
 
-it('marks the current page active and later pages without a link', function () {
+it('marks the current page active and lists only screens that exist', function () {
     $admin = AdminUser::factory()->admin()->create();
 
     $this->actingAs($admin, 'admin')->get('/dashboard')->assertInertia(fn (Assert $page) => $page
@@ -35,10 +35,13 @@ it('marks the current page active and later pages without a link', function () {
         ->where('nav.1.items.0.active', false)
         ->where('nav.1.items.1.key', 'pending_changes')
         ->where('nav.1.items.1.href', '/dashboard/changes')
-        ->where('nav.5.items.3.key', 'features')
-        ->where('nav.5.items.3.href', null)
         ->where('abilities.view-activity', true)
         ->where('admin.initials', mb_strtoupper(mb_substr($admin->name, 0, 1)).mb_strtoupper(mb_substr(explode(' ', $admin->name)[1] ?? '', 0, 1))));
+
+    // Screens not built yet stay out of the sidebar (Michael 2026-11-29): every item links somewhere.
+    $items = collect($this->get('/dashboard')->viewData('page')['props']['nav'])->flatMap(fn (array $g) => $g['items']);
+    expect($items->pluck('key')->all())->not->toContain('features')->not->toContain('settings')
+        ->and($items->whereNull('href')->all())->toBe([]);
 });
 
 it('lets only the admin open the activity log', function () {

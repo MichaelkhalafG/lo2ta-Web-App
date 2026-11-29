@@ -138,6 +138,9 @@ the settings cache; before that the cached settings list does not know the key a
 `/dashboard/lists/compounds`, `/dashboard/lists/developers` (with their POST and PUT), `/dashboard/site-texts` and
 `/dashboard/site-texts/{siteText}`; `?export=csv` on the five list screens (admin only).
 
+**Open items of phase 8 (stage 1, 2026-11-29):** the new core route `GET /api/v1/me/favorites/{code}` (server key
+and a signed-in user) goes on the API allow-list (section 3). No migration, no setting.
+
 **Phase 8 on the first deploy (summary):** migration `2026_11_28_100400_add_photo_card_copies` after the Phase 7 ones,
 then `php artisan photos:card-copies` (dry run first); web environment: `SITE_URL` (public address), `CORE_PUBLIC_URL`
 (only if the photos are served from another address than `CORE_API_URL`), and `SITE_INDEXABLE=true` only at launch;

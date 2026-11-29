@@ -950,6 +950,27 @@ Michael's answers (2026-11-28): all A.
 | D152 | The compound page gets a hidden level-2 heading (the unit count) above its cards, whose own headings are level 3: Lighthouse's heading-order audit (accessibility 98 on that page) | H14 accessibility 100 | 1 line |
 | D153 | Review against the React and Next.js practices (vercel-react-best-practices): render modes of every page unchanged from the baseline build (static stays static; robots and sitemaps added); texts per section (8.3), the HEIC decoder loaded only when needed, fonts and the first photo with priority, no new client-side waterfalls; no change needed | the closing review of the plan | none |
 
+### 2.9 Open items, design and user experience, security test (unattended run 2026-11-29)
+
+Michael's brief of 2026-11-29: three stages in order. Stage 1, his decisions on the open items of the phase 8 report;
+stage 2, design and user experience on every screen, within the Lokta identity, split by area (public site, seller
+wizard, My account, dashboard); stage 3, a full security test, as a report (no fixes). Small choices are D items; a
+choice that would normally be Michael's, taken because it is safe and reversible, is a Q item for his review.
+
+**Stage 1, Michael's decisions (2026-11-29):**
+
+| # | Decision |
+|---|---|
+| S1 | 4G TBT (H14, measured under load in 8.8, D151): re-measured in phase 9 on the real host; nothing built now |
+| S2 | The unit page's favourite button: fixed. The page stays cached; after load the button asks whether the signed-in visitor saved the unit and shows "Saved" or "Save", with a test |
+| S3 | The dashboard's Features and Settings screens, which have no page yet: out of the sidebar until they exist |
+| S4 | Lighthouse desktop on the English FAQ (8.8): re-checked in phase 9 on the real host; nothing built now |
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D154 | S2 as built: a core route `GET /api/v1/me/favorites/{code}` answers `{saved: true/false}` about the signed-in user's own list only (a unit that is not public, or does not exist, answers false like any unit not saved; server key and token required). On the site, a server action asks it once per unit and tab after load (signed out it answers at once without calling core); every heart for the same unit shares the state, so the unit page's two hearts (header and phone bar) change together; the save and remove action answers the new state, so the button shows it at once and still works as a plain form without JavaScript. My favorites passes "saved" and does not ask | the page keeps its cache (no per-person data in the HTML) and the button tells the truth | 1 route, 2 files |
+| D155 | S3 as built: the two entries leave the sidebar's list, and the list now takes a route for every entry (the "later" entry without a page is gone from the server side; the sidebar component still draws one if it ever came). The shell test checks that every entry links to a page | Michael's decision | 2 lines |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1431,6 +1452,10 @@ first payment and all client texts) is a contract matter for Michael.
 - [x] Page weight, images, accessibility pass (8.3, 8.5, 8.6); Content Security Policy (8.7); closing pass (8.8, D151-D153)
 
 **Phase 9: Delivery**
+- [ ] Re-measure 4G TBT on the real host against H14 (it was over the 200 ms target under shared load locally, D151;
+      Michael 2026-11-29, S1)
+- [ ] Re-check the English FAQ with Lighthouse desktop on the real host (it could not load it locally, 8.8; Michael
+      2026-11-29, S4)
 - [ ] Placeholder report from the dashboard: every text still waiting for the client
 - [ ] Deploy scripts per handover 3 (numbered steps, STOP, backups, rehearsal on a scratch copy), live checks
 - [ ] Host `.htaccess` API allow-list names every `/api/v1` route (handover 2.4), kept in the repository with a test
