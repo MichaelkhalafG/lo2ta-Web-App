@@ -138,6 +138,9 @@ the settings cache; before that the cached settings list does not know the key a
 `/dashboard/lists/compounds`, `/dashboard/lists/developers` (with their POST and PUT), `/dashboard/site-texts` and
 `/dashboard/site-texts/{siteText}`; `?export=csv` on the five list screens (admin only).
 
+**Design pass (2026-11-29):** nothing to deploy beyond the build. The site now sets a second cookie at sign-in,
+`lk_signed_in=1` (no data, readable by the page, removed at sign-out; PLAN Q27); nothing to configure.
+
 **Open items of phase 8 (stage 1, 2026-11-29):** the new core route `GET /api/v1/me/favorites/{code}` (server key
 and a signed-in user) goes on the API allow-list (section 3). No migration, no setting.
 
