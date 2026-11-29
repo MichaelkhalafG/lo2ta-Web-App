@@ -1007,6 +1007,32 @@ Questions for Michael (taken because each is safe and reversible):
 | D168 | The report stays outside the repository (`D:\coding\lokta-pause-2026-11-29-security\SECURITY_TEST_2026-11-29.md`, with its scripts and raw results), like the audits of 2026-11-22 and 2026-11-24; the progress note gives only the summary. Nothing was fixed: each finding has a suggested fix for Michael to decide | a list of weaknesses does not belong in the code history | none |
 | D169 | The test ran against the local servers and the scratch database only: attack scripts sign in as invented accounts, send writes only where they must be refused, and every record they made was removed or switched off afterwards (the activity log keeps its rows) | the run's rules | none |
 
+### 2.10 Screenshot set and redesign (2026-11-29, after the run)
+
+Michael's brief of 2026-11-29 (after the morning report): a complete, organised set of screenshots of everything
+built so far, for a redesign in Claude Design. Screenshots only, no code change.
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D170 | Invented data added to the scratch database for the set: 5 buyers, 18 units (12 more sub-types; rejected, withdrawn, a withdrawal request, new submissions, one sent back), one deal at each stage (which made units reserved and sold), 13 requests, contact and partnership messages, budgets and favourites; one draft (unit 61) filled step by step for the wizard's empty and error steps. The seed script and a manifest of every record it made are outside the repository (`D:\coding\lokta-screens-tools`, `seed-manifest.json`) | every screen and state with realistic data and no real person | delete the records in the manifest (Q29) |
+| D171 | The set: `D:\coding\lokta-screens-2026-11-29` (658 images: public site, accounts, seller wizard, My account, dashboard as admin and as reviewer, every e-mail template, every page of the exit report, the Blueprint marks up close), each named `area-screen-state-lang-width.png`, with `INDEX.md`, a contact sheet and a zip per area, and the tokens and Blueprint boards in `00-identity` | Michael's brief | none |
+| D172 | Found while shooting, recorded and not fixed: dashboard 404 pages are blank (for example a staff set-password link that is no longer valid). The response carries the deny-all content policy (`SecurityHeaders.php` lines 84-86), which blocks the page's own CSS and JS; the likely cause is that the error response (`bootstrap/app.php` lines 58-66) has no HTML content type yet when the middleware runs. 403 pages render normally | a defect for the fix batch before launch (Q30) | none |
+
+**The redesign (in progress, not built).** It is being designed in Claude Design from the set: direction A
+"Gallery", softened, with a merged skyline and elevation hero; the phone hero is still being refined. A later
+session receives the final design boards and change lists and builds them area by area. Until those arrive, the
+identity and every rule of 2.9 stand; any token change goes through Michael.
+
+Questions for Michael (open):
+
+| # | Question | State |
+|---|---|---|
+| Q29 | Keep the invented scratch data of D170 for future screens, or remove it (by the manifest)? | open: kept until Michael decides |
+| Q30 | When to fix the blank dashboard 404 page of D172: now on its own, or in the security fix batch before launch? | open |
+
+Q27 (the `lk_signed_in` cookie, and the privacy policy not listing cookies) and Q28 (gold hover on cards, likely
+settled by the redesign) also stay open: the choices taken in 2.9 stand until Michael decides.
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1492,6 +1518,14 @@ first payment and all client texts) is a contract matter for Michael.
       Michael 2026-11-29, S1)
 - [ ] Re-check the English FAQ with Lighthouse desktop on the real host (it could not load it locally, 8.8; Michael
       2026-11-29, S4)
+- [ ] Security fix batch before launch (test of 2026-11-29, report
+      `D:\coding\lokta-pause-2026-11-29-security\SECURITY_TEST_2026-11-29.md`): M1 Inertia DevTools switched off in
+      config (not by environment), with a launch check that `/_inertia/devtools/entries` answers 404; L1 the
+      registration limit counted on every attempt; L2 the Symfony updates; L3 the content policy on page paths with a
+      dot; L4 core's sandbox policy kept on private files through the site; the blank dashboard 404 page (D172, Q30)
+- [ ] Launch settings per DEPLOY_NOTES: migrations, then `db:seed --class=ReferenceSeeder` (add-only);
+      `photos:card-copies` (dry run first); `SITE_INDEXABLE=true` at launch only; the host adds no
+      Content-Security-Policy header of its own
 - [ ] Placeholder report from the dashboard: every text still waiting for the client
 - [ ] Deploy scripts per handover 3 (numbered steps, STOP, backups, rehearsal on a scratch copy), live checks
 - [ ] Host `.htaccess` API allow-list names every `/api/v1` route (handover 2.4), kept in the repository with a test
@@ -1584,6 +1618,23 @@ The table as it stood for the review:
 | Q24 | Who decides a seller's withdrawal request during an open deal | A. Both roles (the reviewer works deals, 2.4). B. Admin only (one route moves under `can:verify-units` or a new gate) | **A, built.** Deals are the reviewer's work in PLAN 2.4, and the seller's request should not wait for an admin. Needs Michael's review: B is a one-line change |
 | Q25 | 2.2.7: the admin may change a published unit's locked fields (developer, compound, area, type, contract and unit numbers, contract date, total price) | A. Not built: the seller withdraws and lists again, as 2.2.7 also allows (no code). B. An admin-only form for the type, contract date and total price, with a reason; developer, compound, area and the numbers stay locked because they make the duplicate keys and the unit code (one form, a test). C. All locked fields, with the keys and the slug worked out again (the code never changes, 2.2.8) | **A, nothing built.** The 7.3 checklist does not name it; the total price changes the 1% fee buyers have consented to (D24), which is a money rule. Needs Michael's review |
 | Q26 | Staff opening a draft's files by direct link. Since phase 4 (2.2.15, UploadSecurityTest) active staff may open any unit's document or photo; part 7.2 keeps drafts out of the dashboard (D87), so a draft's files are reachable only by a link copied from somewhere else. National ID copies of a draft are already admin only (G2) | A. Answer 404 for a draft's files to staff (two lines and one test changed). B. Keep as it is | **B, nothing changed.** It is an approved rule with its own test, and only staff can reach it. Recommended: A, for the same reason as D87. Needs Michael's review |
+
+### 8.3 Where every decision is recorded (index, 2026-11-29)
+
+| Series | What | Where |
+|---|---|---|
+| Q1-Q22 | Michael's first review | this section's table (Q22, hosting and mail, is still his call) |
+| Q23-Q26 | Michael's answers of 2026-11-28 | 8.2 |
+| Q27-Q30 | Open for Michael | 2.9 (Q27, Q28), 2.10 (Q29, Q30) |
+| D1-D20 | Decisions of the first run, accepted by Michael | `docs/RUN_2026-11-17.md` (PLAN cites them as "RUN Dx") |
+| D21-D172 | Our choices, phase by phase | 2.2 to 2.10, each next to its subject (phase 9 checklist lines name the D items they close) |
+| G1-G20 | Dashboard operations, approved by Michael | 2.7 |
+| H1-H15 | English, SEO and quality, approved by Michael | 2.8 |
+| J1-J12, K1-K7 | Phase 6 plan (J) and Michael's answers on texts and areas (K) | 2.6 (phase 6 part) |
+| S1-S4 | Michael's decisions on the phase 8 open items | 2.9 |
+| U1-U21 | Design and user-experience principles with sources | `docs/design/UX_RESEARCH_2026-11-29.md` |
+
+Each run's narrative is in `docs/PROGRESS_<date>.md`; the hand-off of 2026-11-29 is `docs/HANDOFF_2026-11-29.md`.
 
 ---
 
