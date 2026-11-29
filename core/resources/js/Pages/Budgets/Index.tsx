@@ -28,9 +28,10 @@ export default function BudgetsIndex({ table }: { table: TablePayload<Row> }) {
                 </span>
             ),
         },
-        { key: 'cash_available', header: t('budgets.col_cash'), cell: (row) => <Num>{row.cash}</Num> },
+        { key: 'cash_available', header: t('budgets.col_cash'), numeric: true, cell: (row) => <Num>{row.cash}</Num> },
         {
             key: 'max_installment',
+            numeric: true,
             header: t('budgets.col_installment'),
             cell: (row) => (
                 <span className="flex flex-col gap-0.5">
@@ -60,6 +61,7 @@ export default function BudgetsIndex({ table }: { table: TablePayload<Row> }) {
         <DashboardLayout title={t('budgets.title')} crumbs={[{ label: t('budgets.title') }]}>
             <Alert tone="info">{t('budgets.intro')}</Alert>
             <DataTable
+                emptyStart={{ title: t('budgets.empty_start_title'), description: t('budgets.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}

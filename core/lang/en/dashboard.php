@@ -505,6 +505,8 @@ return [
     ],
     // Part 7.6: inboxes, lists, site texts, CSV exports (G5, G6, G16).
     'inbox' => [
+        'empty_start_title' => 'No messages',
+        'empty_start_text' => 'Messages sent through this form on the site appear here.',
         'contact' => 'Contact messages',
         'partnership' => 'Partnership requests',
         'intro' => 'Each message also reached the team mailbox in full. Keep a note and mark it handled; handled messages are deleted after :months months.',
@@ -643,6 +645,8 @@ return [
     ],
     // Part 7.5: deals and commissions (PLAN 2.4; Q16; G7, G8, G11, G12, G18).
     'deals' => [
+        'empty_start_title' => 'No deals yet',
+        'empty_start_text' => 'Open a deal from a unit request or from matching.',
         'title' => 'Deals',
         'intro' => 'One open deal per unit; other buyers wait as requests. A deal moves one stage at a time, or back one with a note; it can be cancelled at any open stage with a reason; completed is final. The unit is reserved from the seller\'s acceptance and sold at completion.',
         'filter_stage' => 'Stage',
@@ -695,6 +699,8 @@ return [
         ],
     ],
     'commissions' => [
+        'empty_start_title' => 'No commissions yet',
+        'empty_start_text' => 'A commission record is made when a deal opens.',
         'title' => 'Commissions',
         'intro' => 'One record per deal, frozen when the deal opens: the exact amount the buyer agreed to on the request, or the rate of that day. Status and reference only. Due at completion, then invoiced and collected with a date and a reference, or waived with a reason.',
         'filter_status' => 'Status',
@@ -722,6 +728,8 @@ return [
     ],
     // Part 7.4: sellers and buyers, budgets, matching, the request inbox (PLAN 2.3, 2.4; G4, G9, G10).
     'people' => [
+        'empty_start_title' => 'No sellers or buyers yet',
+        'empty_start_text' => 'People appear here when they register on the site.',
         'title' => 'Sellers and buyers',
         'intro' => 'Everyone with an account on the site. Open a person to see their units, budget and requests. Only an admin suspends an account.',
         'search' => 'Name, e-mail or mobile…',
@@ -780,6 +788,8 @@ return [
         ],
     ],
     'budgets' => [
+        'empty_start_title' => 'No buyer budgets yet',
+        'empty_start_text' => 'A buyer\'s budget appears here once they register it on the site.',
         'title' => 'Buyer budgets',
         'intro' => 'What each buyer registered: cash now, the installment they are comfortable with, and what they look for. Open matching to see the units that fit.',
         'search' => 'Name, e-mail or mobile…',
@@ -825,6 +835,8 @@ return [
         'back_units' => 'Unit review',
     ],
     'requests' => [
+        'empty_start_title' => 'No unit requests yet',
+        'empty_start_text' => 'A buyer\'s request from a unit page appears here.',
         'title' => 'Unit requests',
         'intro' => 'Requests buyers sent from unit pages, with the exact 1% they agreed to. Assign one, keep a note, mark it contacted, or close it with a reason. A deal opened from a request marks it matched.',
         'search' => 'Reference, unit code or buyer…',
@@ -914,6 +926,8 @@ return [
         ],
     ],
     'duplicates' => [
+        'empty_start_title' => 'No duplicate attempts',
+        'empty_start_text' => 'When a seller enters a contract that is already on the site, the attempt appears here.',
         'title' => 'Duplicate attempts',
         'intro' => 'Each time a seller tried to send a contract another active unit holds (blocked), and each contract file already on another unit (warning only). The seller was never told which unit matched. An admin can override one block with a written reason.',
         'col_at' => 'When',
@@ -1002,6 +1016,7 @@ return [
         'loading' => 'Loading…',
         'load_failed' => 'Could not load the data',
         'row_count' => ':count rows',
+        'row_count_one' => ':count row',
         'download_count' => 'Download :count rows',
         'download_filtered' => 'Download :count rows with the current filters',
         'export_forbidden' => 'Downloading an export needs the admin role.',
@@ -1027,6 +1042,8 @@ return [
         'range_clear' => 'All time',
     ],
     'activity' => [
+        'empty_start_title' => 'No activity yet',
+        'empty_start_text' => 'Sign-ins, reviews and edits by the team appear here as they happen.',
         'title' => 'Activity log',
         'time' => 'Time (Cairo)',
         'actor' => 'By',

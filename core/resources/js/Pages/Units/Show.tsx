@@ -206,7 +206,7 @@ function DecisionCard({ unit, blockers, can, lastReview, noteFields }: Props) {
     const [changes, setChanges] = useState(false);
 
     return (
-        <Card className="space-y-4 p-4 sm:p-5">
+        <Card className="space-y-4 p-4 sm:p-5 [&>h2+*]:border-t-0 [&>h2+*]:pt-0">
             <h2 className="border-b pb-3 text-base font-semibold">{t('units.sections.decision')}</h2>
             {can.decide ? (
                 <>

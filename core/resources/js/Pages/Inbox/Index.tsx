@@ -59,6 +59,7 @@ export default function InboxIndex({ kind, table, retentionMonths }: { kind: 'co
         <DashboardLayout title={title} crumbs={[{ label: title }]}>
             <Alert tone="info">{t('inbox.intro', { months: retentionMonths })}</Alert>
             <DataTable
+                emptyStart={{ title: t('inbox.empty_start_title'), description: t('inbox.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}

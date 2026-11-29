@@ -51,6 +51,7 @@ export default function DealsIndex({ table, stages }: { table: TablePayload<Row>
         <DashboardLayout title={t('deals.title')} crumbs={[{ label: t('deals.title') }]}>
             <Alert tone="info">{t('deals.intro')}</Alert>
             <DataTable
+                emptyStart={{ title: t('deals.empty_start_title'), description: t('deals.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}

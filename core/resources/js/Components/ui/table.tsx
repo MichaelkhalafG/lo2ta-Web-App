@@ -104,7 +104,7 @@ function TableHead({ className, align = 'start', dir, children, ...props }: Head
     return (
         <th
             className={cn(
-                'h-11 whitespace-nowrap px-4 align-middle text-xs font-semibold uppercase tracking-wide text-muted-foreground',
+                'h-11 whitespace-nowrap px-4 align-middle text-xs font-semibold text-muted-foreground',
                 ALIGN[align],
                 className,
             )}

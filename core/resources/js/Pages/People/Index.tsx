@@ -61,6 +61,7 @@ export default function PeopleIndex({ table }: { table: TablePayload<Person> }) 
         <DashboardLayout title={t('people.title')} crumbs={[{ label: t('people.title') }]}>
             <Alert tone="info">{t('people.intro')}</Alert>
             <DataTable
+                emptyStart={{ title: t('people.empty_start_title'), description: t('people.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}

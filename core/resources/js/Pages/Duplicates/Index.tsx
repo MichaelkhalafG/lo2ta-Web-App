@@ -117,6 +117,7 @@ export default function DuplicatesIndex({ table }: { table: TablePayload<Attempt
         <DashboardLayout title={t('duplicates.title')} crumbs={[{ label: t('duplicates.title') }]}>
             <Alert tone="info">{t('duplicates.intro')}</Alert>
             <DataTable
+                emptyStart={{ title: t('duplicates.empty_start_title'), description: t('duplicates.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}

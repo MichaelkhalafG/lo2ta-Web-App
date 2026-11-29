@@ -1,3 +1,5 @@
+import { Link } from '@inertiajs/react';
+
 import { Badge } from '@/Components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/Components/ui/card';
 import DashboardLayout from '@/Layouts/DashboardLayout';
@@ -11,7 +13,13 @@ interface Props {
     mailProblems: number;
 }
 
-/** Dashboard home: counts of what waits for action. The screens behind them come in their phases. */
+/** States the unit list can filter by (drafts stay with their sellers and are not listed). */
+const LISTED = new Set(['submitted', 'changes_requested', 'published', 'reserved', 'sold', 'rejected', 'withdrawn']);
+
+/**
+ * Dashboard home: counts of what waits for action. Each unit count opens the unit list filtered to that state, and
+ * units waiting for review stand out while there are any (design pass 2026-11-29, UX register U5, U21).
+ */
 export default function Overview({ units, texts, legalReview, provisionalSettings, mailProblems }: Props) {
     const t = useT();
 
@@ -23,12 +31,32 @@ export default function Overview({ units, texts, legalReview, provisionalSetting
                 </CardHeader>
                 <CardContent>
                     <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                        {units.map((u) => (
-                            <div key={u.state} className="flex flex-col gap-1 border-s ps-3">
-                                <dt className="text-xs text-muted-foreground">{u.label}</dt>
-                                <dd className="font-mono text-xl tabular-nums">{u.count}</dd>
-                            </div>
-                        ))}
+                        {units.map((u) => {
+                            const waiting = u.state === 'submitted' && u.count > 0;
+                            const value = `font-mono text-xl tabular-nums ${waiting ? 'text-warning' : ''}`;
+
+                            return (
+                                <div
+                                    key={u.state}
+                                    className="relative flex flex-col gap-1 rounded-sm border-s py-1 ps-3 transition-colors has-[a:hover]:bg-accent"
+                                >
+                                    <dt className="text-xs text-muted-foreground">{u.label}</dt>
+                                    <dd>
+                                        {LISTED.has(u.state) ? (
+                                            <Link
+                                                href={`/dashboard/units?${new URLSearchParams({ 'filters[state]': u.state }).toString()}`}
+                                                aria-label={`${u.label}: ${u.count}`}
+                                                className={`${value} inline-flex min-h-6 min-w-6 items-center after:absolute after:inset-0 after:content-['']`}
+                                            >
+                                                {u.count}
+                                            </Link>
+                                        ) : (
+                                            <span className={value}>{u.count}</span>
+                                        )}
+                                    </dd>
+                                </div>
+                            );
+                        })}
                     </dl>
                 </CardContent>
             </Card>

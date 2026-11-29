@@ -77,7 +77,7 @@ export default function CommissionsIndex({ table, totals }: { table: TablePayloa
                 </Link>
             ),
         },
-        { key: 'amount', header: t('commissions.col_amount'), cell: (row) => <Num className="font-medium">{row.amount}</Num> },
+        { key: 'amount', header: t('commissions.col_amount'), numeric: true, cell: (row) => <Num className="font-medium">{row.amount}</Num> },
         {
             key: 'basis',
             header: t('commissions.col_basis'),
@@ -125,6 +125,7 @@ export default function CommissionsIndex({ table, totals }: { table: TablePayloa
                 ))}
             </Card>
             <DataTable
+                emptyStart={{ title: t('commissions.empty_start_title'), description: t('commissions.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}

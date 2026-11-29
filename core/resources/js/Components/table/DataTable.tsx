@@ -46,6 +46,8 @@ export interface Column<Row> {
     headerClassName?: string;
     hideOnMobile?: boolean;
     hideBelow?: 'lg' | 'xl' | '2xl';
+    /** Amounts and counts: aligned at the end with tabular digits, so a column of figures can be compared. */
+    numeric?: boolean;
 }
 
 const HIDE_BELOW: Record<'lg' | 'xl' | '2xl', string> = {
@@ -69,6 +71,8 @@ export interface DataTableProps<Row> {
     searchPlaceholder?: string;
     emptyTitle?: string;
     emptyDescription?: string;
+    /** Shown while nothing is filtered and the table is empty: what will appear here, and how it gets here. */
+    emptyStart?: { title: string; description: string };
     only?: string[];
     error?: string | null;
 }
@@ -83,6 +87,7 @@ export function DataTable<Row>({
     searchPlaceholder,
     emptyTitle,
     emptyDescription,
+    emptyStart,
     only,
     error = null,
     cellAlign = 'middle',
@@ -205,7 +210,7 @@ export function DataTable<Row>({
 
     return (
         <Card className="overflow-hidden">
-            <div className="flex flex-wrap items-center gap-3 border-b p-4">
+            <div className="flex flex-wrap items-center gap-3 border-b p-4 max-sm:*:w-full">
                 <div className="relative min-w-[14rem] flex-1">
                     <Search className="pointer-events-none absolute inset-y-0 start-3 my-auto h-4 w-4 text-muted-foreground" aria-hidden="true" />
                     <Input
@@ -236,8 +241,12 @@ export function DataTable<Row>({
                         {t('table.clear_filters', 'إلغاء التصفية')}
                     </Button>
                 ) : null}
-                <span className="ms-auto text-xs text-muted-foreground" aria-live="polite">
-                    {busy ? t('table.loading', 'جارٍ التحميل…') : t('table.row_count', ':count سجل', { count: meta.total })}
+                <span className="ms-auto text-xs text-muted-foreground max-sm:text-end" aria-live="polite">
+                    {busy
+                        ? t('table.loading', 'جارٍ التحميل…')
+                        : meta.total === 1
+                          ? t('table.row_count_one', ':count سجل', { count: meta.total })
+                          : t('table.row_count', ':count سجل', { count: meta.total })}
                 </span>
                 {meta.exportable ? (
                     <Button asChild variant="outline" size="sm" className="gap-1.5">
@@ -320,6 +329,7 @@ export function DataTable<Row>({
                             <TableHead
                                 key={column.key}
                                 className={cn(
+                                    column.numeric && 'text-end',
                                     column.headerClassName,
                                     column.hideOnMobile && 'hidden sm:table-cell',
                                     column.hideBelow && HIDE_BELOW[column.hideBelow],
@@ -372,9 +382,11 @@ export function DataTable<Row>({
                             <TableCell colSpan={columnCount}>
                                 <div className="flex flex-col items-center gap-2 py-10 text-center">
                                     <Inbox className="h-8 w-8 text-muted-foreground" aria-hidden="true" />
-                                    <p className="font-medium">{emptyHeading}</p>
+                                    <p className="font-medium">{!filtered && emptyStart ? emptyStart.title : emptyHeading}</p>
                                     <p className="max-w-sm text-sm text-muted-foreground">
-                                        {filtered ? emptyBody : t('table.no_data_yet', 'لا توجد بيانات لعرضها بعد.')}
+                                        {filtered
+                                            ? emptyBody
+                                            : (emptyStart?.description ?? t('table.no_data_yet', 'لا توجد بيانات لعرضها بعد.'))}
                                     </p>
                                 </div>
                             </TableCell>
@@ -403,6 +415,7 @@ export function DataTable<Row>({
                                         key={column.key}
                                         className={cn(
                                             alignClass,
+                                            column.numeric && 'text-end tabular-nums',
                                             column.className,
                                             column.hideOnMobile && 'hidden sm:table-cell',
                                             column.hideBelow && HIDE_BELOW[column.hideBelow],

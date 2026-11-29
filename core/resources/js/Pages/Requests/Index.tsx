@@ -53,6 +53,7 @@ export default function RequestsIndex({ table, states }: { table: TablePayload<R
         <DashboardLayout title={t('requests.title')} crumbs={[{ label: t('requests.title') }]}>
             <Alert tone="info">{t('requests.intro')}</Alert>
             <DataTable
+                emptyStart={{ title: t('requests.empty_start_title'), description: t('requests.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}

@@ -123,6 +123,7 @@ export default function ActivityIndex({ table, actions, actorTypes }: Props) {
     return (
         <DashboardLayout title={t('activity.title', 'سجل النشاط')} crumbs={[{ label: t('nav_items.activity', 'سجل النشاط') }]}>
             <DataTable
+                emptyStart={{ title: t('activity.empty_start_title'), description: t('activity.empty_start_text') }}
                 table={table}
                 columns={columns}
                 rowId={(row) => row.id}
