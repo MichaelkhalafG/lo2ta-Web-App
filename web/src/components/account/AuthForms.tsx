@@ -1,11 +1,12 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { forgotAction, loginAction, registerAction, resetAction, type FormState } from "@/lib/actions/account";
 import { returnQuery } from "@/lib/intent";
 import { Field, Honeypot, Notice, Submit } from "./Form";
+import { useFocusFirstError } from "@/lib/useFocusFirstError";
 
 const initial: FormState = {};
 
@@ -24,9 +25,11 @@ function Hidden({ next, intent }: { next: string; intent: string | null }) {
 export function LoginForm({ next, intent, resetDone }: { next: string; intent: string | null; resetDone: boolean }) {
   const t = useTranslations("account");
   const [state, action] = useActionState(loginAction, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
 
   return (
-    <form action={action} className="relative flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="relative flex flex-col gap-5" noValidate>
       <Hidden next={next} intent={intent} />
       <Honeypot label={t("fields.website")} />
       {resetDone ? <Notice tone="success">{t("login.resetDone")}</Notice> : null}
@@ -60,10 +63,12 @@ export function LoginForm({ next, intent, resetDone }: { next: string; intent: s
 export function RegisterForm({ next, intent }: { next: string; intent: string | null }) {
   const t = useTranslations("account");
   const [state, action] = useActionState(registerAction, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
   const e = state.errors ?? {};
 
   return (
-    <form action={action} className="relative flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="relative flex flex-col gap-5" noValidate>
       <Hidden next={next} intent={intent} />
       <Honeypot label={t("fields.website")} />
       {state.message && Object.keys(e).length === 0 ? <Notice tone="error">{state.message}</Notice> : null}
@@ -144,13 +149,15 @@ export function ForgotForm() {
   const t = useTranslations("account");
   const locale = useLocale();
   const [state, action] = useActionState(forgotAction, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
 
   if (state.ok) {
     return <Notice tone="success">{t("forgot.sent", { email: state.values?.email ?? "" })}</Notice>;
   }
 
   return (
-    <form action={action} className="relative flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="relative flex flex-col gap-5" noValidate>
       <input type="hidden" name="locale" value={locale} />
       <Honeypot label={t("fields.website")} />
       {state.message && !state.errors?.email ? <Notice tone="error">{state.message}</Notice> : null}
@@ -167,10 +174,12 @@ export function ResetForm({ token, email }: { token: string; email: string }) {
   const t = useTranslations("account");
   const locale = useLocale();
   const [state, action] = useActionState(resetAction, initial);
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusFirstError(formRef, state.errors);
   const e = state.errors ?? {};
 
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="token" value={token} />
       {e.email ? <Notice tone="error">{e.email}</Notice> : null}

@@ -35,16 +35,21 @@ export default async function AccountOverviewPage({ params }: PageProps<"/[local
             {account.email_verified ? t("verified") : t("unverified")}
           </span>
         </div>
-        <Link href="/account/budget" className="flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-5 hover:bg-surface-2">
+        <Link href="/account/budget" className="group flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-5 transition-colors duration-150 hover:border-line-strong hover:bg-surface-2">
           <span className="text-small text-text-3">{t("budget")}</span>
           <span className="text-body text-text-1">{account.has_budget ? t("budgetSet") : t("budgetNone")}</span>
+          <span aria-hidden="true" className="mt-auto self-end text-text-3 transition-colors duration-150 group-hover:text-text-1 rtl:rotate-180">
+            →
+          </span>
         </Link>
-        <Link href="/account/favorites" className="flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-5 hover:bg-surface-2">
+        <Link href="/account/favorites" className="group flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-5 transition-colors duration-150 hover:border-line-strong hover:bg-surface-2">
           <span className="text-small text-text-3">{t("favorites")}</span>
           <span className="font-mono text-h3 tabular">{account.favorites_count}</span>
+          <span aria-hidden="true" className="mt-auto self-end text-text-3 transition-colors duration-150 group-hover:text-text-1 rtl:rotate-180">
+            →
+          </span>
         </Link>
       </div>
-
 
       <section className="flex max-w-xl flex-col gap-5">
         <h2 className="text-h3">{t("details")}</h2>

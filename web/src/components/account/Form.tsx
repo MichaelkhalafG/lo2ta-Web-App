@@ -39,6 +39,7 @@ export function Field({
         aria-invalid={error ? true : undefined}
         aria-describedby={[hintId, errorId].filter(Boolean).join(" ") || undefined}
         className="h-control-lg w-full rounded-sm border border-line-strong bg-bg-1 px-4 text-text-1 outline-none transition-shadow duration-150 placeholder:text-text-3 focus:border-text-1 focus:shadow-[0_0_0_4px_var(--color-gold-tint)] aria-[invalid=true]:border-error"
+        {...(input.type === "email" ? { spellCheck: false, autoCapitalize: "none" } : {})}
         {...input}
       />
       {hint ? (
