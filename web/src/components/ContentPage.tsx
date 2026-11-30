@@ -4,17 +4,23 @@ import { blocks, type Inline } from "@/lib/blocks";
 /**
  * A text page (about, how it works, FAQ, buyers, contact, legal; REV 5 part 3 boards): the drawing-number label, the
  * title at 76px (36px on phones), the intro, a ruled line across the sheet, then the body inside .lk-content (the
- * only place links turn gold on hover). The rule and the body ease in as they scroll into view (CSS only).
+ * only place links turn gold on hover). The rule and the body ease in as they scroll into view (CSS only). A page with
+ * its own sheets (the FAQ topics) passes `sheets`: the children then follow the header as they are, each with its own
+ * rule; `nav` sits under the intro.
  */
 export function ContentPage({
   label,
   title,
   intro,
+  nav,
+  sheets = false,
   children,
 }: {
   label: string;
   title: string;
   intro?: string;
+  nav?: ReactNode;
+  sheets?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -25,12 +31,19 @@ export function ContentPage({
         </span>
         <h1 className="text-display-m md:text-display">{title}</h1>
         {intro ? <p className="max-w-3xl text-[1.1875rem] leading-[1.85] text-text-2 md:text-[1.375rem]">{intro}</p> : null}
+        {nav}
       </header>
-      <SheetRule className="mt-14 md:mt-20" />
-      <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-        <div aria-hidden="true" className="hidden lg:block" />
-        <div className="lk-content lk-sc-up flex max-w-[46rem] flex-col gap-12 text-lead text-text-2">{children}</div>
-      </div>
+      {sheets ? (
+        children
+      ) : (
+        <>
+          <SheetRule className="mt-14 md:mt-20" />
+          <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+            <div aria-hidden="true" className="hidden lg:block" />
+            <div className="lk-content lk-sc-up flex max-w-[46rem] flex-col gap-12 text-lead text-text-2">{children}</div>
+          </div>
+        </>
+      )}
     </article>
   );
 }

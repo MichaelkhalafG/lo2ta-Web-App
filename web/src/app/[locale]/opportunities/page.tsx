@@ -227,8 +227,8 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
           </div>
         ) : (
           <div className={listView ? "flex flex-col border-b border-line" : "grid gap-x-14 gap-y-16 md:grid-cols-2"}>
-            {cards.map((unit) => (
-              <UnitCard key={unit.code} unit={unit} words={words} list={listView} />
+            {cards.map((unit, i) => (
+              <UnitCard key={unit.code} unit={unit} words={words} list={listView} priority={i === 0} />
             ))}
           </div>
         )}

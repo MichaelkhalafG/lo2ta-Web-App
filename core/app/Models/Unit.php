@@ -9,6 +9,7 @@ use App\Enums\MainType;
 use App\Enums\OverdueSettlement;
 use App\Enums\SubType;
 use App\Enums\UnitState;
+use App\Support\Uploads\PhotoFloor;
 use Database\Factories\UnitFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -165,18 +166,20 @@ class Unit extends Model
     }
 
     /**
-     * Photos a visitor may see: not hidden by the admin (PLAN 2.5). Every public answer uses this, never photos().
+     * Photos a visitor may see: not hidden by the admin (PLAN 2.5) and above the photo floor (PhotoFloor, Q33). Every
+     * public answer uses this, never photos().
      *
      * @return HasMany<UnitPhoto, $this>
      */
     public function visiblePhotos(): HasMany
     {
         // Only photos with a public copy: written at publish, removed when the admin hides one (PLAN 2.2.15).
-        return $this->hasMany(UnitPhoto::class)->where('is_hidden', false)->whereNotNull('public_path')->orderBy('sort');
+        return $this->hasMany(UnitPhoto::class)->where('is_hidden', false)->whereNotNull('public_path')
+            ->where(static fn (Builder $q) => PhotoFloor::constrain($q))->orderBy('sort');
     }
 
     /**
-     * The card cover (PLAN 2.5): the first listing photo that is visible and has a public copy.
+     * The card cover (PLAN 2.5): the first listing photo that is visible, has a public copy and meets the photo floor.
      *
      * @return HasOne<UnitPhoto, $this>
      */
@@ -184,6 +187,7 @@ class Unit extends Model
     {
         return $this->hasOne(UnitPhoto::class)->ofMany(['sort' => 'min', 'id' => 'min'], function (Builder $query): void {
             $query->where('kind', 'photo')->where('is_hidden', false)->whereNotNull('public_path');
+            PhotoFloor::constrain($query);
         });
     }
 

@@ -329,7 +329,9 @@
 
 /* Story pages (REV 5, part 3 boards): scroll-driven reveals, CSS only. Without support for view timelines, or when
    the reader asks for reduced motion, nothing moves and everything is shown at once. Only transform and opacity. */
-@keyframes lk-sc-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+/* A rise only, never a fade: text on the way in (or resting at the bottom of the view, where a scroll-driven fade
+   stays half done) keeps its full contrast (axe and Lighthouse found faded text at 2.2 to 4.4 : 1, 2026-11-30). */
+@keyframes lk-sc-up { from { transform: translateY(24px); } to { transform: none; } }
 @keyframes lk-sc-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

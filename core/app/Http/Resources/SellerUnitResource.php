@@ -103,7 +103,7 @@ class SellerUnitResource extends JsonResource
                 'is_hidden' => $p->is_hidden,
                 'width' => $p->width,
                 'height' => $p->height,
-                // The photo floor (PLAN 2.11): marks for the seller, never a reason to refuse or hide the photo.
+                // The photo floor (PLAN 2.11, Q33): marks for the seller; a marked photo is kept but not published.
                 'floor' => PhotoFloor::flags($p),
             ])->values()->all()),
             'readiness' => $readiness,
@@ -210,7 +210,8 @@ class SellerUnitResource extends JsonResource
     }
 
     /**
-     * The first listing photo is the cover (PLAN 2.2.2 step 5).
+     * The cover is the first listing photo the site will show (PLAN 2.2.2 step 5): not hidden by the team and not
+     * below the photo floor, as Unit::coverPhoto picks it.
      *
      * @param  array<int, array<string, mixed>>  $photos
      * @return list<array<string, mixed>>
@@ -219,7 +220,7 @@ class SellerUnitResource extends JsonResource
     {
         $photos = array_values($photos);
         foreach ($photos as $i => $photo) {
-            if ($photo['kind'] === PhotoKind::Photo->value) {
+            if ($photo['kind'] === PhotoKind::Photo->value && $photo['is_hidden'] === false && $photo['floor'] === []) {
                 $photos[$i]['is_cover'] = true;
                 break;
             }

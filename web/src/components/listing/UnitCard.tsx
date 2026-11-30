@@ -44,7 +44,11 @@ export function VerifiedBadge({ label }: { label: string }) {
   );
 }
 
-export function UnitCard({ unit, words, list = false }: { unit: Card; words: CardWords; list?: boolean }) {
+/**
+ * `priority`: the first card of a listing page, on screen at load and the page's largest paint on phones: its photo
+ * loads at once with high priority instead of lazily (closing pass of 2026-11-30: 4G LCP 2.68 s on a compound page).
+ */
+export function UnitCard({ unit, words, list = false, priority = false }: { unit: Card; words: CardWords; list?: boolean; priority?: boolean }) {
   const href = unit.slug ? `/units/${unit.slug}` : "/opportunities";
   const delivery = monthYear(unit.delivery.month, unit.delivery.year);
   const facade = unit.facade?.map((s) => words.sides[s] ?? s).join(" ");
@@ -54,7 +58,7 @@ export function UnitCard({ unit, words, list = false }: { unit: Card; words: Car
     <Link href={href} tabIndex={-1} aria-hidden="true" className={`lk-photo block ${list ? "rounded-sm" : ""} ${badges && !list ? "lk-photo-fade" : ""}`}>
       {unit.cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core; next/image would add a second copy
-        <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+        <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="absolute inset-0 size-full object-cover" />
       ) : (
         <DrawnPlate code={unit.code} className="absolute inset-0" />
       )}

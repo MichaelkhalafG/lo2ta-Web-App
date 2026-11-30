@@ -57,6 +57,11 @@ interface PhotoRow {
     floor: ('resolution' | 'light')[];
 }
 
+interface NoteRow {
+    field: string;
+    note: string;
+}
+
 interface Place {
     id: number | null;
     name: string | null;
@@ -122,6 +127,8 @@ export default function UnitShow(props: Props) {
     const { unit } = props;
     const title = [unit.sub_type, props.places.compound.name ?? props.places.compound.other].filter(Boolean).join(' · ') || (unit.reference ?? '');
     const errorList = Object.values(errors ?? {});
+    // The request-changes dialog, opened from the decision card (empty) or from the photos strip (a photos note).
+    const [changes, setChanges] = useState<NoteRow[] | null>(null);
 
     return (
         <DashboardLayout title={title} crumbs={[{ label: t('units.title'), href: '/dashboard/units' }, { label: unit.code ?? unit.reference ?? `#${unit.id}` }]}>
@@ -163,16 +170,23 @@ export default function UnitShow(props: Props) {
                     <ContractCard {...props} />
                     <FieldsCard {...props} />
                     <DocumentsCard {...props} />
-                    <PhotosCard {...props} />
+                    <PhotosCard {...props} onRequestChanges={setChanges} />
                     {props.duplicates.length > 0 || props.overrides.length > 0 ? <DuplicatesCard {...props} /> : null}
                     <Section title={t('units.sections.history')}>
                         <RevisionBlock rows={props.history.map((h): Revision => ({ at: h.at, event: h.event, by: h.by, note: h.note }))} />
                     </Section>
                 </div>
                 <div className="order-1 space-y-6 lg:sticky lg:top-20 lg:order-2">
-                    <DecisionCard {...props} />
+                    <DecisionCard {...props} onRequestChanges={setChanges} />
                 </div>
             </div>
+            <Dialog open={changes !== null} onOpenChange={(open) => (open ? null : setChanges(null))}>
+                {changes !== null ? (
+                    <DialogContent title={t('units.actions.request_changes')} className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
+                        <RequestChangesForm unitId={unit.id} noteFields={props.noteFields} initial={changes} onDone={() => setChanges(null)} />
+                    </DialogContent>
+                ) : null}
+            </Dialog>
         </DashboardLayout>
     );
 }
@@ -202,9 +216,8 @@ function Facts({ rows }: { rows: { label: string; value: React.ReactNode }[] }) 
     );
 }
 
-function DecisionCard({ unit, blockers, can, lastReview, noteFields }: Props) {
+function DecisionCard({ unit, blockers, can, lastReview, onRequestChanges }: Props & { onRequestChanges: (notes: NoteRow[]) => void }) {
     const t = useT();
-    const [changes, setChanges] = useState(false);
 
     return (
         <Card className="space-y-4 p-4 sm:p-5 [&>h2+*]:border-t-0 [&>h2+*]:pt-0">
@@ -250,7 +263,7 @@ function DecisionCard({ unit, blockers, can, lastReview, noteFields }: Props) {
                                 onConfirm={() => router.post(`${base(unit.id)}/publish-verified`, {}, opts)}
                             />
                         ) : null}
-                        <Button type="button" variant="outline" className="w-full" onClick={() => setChanges(true)}>
+                        <Button type="button" variant="outline" className="w-full" onClick={() => onRequestChanges([])}>
                             {t('units.actions.request_changes')}
                         </Button>
                     </div>
@@ -334,13 +347,6 @@ function DecisionCard({ unit, blockers, can, lastReview, noteFields }: Props) {
                     ) : null}
                 </div>
             ) : null}
-            <Dialog open={changes} onOpenChange={setChanges}>
-                {changes ? (
-                    <DialogContent title={t('units.actions.request_changes')} className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
-                        <RequestChangesForm unitId={unit.id} noteFields={noteFields} onDone={() => setChanges(false)} />
-                    </DialogContent>
-                ) : null}
-            </Dialog>
         </Card>
     );
 }
@@ -374,9 +380,9 @@ function FlagsBlock({ unit, canVerify }: { unit: Props['unit']; canVerify: boole
     );
 }
 
-function RequestChangesForm({ unitId, noteFields, onDone }: { unitId: number; noteFields: Option[]; onDone: () => void }) {
+function RequestChangesForm({ unitId, noteFields, initial, onDone }: { unitId: number; noteFields: Option[]; initial: NoteRow[]; onDone: () => void }) {
     const t = useT();
-    const [notes, setNotes] = useState<{ field: string; note: string }[]>([]);
+    const [notes, setNotes] = useState<NoteRow[]>(initial);
     const form = useForm<{ reason: string; fields: Record<string, string> }>({ reason: '', fields: {} });
 
     return (
@@ -708,11 +714,59 @@ function DocumentsCard({ unit, documents, can }: Props) {
     );
 }
 
-function PhotosCard({ unit, photos }: Props) {
+/** The count words of the photos strip: "صورتين من 3" / "2 of 3 photos" (Arabic has four forms). */
+function floorCount(t: ReturnType<typeof useT>, n: number, total: number): string {
+    const values = { n, total };
+    if (n === 1) {
+        return t('units.photos.floor_count_one', values);
+    }
+    if (n === 2) {
+        return t('units.photos.floor_count_two', values);
+    }
+
+    return n <= 10 ? t('units.photos.floor_count_few', values) : t('units.photos.floor_count_many', values);
+}
+
+/**
+ * The photo floor strip (PLAN 2.11, Q33): how many listing photos are below the minimum and what the site does with
+ * them. Weak photos are not published; with good ones left the unit shows those, with none left it shows the drawn
+ * plate. While the unit awaits review, "Request new photos" opens the request-changes dialog with a photos note.
+ */
+function FloorStrip({ photos, canDecide, onRequestChanges }: { photos: PhotoRow[]; canDecide: boolean; onRequestChanges: (notes: NoteRow[]) => void }) {
+    const t = useT();
+    const listing = photos.filter((p) => p.kind === 'photo' && !p.is_hidden);
+    const weak = listing.filter((p) => p.floor.length > 0);
+    if (weak.length === 0) {
+        return null;
+    }
+    const count = floorCount(t, weak.length, listing.length);
+    const none = weak.length === listing.length;
+    const one = weak.length === 1;
+    const sentence = none
+        ? t(one ? 'units.photos.floor_none_one' : 'units.photos.floor_none_other', { count })
+        : t(one ? 'units.photos.floor_some_one' : 'units.photos.floor_some_other', { count });
+    const marks = [...new Set(weak.flatMap((p) => p.floor))].map((f) => t(f === 'resolution' ? 'units.photos.floor_resolution' : 'units.photos.floor_light'));
+
+    return (
+        <Alert tone="warning" className="mb-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p>{sentence}</p>
+                {canDecide ? (
+                    <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onRequestChanges([{ field: 'photos', note: marks.join(' · ') }])}>
+                        {t('units.photos.floor_request')}
+                    </Button>
+                ) : null}
+            </div>
+        </Alert>
+    );
+}
+
+function PhotosCard({ unit, photos, can, onRequestChanges }: Props & { onRequestChanges: (notes: NoteRow[]) => void }) {
     const t = useT();
 
     return (
         <Section title={t('units.sections.photos')}>
+            <FloorStrip photos={photos} canDecide={can.decide} onRequestChanges={onRequestChanges} />
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {photos.map((p) => (
                     <li key={p.id} className="space-y-2">

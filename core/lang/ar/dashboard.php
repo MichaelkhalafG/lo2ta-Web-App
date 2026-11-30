@@ -384,9 +384,19 @@ return [
             'hide_consequence' => 'تختفي من الموقع فورًا. استخدمه لصورة يظهر فيها رقم مبنى أو لافتة أو مستند.',
             'project' => 'علامة صورة من المشروع',
             'floor_plan' => 'المسقط',
-            // The photo floor (PLAN 2.11): the chips of the redesign boards.
+            // The photo floor (PLAN 2.11, Q33): the chips and the strip, Michael's wording of 2026-11-30. The counts
+            // are filled in: one, two, three to ten, eleven and more.
             'floor_resolution' => 'دقّة ضعيفة',
             'floor_light' => 'إضاءة ضعيفة',
+            'floor_request' => 'اطلب صور جديدة',
+            'floor_count_one' => 'صورة من :total',
+            'floor_count_two' => 'صورتين من :total',
+            'floor_count_few' => ':n صور من :total',
+            'floor_count_many' => ':n صورة من :total',
+            'floor_some_one' => ':count أقل من الحد الأدنى ومش هتتنشر لحد ما المالك يبعت صور جديدة.',
+            'floor_some_other' => ':count أقل من الحد الأدنى ومش هيتنشروا لحد ما المالك يبعت صور جديدة.',
+            'floor_none_one' => ':count أقل من الحد الأدنى. الوحدة هتتنشر بلوحة مرسومة لحد ما المالك يبعت صور جديدة.',
+            'floor_none_other' => ':count أقل من الحد الأدنى. الوحدة هتتنشر بلوحة مرسومة لحد ما المالك يبعت صور جديدة.',
             'public' => 'على الموقع',
         ],
         'duplicates' => [

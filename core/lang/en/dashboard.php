@@ -384,9 +384,19 @@ return [
             'hide_consequence' => 'It leaves the site at once. Use it for a photo that shows a building number, a sign or a document.',
             'project' => 'Project image label',
             'floor_plan' => 'Floor plan',
-            // The photo floor (PLAN 2.11): the chips of the redesign boards.
+            // The photo floor (PLAN 2.11, Q33): the chips and the strip, Michael's wording of 2026-11-30. The counts
+            // are filled in (the Arabic needs four forms; English uses one).
             'floor_resolution' => 'Low resolution',
-            'floor_light' => 'Poor lighting',
+            'floor_light' => 'Too dark',
+            'floor_request' => 'Request new photos',
+            'floor_count_one' => ':n of :total photos',
+            'floor_count_two' => ':n of :total photos',
+            'floor_count_few' => ':n of :total photos',
+            'floor_count_many' => ':n of :total photos',
+            'floor_some_one' => ":count is below the minimum and won't be published until the owner sends new photos.",
+            'floor_some_other' => ":count are below the minimum and won't be published until the owner sends new photos.",
+            'floor_none_one' => ':count is below the minimum. The unit will be published with a drawn plate until the owner sends new photos.',
+            'floor_none_other' => ':count are below the minimum. The unit will be published with a drawn plate until the owner sends new photos.',
             'public' => 'On the site',
         ],
         'duplicates' => [

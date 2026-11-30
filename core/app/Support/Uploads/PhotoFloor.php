@@ -5,12 +5,15 @@ namespace App\Support\Uploads;
 use App\Enums\PhotoKind;
 use App\Models\UnitPhoto;
 use GdImage;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * The photo floor of the redesign (PLAN 2.11, boards of 2026-11-29): a listing photo should be at least 1200 x 900
- * (long side x short side, so a portrait photo counts the same) and neither too dark nor too bright (mean brightness
- * from 18% to 85%). Below the floor a photo is still accepted and still published: it is only marked, for the seller
- * on the photo step and for the team in review ("دقّة ضعيفة", "إضاءة ضعيفة"). Floor plans are drawings and are never
+ * (long side x short side, so a portrait photo counts the same) and not too dark (mean brightness at least 18%).
+ * Below the floor a photo is still accepted, and marked for the seller on the photo step and for the team in review
+ * ("دقّة ضعيفة", "إضاءة ضعيفة"), but it is not published (Michael, 2026-11-30, Q33): the publisher makes no public copy
+ * of it and the public relations (Unit::visiblePhotos, Unit::coverPhoto) leave it out, so the unit shows its other
+ * photos, or the drawn plate when none is left, until the owner sends new ones. Floor plans are drawings and are never
  * marked. The upload limits that refuse a photo (photo_min_px and the size caps) are unchanged.
  */
 final class PhotoFloor
@@ -21,13 +24,12 @@ final class PhotoFloor
 
     public const LIGHT_MIN = 18;
 
-    public const LIGHT_MAX = 85;
-
     /** The image is measured on a copy this many pixels on the long side: enough for a mean, and cheap. */
     private const SAMPLE = 64;
 
     /**
-     * The marks a photo carries: "resolution" (smaller than the floor), "light" (too dark or too bright).
+     * The marks a photo carries: "resolution" (smaller than the floor), "light" (too dark). A photo not measured yet
+     * (light_pct null, before photos:measure-light) is judged by its size only.
      *
      * @return list<'resolution'|'light'>
      */
@@ -43,11 +45,42 @@ final class PhotoFloor
             $flags[] = 'resolution';
         }
         $light = $photo->light_pct;
-        if (is_int($light) && ($light < self::LIGHT_MIN || $light > self::LIGHT_MAX)) {
+        if (is_int($light) && $light < self::LIGHT_MIN) {
             $flags[] = 'light';
         }
 
         return $flags;
+    }
+
+    /** True when the photo may be published: a floor plan, or a listing photo with no mark. */
+    public static function meets(UnitPhoto $photo): bool
+    {
+        return self::flags($photo) === [];
+    }
+
+    /**
+     * The same rule as meets(), as a query condition on unit_photos, for the public relations. Plain comparisons only
+     * (no GREATEST or LEAST), so it reads the same on every database.
+     *
+     * @template TModel of \Illuminate\Database\Eloquent\Model
+     *
+     * @param  Builder<TModel>  $query
+     */
+    public static function constrain(Builder $query): void
+    {
+        $query->where(static function (Builder $q): void {
+            $q->where('kind', '!=', PhotoKind::Photo->value)->orWhere(static function (Builder $photo): void {
+                $photo->where(static function (Builder $size): void {
+                    $size->where(static function (Builder $landscape): void {
+                        $landscape->whereColumn('width', '>=', 'height')->where('width', '>=', self::MIN_LONG)->where('height', '>=', self::MIN_SHORT);
+                    })->orWhere(static function (Builder $portrait): void {
+                        $portrait->whereColumn('height', '>', 'width')->where('height', '>=', self::MIN_LONG)->where('width', '>=', self::MIN_SHORT);
+                    });
+                })->where(static function (Builder $light): void {
+                    $light->whereNull('light_pct')->orWhere('light_pct', '>=', self::LIGHT_MIN);
+                });
+            });
+        });
     }
 
     /**

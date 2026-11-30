@@ -287,6 +287,11 @@ return [
     // FAQ (a10 uses the legal notes approved in K2, so it waits for legal review)
     ['faq.title', 'faq', 'الأسئلة الشائعة', 'Frequently asked questions', 'FAQ page title'],
     ['faq.intro', 'faq', 'التنازل، الأقساط، والرسوم.', 'Transfers, installments and fees.', 'FAQ intro'],
+    // The four FAQ topics of the redesign board (approved by Michael 2026-11-30, PLAN Q35), in the board's order.
+    ['faq.topic_fees', 'faq', 'الرسوم', 'Fees', 'FAQ topic A: questions 1, 2 and 5'],
+    ['faq.topic_transfer', 'faq', 'التنازل', 'The transfer', 'FAQ topic B: questions 6, 7 and 8'],
+    ['faq.topic_documents', 'faq', 'المستندات', 'Documents', 'FAQ topic C: questions 3 and 4'],
+    ['faq.topic_exit', 'faq', 'تقرير الخروج', 'The exit report', 'FAQ topic D: questions 9 and 10'],
     ['faq.q1', 'faq', 'لقطة بتاخد عمولة كام؟', 'What does Lokta charge?', 'FAQ 1'],
     ['faq.a1', 'faq', 'البائع: 0%. المشتري: 1% من سعر التعاقد، بتتدفع بس لما التنازل يتم.', 'Sellers pay 0%. Buyers pay 1% of the contract price, only when the transfer completes.', 'FAQ 1 (decided fees)'],
     ['faq.q2', 'faq', 'يعني إيه مفيش أوفر؟', 'What does "no markup" mean?', 'FAQ 2'],

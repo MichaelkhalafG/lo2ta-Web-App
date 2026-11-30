@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Storage;
  * The only way a photo becomes public (PLAN 2.2.15): a copy of the private WebP under a NEW random name on the public
  * disk, and a narrower copy for cards and thumbnails under another new name (phase 8.5, PLAN 5.3 point 3). Publishing
  * a unit calls publish() for each photo that is not hidden; hiding a photo calls withdraw(), which deletes both public
- * copies, so an old link stops working at once.
+ * copies, so an old link stops working at once. A listing photo below the photo floor gets no public copy (PhotoFloor,
+ * Q33): it waits for the owner's new photos.
  */
 final class PhotoPublisher
 {
@@ -18,7 +19,7 @@ final class PhotoPublisher
 
     public function publish(UnitPhoto $photo): void
     {
-        if ($photo->is_hidden || is_string($photo->public_path)) {
+        if ($photo->is_hidden || is_string($photo->public_path) || ! PhotoFloor::meets($photo)) {
             return;
         }
         $bytes = Storage::disk(UploadService::PRIVATE_DISK)->get($photo->path);

@@ -243,3 +243,8 @@ Checklist, filled in the deploy log before anything goes live:
 nullable `unit_photos.light_pct`), then `php artisan photos:measure-light --dry-run` and `php artisan
 photos:measure-light` (measures photos uploaded before; nothing to do on a first deploy with no units; safe to run
 again). No new route, setting or environment value. Both apps need a fresh build (new tokens and components).
+
+Follow-up of the same day (Michael's decisions, PLAN Q33 and Q35): a listing photo below the photo floor (under
+1200 × 900, or darker than 18%) is no longer published, and `photos:measure-light` also takes the public copies off
+a photo it finds too dark. Run it after the migration as above; its line now ends with how many were taken off. The
+four FAQ topic titles are new site texts (`faq.topic_*`): the add-only `ReferenceSeeder` adds them. No migration.

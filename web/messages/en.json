@@ -474,7 +474,7 @@
       "description": "Short description",
       "descriptionHint": "{min} to {max} characters. Phone numbers, e-mails and links are not allowed.",
       "floorResolution": "Low resolution",
-      "floorLight": "Poor lighting"
+      "floorLight": "Too dark"
     },
     "step6": {
       "title": "Review everything, then send it",

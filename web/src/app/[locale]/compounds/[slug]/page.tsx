@@ -64,8 +64,8 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
           {/* The cards' own headings are h3: this level keeps the outline in order for screen readers (8.8). */}
           <h2 className="sr-only">{t("count", { count: compound.units.length })}</h2>
           <div className="grid gap-x-14 gap-y-16 md:grid-cols-2">
-            {compound.units.map((unit) => (
-              <UnitCard key={unit.code} unit={unit} words={words} />
+            {compound.units.map((unit, i) => (
+              <UnitCard key={unit.code} unit={unit} words={words} priority={i === 0} />
             ))}
           </div>
           </>
