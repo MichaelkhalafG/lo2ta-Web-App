@@ -75,19 +75,18 @@ export function NavMenu({ label, items }: { label: string; items: MenuItem[] }) 
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className={`relative flex items-center gap-1.5 px-3.5 transition-colors duration-150 hover:text-text-1 ${open || active ? "text-text-1" : ""}`}
+        className={`inline-flex h-control-sm items-center gap-2 rounded-sm px-3.5 hover:text-text-1 ${active ? "bg-surface-2 font-medium text-text-1" : open ? "text-text-1" : ""}`}
       >
         {label}
         {/* A drawn chevron, not a 10 px glyph: an icon, sized like the text it follows (audit D10). */}
-        <svg aria-hidden="true" viewBox="0 0 10 6" className="h-1.5 w-2.5 fill-none stroke-text-3" strokeWidth="1.5">
+        <svg aria-hidden="true" viewBox="0 0 10 6" className={`h-1.5 w-2.5 fill-none stroke-current transition-transform duration-[var(--duration-ui)] ${open ? "rotate-180" : ""}`} strokeWidth="1.3">
           <path d="M1 1l4 4 4-4" />
         </svg>
-        {active ? <span aria-hidden="true" className="absolute start-3.5 end-3.5 bottom-0 h-0.5 bg-text-1" /> : null}
       </button>
       <div
         id={id}
         hidden={!open}
-        className="absolute start-0 top-full z-40 w-[22rem] border border-line bg-surface-1 py-2 shadow-[0_16px_40px_rgb(0_0_0/0.45)]"
+        className="absolute start-0 top-full z-40 mt-2 w-[22rem] rounded-lg bg-surface-2 p-2 shadow-ambient"
       >
         <ul>
           {items.map((item, index) => (
@@ -98,7 +97,7 @@ export function NavMenu({ label, items }: { label: string; items: MenuItem[] }) 
                 }}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="grid grid-cols-[2.5rem_1fr] gap-x-2 px-4 py-3 transition-colors duration-150 hover:bg-surface-2 focus-visible:bg-surface-2"
+                className="grid grid-cols-[2.5rem_1fr] gap-x-2 rounded-sm px-4 py-3 hover:bg-surface-3 focus-visible:bg-surface-3"
               >
                 <span className="font-mono text-annotation text-text-3">{item.code}</span>
                 <span className="flex flex-col gap-0.5">

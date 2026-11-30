@@ -57,10 +57,11 @@
   --color-current: currentColor;
 
   /* ---------- Type scale (rem; 1rem = the browser default, 16px unless the reader changed it) ---------- */
-  --text-hero: 5.5rem;            --text-hero--line-height: 1.2;          --text-hero--font-weight: 300;
-  --text-hero-m: 2.75rem;         --text-hero-m--line-height: 1.2;        --text-hero-m--font-weight: 300;
-  --text-hero-light: 3.375rem;    --text-hero-light--line-height: 1.45;   --text-hero-light--font-weight: 200;
-  --text-hero-light-m: 2.5rem;    --text-hero-light-m--line-height: 1.2;  --text-hero-light-m--font-weight: 200;
+  /* The home hero sits on the sheet's 80px floors: 54px lines, the second at weight 200; 35px on phones. */
+  --text-hero: 3.375rem;          --text-hero--line-height: 80px;         --text-hero--font-weight: 300;
+  --text-hero-m: 2.1875rem;       --text-hero-m--line-height: 1.3;        --text-hero-m--font-weight: 300;
+  --text-hero-light: 3.375rem;    --text-hero-light--line-height: 80px;   --text-hero-light--font-weight: 200;
+  --text-hero-light-m: 2.1875rem; --text-hero-light-m--line-height: 1.3;  --text-hero-light-m--font-weight: 200;
   --text-display-xl: 5.5rem;      --text-display-xl--line-height: 1.2;    --text-display-xl--font-weight: 300;
   --text-display-xl-m: 2.75rem;   --text-display-xl-m--line-height: 1.2;  --text-display-xl-m--font-weight: 300;
   --text-display: 4.75rem;        --text-display--line-height: 1.25;      --text-display--font-weight: 300;
@@ -310,6 +311,25 @@
 
 @keyframes lk-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* The home hero's one orchestrated moment (CSS only, once on load; HomeHero.tsx): the skyline and the building rise,
+   the dimensions draw, the figures and the headline fade up, the stamp lands. Nothing moves under reduced motion. */
+@keyframes lk-h-fade { from { opacity: 0; transform: translateY(10px); } }
+@keyframes lk-h-growy { from { transform: scaleY(0); } }
+@keyframes lk-h-growx { from { transform: scaleX(0); } }
+@keyframes lk-h-stamp { from { opacity: 0; transform: scale(1.22); } }
+.lk-h-fade { animation: lk-h-fade 1.1s var(--ease-soft) backwards; }
+.lk-h-rise { transform-origin: center bottom; animation: lk-h-growy 1.7s var(--ease-soft) backwards; }
+.lk-h-grow { transform-origin: center top; animation: lk-h-growy 0.9s var(--ease-soft) backwards; }
+/* Grows from the inline end (the find sits at the end of the phone's line). */
+.lk-h-growx { transform-origin: right; animation: lk-h-growx 0.9s var(--ease-soft) backwards; }
+[dir="rtl"] .lk-h-growx { transform-origin: left; }
+.lk-h-stamp { animation: lk-h-stamp 1s var(--ease-soft) backwards; }
+/* Latin runs longer than Arabic on the same floor: the English hero lines are 36px (board). */
+:lang(en) .lk-hero-line { font-size: 2.25rem; }
+:lang(en) .lk-hero-lead { line-height: 2rem; }
+/* Today's price for a similar unit: light and outlined, still a solid colour that passes AA. */
+.lk-h-outline { color: var(--color-text-3); -webkit-text-stroke: 0.6px rgb(169 180 195 / 0.75); }
+
 @utility tabular { font-variant-numeric: tabular-nums; }
 @utility origin-start { transform-origin: right; [dir="ltr"] & { transform-origin: left; } }
 
@@ -329,7 +349,7 @@ body:has([data-wizard]) [data-site-chrome] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-draw, .animate-fade, .lk-rule, .lk-dialog[open] { animation: none; }
+  .animate-draw, .animate-fade, .lk-rule, .lk-dialog[open], .lk-h-fade, .lk-h-rise, .lk-h-grow, .lk-h-growx, .lk-h-stamp { animation: none; }
   article:hover .lk-photo img, figure:hover .lk-photo img { transform: none; }
 }
 

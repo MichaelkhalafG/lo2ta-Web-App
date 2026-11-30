@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 /**
- * A header link. The active page gets a 2px text-1 rule along the header's bottom edge (board 04).
+ * A header link (REV 5 boards): a 40px pill with 10px corners; the current page is filled with surface-2 and set in
+ * weight 500, never underlined.
  */
 export function NavLink({ href, children }: { href: string; children: ReactNode }) {
   const pathname = usePathname();
@@ -14,10 +15,9 @@ export function NavLink({ href, children }: { href: string; children: ReactNode 
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`relative flex items-center px-3.5 transition-colors duration-150 hover:text-text-1 ${active ? "text-text-1" : ""}`}
+      className={`inline-flex h-control-sm items-center rounded-sm px-3.5 hover:text-text-1 ${active ? "bg-surface-2 font-medium text-text-1" : ""}`}
     >
       {children}
-      {active ? <span aria-hidden="true" className="absolute start-3.5 end-3.5 bottom-0 h-0.5 bg-text-1" /> : null}
     </Link>
   );
 }

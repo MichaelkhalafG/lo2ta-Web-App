@@ -6,7 +6,8 @@ import { footerColumns, paths } from "@/lib/nav";
 import { LanguageLink } from "./LanguageLink";
 import { Wordmark } from "./Wordmark";
 
-/** The site footer (board 06.1): a framed title block, four link columns and the legal strip. */
+/** The site footer (REV 5 boards): the wordmark and the site's line, four link columns under hairline heads, and the
+ * legal row on one hairline. */
 export async function SiteFooter() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("nav");
@@ -15,44 +16,42 @@ export async function SiteFooter() {
   const email = text(texts, "footer.email");
 
   return (
-    <footer data-site-chrome className="border-t-[1.5px] border-text-3">
-      <div className="grid grid-cols-2 gap-10 px-gutter-mobile py-12 md:grid-cols-[minmax(0,4fr)_repeat(4,minmax(0,2fr))] md:px-gutter md:pt-14">
-        <div className="col-span-2 flex flex-col items-start gap-4.5 md:col-span-1">
+    <footer data-site-chrome className="bg-bg-0">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-12 px-gutter-mobile pt-14 pb-12 md:grid-cols-[minmax(0,4fr)_repeat(4,minmax(0,2fr))] md:px-gutter md:pt-16">
+        <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-1">
           <Wordmark />
           <p className="max-w-[340px] text-[0.875rem] leading-[1.85] text-text-2">{text(texts, "footer.about")}</p>
-          <span className="flex flex-col gap-1 font-mono text-[0.8125rem] text-text-2" dir="ltr">
+          <span className="flex flex-col gap-1.5 font-mono text-[0.8125rem]" dir="ltr">
             <span className="text-text-1">loktaeg.com</span>
-            <a href={`mailto:${email}`} className="hover:text-text-1">
+            <a href={`mailto:${email}`} className="text-text-2 hover:text-text-1">
               {email}
             </a>
           </span>
         </div>
         {footerColumns.map((column) => (
-          <div key={column.title} className="flex flex-col gap-3.5">
-            <span className="border-b border-line pb-2.5 text-annotation text-text-3">{tf(column.title)}</span>
+          <div key={column.title} className="flex flex-col gap-2">
+            <span className="border-b border-line pb-3 text-annotation font-normal text-text-3">{tf(column.title)}</span>
             {column.items.map((key) => (
-              <Link key={key} href={paths[key]} className="text-body text-text-1 hover:text-text-2">
+              <Link key={key} href={paths[key]} className="inline-flex min-h-control-md items-center text-[0.875rem] text-text-1 hover:opacity-82 md:min-h-9">
                 {t(key)}
               </Link>
             ))}
           </div>
         ))}
       </div>
-      <div className="grid border-t border-line text-[0.8125rem] text-text-2 md:grid-cols-[1fr_auto_auto_auto]">
-        <span className="px-gutter-mobile py-4 md:px-gutter">
+      <div className="mx-gutter-mobile flex flex-col gap-1 border-t border-line py-5 text-[0.8125rem] text-text-2 md:mx-gutter md:flex-row md:items-center md:justify-between md:gap-8">
+        <span>
           {tf("rights", { year: new Date().getFullYear() })} · {text(texts, "footer.city")}
         </span>
-        <Link href={paths.privacy} className="border-line px-gutter-mobile py-4 hover:text-text-1 md:border-s md:px-6">
-          {t("privacy")}
-        </Link>
-        <Link href={paths.terms} className="border-line px-gutter-mobile py-4 hover:text-text-1 md:border-s md:px-6">
-          {t("terms")}
-        </Link>
-        <LanguageLink
-          label={t("switchLanguage")}
-          title={t("switchLanguageLabel")}
-          className="border-line px-gutter-mobile py-4 hover:text-text-1 md:border-s md:ps-6 md:pe-gutter"
-        />
+        <span className="flex flex-wrap items-center gap-x-8">
+          <Link href={paths.privacy} className="inline-flex min-h-control-md items-center hover:text-text-1">
+            {t("privacy")}
+          </Link>
+          <Link href={paths.terms} className="inline-flex min-h-control-md items-center hover:text-text-1">
+            {t("terms")}
+          </Link>
+          <LanguageLink label={t("switchLanguage")} title={t("switchLanguageLabel")} className="inline-flex min-h-control-md items-center hover:text-text-1" />
+        </span>
       </div>
     </footer>
   );
