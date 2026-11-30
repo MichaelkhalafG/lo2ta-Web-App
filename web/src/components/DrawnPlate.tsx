@@ -16,15 +16,11 @@ export function DrawnPlate({ code, label, className = "" }: { code: string; labe
           "repeating-linear-gradient(to left, transparent 0 39px, rgb(169 180 195 / 0.07) 39px 40px), repeating-linear-gradient(to top, transparent 0 39px, rgb(169 180 195 / 0.07) 39px 40px)",
       }}
     >
-      {(["start-4 top-4 border-s border-t", "end-4 top-4 border-e border-t", "start-4 bottom-4 border-s border-b", "end-4 bottom-4 border-e border-b"] as const).map((corner) => (
-        <span key={corner} className={`absolute size-4 border-text-3 ${corner}`} />
+      {(["start-[8%] top-[10%] border-s border-t", "end-[8%] top-[10%] border-e border-t", "start-[8%] bottom-[10%] border-s border-b", "end-[8%] bottom-[10%] border-e border-b"] as const).map((corner) => (
+        <span key={corner} className={`absolute size-3.5 border-text-3/70 ${corner}`} />
       ))}
-      <span className="flex flex-col items-center gap-2">
-        <span className="h-px w-16 bg-line-measure" />
-        <span className="font-mono text-annotation text-text-2" dir="ltr">
-          {code}
-        </span>
-        <span className="h-px w-16 bg-line-measure" />
+      <span className="rounded-xs border border-frame bg-bg-0 px-3.5 py-2.5 font-mono text-[0.8125rem] leading-none text-text-1" dir="ltr">
+        {code}
       </span>
     </div>
   );

@@ -41,10 +41,10 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
   const [t, words] = await Promise.all([getTranslations("listing.compounds"), cardWords(locale)]);
 
   return (
-    <section className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-16 md:pb-24">
+    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-14 md:pb-section">
       <Crumbs locale={locale} trail={[[t("index"), "/compounds"], [compound.name, `/compounds/${compound.slug}`]]} />
       {compound.units.length > 0 ? <JsonLd data={itemList(compound.units.filter((u) => u.slug).map((u) => `/units/${u.slug}`), locale)} /> : null}
-      <div className="mx-auto flex max-w-7xl flex-col gap-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10">
         <nav aria-label={t("breadcrumb")} className="flex gap-2 text-small text-text-3">
           <Link href="/compounds" className="inline-flex min-h-control-md items-center hover:text-text-1">
             {t("index")}
@@ -52,25 +52,25 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
           <span aria-hidden="true">/</span>
           <span>{compound.name}</span>
         </nav>
-        <header className="flex flex-col gap-3">
-          <h1 className="text-h1-m md:text-h1">{compound.name}</h1>
-          <p className="text-body text-text-2">{[compound.developer?.name, compound.place.join("، ")].filter(Boolean).join(" · ")}</p>
+        <header className="flex flex-col gap-4 md:mt-6">
+          <h1 className="text-h1-m md:text-[4rem] md:leading-[1.3]">{compound.name}</h1>
+          <p className="text-lead text-text-2">{[compound.developer?.name, compound.place.join("، ")].filter(Boolean).join(" · ")}</p>
           {compound.intro && !compound.intro_is_placeholder ? <p className="max-w-3xl text-body whitespace-pre-line text-text-2">{compound.intro}</p> : null}
         </header>
         {compound.units.length === 0 ? (
-          <p className="rounded-sm border border-line bg-surface-1 p-8 text-center text-body text-text-2">{t("empty")}</p>
+          <p className="lk-panel rounded-xl px-8 py-16 text-center text-lead text-text-2">{t("empty")}</p>
         ) : (
           <>
           {/* The cards' own headings are h3: this level keeps the outline in order for screen readers (8.8). */}
           <h2 className="sr-only">{t("count", { count: compound.units.length })}</h2>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-x-14 gap-y-16 md:grid-cols-2">
             {compound.units.map((unit) => (
               <UnitCard key={unit.code} unit={unit} words={words} />
             ))}
           </div>
           </>
         )}
-        <Link href={`/opportunities`} className="inline-flex min-h-control-md items-center self-start text-small text-text-1 underline underline-offset-4">
+        <Link href={`/opportunities`} className="lk-link self-start text-body">
           {t("all")}
         </Link>
       </div>

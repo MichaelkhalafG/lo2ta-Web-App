@@ -255,7 +255,7 @@
     cursor: pointer;
   }
   .lk-tab:hover { color: var(--color-text-1); }
-  .lk-tab[aria-selected="true"], .lk-tab[aria-current="page"], .lk-tab[aria-pressed="true"],
+  .lk-tab[aria-selected="true"], .lk-tab[aria-current="page"], .lk-tab[aria-current="true"], .lk-tab[aria-pressed="true"],
   :checked + .lk-tab, .lk-tab:has(:checked) { background: var(--color-surface-3); color: var(--color-text-1); font-weight: 500; }
   :focus-visible + .lk-tab, .lk-tab:has(:focus-visible) { outline: var(--focus-ring); outline-offset: 3px; box-shadow: var(--focus-halo); }
 

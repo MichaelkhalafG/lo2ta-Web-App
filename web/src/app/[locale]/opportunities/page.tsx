@@ -55,17 +55,17 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
     const q = filterQuery(filters, { view: v, page: undefined });
     return q ? `${PATH}?${q}` : PATH;
   };
-  // One cell of the filter bar: on phones a labelled field in the panel, on wide screens a title-block cell.
-  const cell = "flex flex-col gap-1 text-small text-text-2 md:shrink-0 md:justify-center md:gap-0 md:border-s md:border-line md:px-3 md:pt-1.5";
-  const select =
-    "h-control-lg w-full rounded-sm border border-line-strong bg-bg-1 px-3 text-body text-text-1 md:h-control-md md:border-0 md:bg-transparent md:px-0 md:text-[0.875rem] md:font-medium";
+  // One cell of the filter bar (REV 5 boards): on phones a labelled field in the open panel, on wide screens a cell
+  // of the one bar, its label small above the value, hairlines between cells.
+  const cell = "flex flex-col gap-2 text-small text-text-2 md:shrink-0 md:justify-center md:gap-0.5 md:border-s md:border-line md:px-5 md:py-2";
+  const select = "lk-field w-full px-4 text-body font-medium md:min-h-9 md:border-0 md:bg-transparent md:px-0 md:text-[0.9375rem]";
 
   return (
-    <section className="px-gutter-mobile pt-10 pb-20 md:px-gutter md:pt-16 md:pb-24">
+    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-14 md:pb-section">
       <Crumbs locale={locale} trail={[[text(texts, "opportunities.title"), PATH]]} />
       {list.data.length > 0 ? <JsonLd data={itemList(list.data.filter((u) => u.slug).map((u) => `/units/${u.slug}`), locale)} /> : null}
       <div className="mx-auto flex max-w-7xl flex-col gap-6">
-        <header className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end lg:gap-8">
+        <header className="mb-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-center lg:gap-10 md:mt-6">
           <h1 className="text-h1-m md:text-h1 xl:text-display">{text(texts, "opportunities.title")}</h1>
           <p className="text-body text-text-2">
             <strong className="text-text-1">{t("count", { count: list.meta.total })}</strong> {text(texts, "opportunities.intro")}
@@ -75,15 +75,15 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
         {/* One filter bar read like a title block; on phones the type tabs scroll and the rest sits behind "تصفية". */}
         <FilterForm
           action={locale === "en" ? `/en${PATH}` : PATH}
-          className="group flex flex-col gap-3 md:flex-row md:flex-wrap md:items-stretch md:gap-0 md:rounded-sm md:border md:border-line-strong"
+          className="group flex flex-col rounded-lg bg-surface-1 p-1.5 md:flex-row md:flex-wrap md:items-stretch"
         >
           {listView ? <input type="hidden" name="view" value="list" /> : null}
-          <fieldset className="relative flex min-w-0 overflow-x-auto rounded-sm border border-line-strong [scrollbar-width:none] md:order-1 md:rounded-none md:border-0">
+          <fieldset className="relative flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none] md:order-1">
             <legend className="sr-only">{t("types")}</legend>
             {[undefined, ...TYPES].map((type) => (
               <label
                 key={type ?? "all"}
-                className="flex min-h-control-lg shrink-0 cursor-pointer items-center px-4 text-body whitespace-nowrap text-text-2 hover:text-text-1 has-[:checked]:bg-text-1 has-[:checked]:font-semibold has-[:checked]:text-bg-0 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-text-1 md:px-2.5"
+                className="lk-tab min-h-control-lg shrink-0 px-4 text-body md:min-h-full md:px-5"
               >
                 <input type="radio" name="type" value={type ?? ""} defaultChecked={filters.type === type} className="sr-only" />
                 {t(`type.${type ?? "all"}`)}
@@ -92,10 +92,10 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
           </fieldset>
 
           <input type="checkbox" id="filters-toggle" className="peer/filters sr-only md:hidden" aria-controls="filters-panel" aria-label={t("filters")} />
-          <div className="grid grid-cols-2 rounded-sm border border-line-strong md:contents">
+          <div className="grid grid-cols-2 border-t border-line md:contents">
             <label
               htmlFor="filters-toggle"
-              className="flex min-h-control-lg cursor-pointer items-center gap-2 px-4 text-body font-semibold text-text-1 md:hidden"
+              className="flex min-h-control-lg cursor-pointer items-center gap-2 px-4 text-body font-medium text-text-1 md:hidden"
             >
               {t("filters")}
               {panelCount > 0 ? (
@@ -119,7 +119,7 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
             </label>
           </div>
 
-          <div id="filters-panel" data-panel className="hidden flex-col gap-4 rounded-sm border border-line-strong bg-surface-1 p-4 peer-checked/filters:flex md:contents">
+          <div id="filters-panel" data-panel className="hidden flex-col gap-5 border-t border-line px-3.5 pt-6 pb-3.5 peer-checked/filters:flex md:contents">
             <label className={`${cell} md:order-2 md:min-w-0 md:basis-36 md:flex-1`}>
               <span className="md:text-micro md:text-text-3">{t("area")}</span>
               <select name="area" defaultValue={filters.area ?? ""} className={select}>
@@ -165,27 +165,27 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
               </select>
             </label>
             {/* "Verified only" is a cyan switch: verified is never gold. */}
-            <label className="flex min-h-control-md cursor-pointer items-center gap-3 text-body font-semibold whitespace-nowrap text-verified md:order-5 md:border-s md:border-line md:px-4">
+            <label className="flex min-h-control-md cursor-pointer items-center gap-3 text-body font-medium whitespace-nowrap text-verified md:order-5 md:border-s md:border-line md:px-5">
               <input type="checkbox" name="verified" value="1" defaultChecked={filters.verified === true} className="peer sr-only" />
               <span
                 aria-hidden="true"
-                className="relative h-5 w-9 shrink-0 rounded-full border border-verified bg-bg-1 peer-checked:bg-verified-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-text-1 after:absolute after:inset-y-[3px] after:start-[3px] after:w-3 after:rounded-full after:bg-text-3 peer-checked:after:start-auto peer-checked:after:end-[3px] peer-checked:after:bg-verified"
+                className="relative h-6 w-11 shrink-0 rounded-full border border-verified-line bg-bg-1 peer-checked:bg-verified-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-text-1 after:absolute after:inset-y-[3px] after:start-[3px] after:w-4 after:rounded-full after:bg-text-3 peer-checked:after:start-auto peer-checked:after:end-[3px] peer-checked:after:bg-verified"
               />
               {t("verifiedOnly")}
             </label>
-            <button type="submit" className="lk-btn lk-btn-gold md:hidden">
+            <button type="submit" className="lk-btn lk-btn-gold w-full md:hidden">
               {t("showResults")}
             </button>
           </div>
 
           
           {/* Without JavaScript the bar needs a button; with it, changes apply at once. */}
-          <button type="submit" className="hidden items-center bg-gold px-6 font-semibold text-on-gold hover:bg-gold-bright md:order-9 md:inline-flex group-data-[js]:md:hidden">
+          <button type="submit" className="lk-btn lk-btn-gold lk-btn-sm hidden md:order-9 md:ms-auto md:inline-flex md:self-center group-data-[js]:md:hidden">
             {t("apply")}
           </button>
         </FilterForm>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-small text-text-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-small text-text-2">
           <p>
             {t("units", { count: list.meta.total })}
             {place ? ` ${t("inPlace", { place })}` : ""}
@@ -193,18 +193,18 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
           </p>
           <div className="flex items-center gap-4">
             {isFiltered(filters) ? (
-              <Link href={PATH} className="inline-flex min-h-control-md items-center text-text-2 underline underline-offset-4 hover:text-text-1">
+              <Link href={PATH} className="lk-link text-small">
                 {t("clear")}
               </Link>
             ) : null}
             {list.meta.last_page > 1 ? <span className="text-text-3">{t("pageOf", { page: list.meta.page, last: list.meta.last_page })}</span> : null}
-            <nav aria-label={t("view")} className="hidden overflow-hidden rounded-sm border border-line md:flex">
+            <nav aria-label={t("view")} className="lk-tabs hidden md:inline-flex">
               {(["grid", "list"] as const).map((v) => (
                 <Link
                   key={v}
                   href={viewHref(v)}
                   aria-current={(listView ? "list" : "grid") === v ? "true" : undefined}
-                  className={`grid min-h-control-md place-items-center px-3 text-small ${(listView ? "list" : "grid") === v ? "bg-surface-2 text-text-1" : "text-text-3 hover:text-text-1"}`}
+                  className="lk-tab min-h-9 px-4 text-small"
                 >
                   {t(`views.${v}`)}
                 </Link>
@@ -216,17 +216,17 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
         {featured ? <FeaturedCard unit={featured} words={words} label={t("weekDeal")} /> : null}
 
         {list.data.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 rounded-sm border border-line bg-surface-1 p-8 text-center">
-            <p className="text-body text-text-2">{t("empty")}</p>
-            {/* An empty result leads somewhere (UX register U10): back to every unit. */}
+          <div className="lk-panel flex flex-col items-center gap-6 rounded-xl px-8 py-16 text-center">
+            <p className="text-lead text-text-2">{t("empty")}</p>
+            {/* An empty result leads somewhere (UX register U10): back to every unit; the screen's one gold action. */}
             {isFiltered(filters) ? (
-              <Link href={PATH} className="lk-btn lk-btn-line lk-btn-sm text-small">
+              <Link href={PATH} className="lk-btn lk-btn-gold lk-btn-sm">
                 {t("clear")}
               </Link>
             ) : null}
           </div>
         ) : (
-          <div className={listView ? "flex flex-col gap-4" : "grid gap-5 sm:grid-cols-2 xl:grid-cols-3"}>
+          <div className={listView ? "flex flex-col border-b border-line" : "grid gap-x-14 gap-y-16 md:grid-cols-2"}>
             {cards.map((unit) => (
               <UnitCard key={unit.code} unit={unit} words={words} list={listView} />
             ))}
@@ -253,7 +253,7 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
                 key={n}
                 href={`${PATH}${filterQuery(filters, { page: n }) ? `?${filterQuery(filters, { page: n })}` : ""}`}
                 aria-current={n === list.meta.page ? "page" : undefined}
-                className={`grid size-11 place-items-center rounded-sm font-mono text-small ${n === list.meta.page ? "bg-text-1 text-bg-0" : "text-text-2 hover:bg-surface-2"}`}
+                className={`grid size-11 place-items-center rounded-sm font-mono text-small ${n === list.meta.page ? "bg-surface-3 text-text-1" : "text-text-2 hover:bg-surface-2"}`}
               >
                 {n}
               </Link>

@@ -6,9 +6,9 @@ import { money, monthYear, type UnitCard as Card } from "@/lib/listing";
 import { VerifiedBadge, type CardWords } from "./UnitCard";
 
 /*
- * The week's لقطة, wide at the top of the plain list (board 06.2, approved proposal 2026-11-24): the photo beside
- * the reading, the dimension line with its ticks, and the page's one gold button. The other cards keep a text link,
- * so gold stays a small share of the screen.
+ * The week's لقطة, wide at the top of the plain list (approved proposal 2026-11-24; REV 5 board): the reading and its
+ * price panel at the reading start, the photo large at the end, and the page's one gold button. The other cards keep a
+ * text link, so gold stays a small share of the screen.
  */
 export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWords; label: string }) {
   const href = unit.slug ? `/units/${unit.slug}` : "/opportunities";
@@ -16,13 +16,13 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
   const facade = unit.facade?.map((s) => words.sides[s] ?? s).join(" ");
 
   return (
-    <article className="lk-panel grid overflow-hidden rounded-xl md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <Link href={href} className="lk-photo lk-photo-fade block min-h-60 rounded-none md:aspect-auto" tabIndex={-1} aria-hidden="true">
+    <article className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-start lg:gap-16">
+      <Link href={href} className="lk-photo lk-photo-fade block rounded-xl lg:order-2" tabIndex={-1} aria-hidden="true">
         {unit.cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core
           <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} className="absolute inset-0 size-full object-cover" />
         ) : (
-          <DrawnPlate code={unit.code} className="absolute inset-0 aspect-auto" />
+          <DrawnPlate code={unit.code} className="absolute inset-0" />
         )}
         <span className="lk-tag absolute end-5 top-5 z-10">{label}</span>
         {unit.is_verified ? (
@@ -33,7 +33,7 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
         {unit.cover?.is_project_image ? <span className="lk-chip absolute end-5 bottom-5 z-10 text-text-2">{words.projectImage}</span> : null}
       </Link>
 
-      <div className="flex flex-col gap-5 p-6 md:p-9">
+      <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-text-3">
           <span>{unit.main_type?.label}</span>
           {unit.size_m2 ? (
@@ -58,10 +58,11 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
           </p>
         </div>
 
+        <div className="lk-panel flex flex-col gap-6 px-[22px] pt-[22px] pb-5">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div className="flex min-w-0 flex-col">
             <span className="text-micro text-text-3">{words.contractPrice}</span>
-            <span className="text-price-m text-gold tabular md:text-price" dir="ltr">
+            <span className="text-price-card-m text-gold tabular md:text-price-card" dir="ltr">
               {money(unit.total_price)}
             </span>
           </div>
@@ -82,15 +83,16 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
           note={unit.accepts_less && unit.owner_from !== null ? { label: words.ownerFrom, amount: unit.owner_from } : null}
         />
         {unit.installments.count && unit.installments.amount ? (
-          <p className="text-small text-text-2">
+          <p className="-mt-2 text-small text-text-2">
             {unit.installments.count} {words.installments} {unit.installments.frequency?.label ?? ""} ×{" "}
             <span className="tabular" dir="ltr">
               {money(unit.installments.amount)}
             </span>
           </p>
         ) : null}
+        </div>
 
-        <div className="mt-auto pt-2">
+        <div className="pt-2">
           <Link href={href} className="lk-btn lk-btn-gold max-md:w-full">
             {words.open}
             <Arrow />

@@ -1076,6 +1076,18 @@ Questions for Michael (each taken because it is safe and reversible):
 | D186 | "Similar unit today" is light (weight 200) with a thin outline but a solid text-3 fill, not the board's hollow numerals: hollow text has no colour to pass AA | contrast AA | 1 class |
 | D187 | Home sections on the boards with the same texts: the trust section (the stamp, the heading in two weights split at its last clause, the two partners at the same size, the "how we work" table as a panel with hairline rows), the owners' paper band (ink button, hairline steps), the week's finds (section title, the link to all units with its count, cards 24px apart). The hero's old photo slot and its caption are gone (the board has no photo there), which closes the phase 8 item "home photo caption to confirm"; the text stays in the seed data, unused. `HeroFigure` is removed | boards; one gold action per screen (the hero's button; the band uses the ink button) | markup |
 
+**Part X3 (opportunities and compounds):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D188 | The filter bar is one surface (surface-1, 16px) with no outlines: the type choice is a segmented control (the checked type filled with surface-3), the other cells sit between hairlines with their label small above the value, the verified switch is round (44 × 24) in the verified colour. On phones the same surface holds the type tabs, the "Filters · n" toggle with sort beside it, and the open panel with full fields and the gold "Show results". The no-script apply button keeps its place. The form, its names and its behaviour are unchanged | boards "Opportunities", "Filters" | classes |
+| D189 | The results row: the count and place, "Clear filters" as a text link, the page count, and the grid or list switch as the boards' segmented control; the current page number in pagination is filled with surface-3 (it was text-1 on dark) | boards | classes |
+| D190 | The listing grid is two columns from 768 px with 56px between cards (the boards; home keeps three); the ledger list has a hairline between rows; the week's find puts its reading and price panel at the reading start and the photo large at the end, with the page's one gold button | boards | classes |
+| D191 | An empty result is a quiet panel whose "Clear filters" is the screen's one gold action (it was outlined): nothing else on that screen is gold | board "Opportunities empty" | 1 class |
+| D192 | The listing's loading state is a still skeleton of the filter bar and two cards, replacing the travelling hairline: nothing moves, so reduced motion sees the same | board "Opportunities loading" | 1 file |
+| D193 | Compounds index: the 76px title, section heads at 34px, each compound a panel (20px) with its name, developer and place, a hairline and the count with an arrow. Compound page: the title at 64px, developer and place under it, the two-column cards | boards "Compounds" | markup |
+| D194 | The drawn plate frames the unit code in a small box (1px frame at 55%, 4px corners) with the corner ticks set in from the edges | board grid | 1 component |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
