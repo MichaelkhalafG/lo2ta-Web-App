@@ -100,7 +100,7 @@ export function ProfileForm({ account }: { account: Account }) {
           id="preferred_locale"
           name="preferred_locale"
           defaultValue={state.values?.locale ?? account.locale}
-          className="h-control-lg rounded-sm border border-line-strong bg-bg-1 px-4 text-text-1"
+          className="lk-field"
         >
           <option value="ar">العربية</option>
           <option value="en">English</option>
@@ -194,7 +194,7 @@ export function BudgetForm({
             id="installment_frequency"
             name="installment_frequency"
             defaultValue={pick("installment_frequency", budget?.installment_frequency) || "quarterly"}
-            className="h-control-lg rounded-sm border border-line-strong bg-bg-1 px-4 text-text-1"
+            className="lk-field"
           >
             {options.installment_frequencies.map((o) => (
               <option key={o.code} value={o.code}>
@@ -233,7 +233,7 @@ export function BudgetForm({
           onChange={(event) => setAreaFilter(event.target.value)}
           placeholder={t("areasSearch")}
           aria-label={t("areasSearch")}
-          className="h-control-md max-w-sm rounded-sm border border-line-strong bg-bg-1 px-4 text-text-1"
+          className="lk-field max-w-sm"
         />
         {/* One governorate under the other, never side by side (K1, the client 2026-11-25). */}
         <div className="flex flex-col gap-4">

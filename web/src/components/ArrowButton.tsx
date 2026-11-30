@@ -10,25 +10,14 @@ type Props = {
 };
 
 /**
- * The primary action (board 04, "Actions"): 52px high, 2px corners, the arrow in its own cell, which is the
- * button's "dimension end".
+ * The primary action (shared components board, REV 5): the gold button, 10px corners, 52px on phones and 56px from
+ * md, the arrow inside the label; on the paper band the ink button. Hover fades to 82% (lk-btn).
  */
 export function ArrowButton({ href, children, tone = "gold" }: Props) {
-  const colours =
-    tone === "gold"
-      ? "bg-gold text-on-gold hover:bg-gold-bright"
-      : "bg-paper-ink text-paper hover:bg-surface-2";
-  const divider = tone === "gold" ? "border-on-gold/30" : "border-paper/25";
-
   return (
-    <Link
-      href={href}
-      className={`inline-flex h-control-lg items-stretch rounded-sm text-[1rem] font-semibold whitespace-nowrap transition-colors duration-150 ${colours}`}
-    >
-      <span className="flex items-center px-5.5">{children}</span>
-      <span className={`flex items-center border-s px-4 ${divider}`}>
-        <Arrow />
-      </span>
+    <Link href={href} className={`lk-btn ${tone === "gold" ? "lk-btn-gold" : "lk-btn-ink"} gap-[1.125rem]`}>
+      {children}
+      <Arrow />
     </Link>
   );
 }

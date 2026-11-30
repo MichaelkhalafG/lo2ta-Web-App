@@ -1,13 +1,15 @@
 /* ==========================================================================
-   Lokta · لقطة — public site theme (Tailwind CSS v4).
-   Our corrected copy of docs/design/tokens/lokta-tailwind.css (REV 4), approved 2026-11-17:
+   Lokta · لقطة — public site theme (Tailwind CSS v4), REV 5 (2026-11-30): direction A "Gallery", softened.
+   The site's copy of docs/design/tokens/lokta-tokens.css (the reference; PLAN 2.11):
    - no font-size on html (the browser default stays); body is 15px / 1.85 expressed in rem;
    - type sizes in rem so they follow the reader's browser font setting; lines and borders stay in px;
-   - mobile type sizes as tokens (text-*-m), used mobile-first: `text-h1-m md:text-h1`;
-   - gold hover only on links inside content blocks (.lk-content), never on every link;
+   - phone type sizes as tokens (text-*-m), used mobile-first: `text-h1-m md:text-h1`;
+   - gold hover only on links inside content blocks (.lk-content); buttons fade to 82% instead;
    - fonts come from next/font/local (files committed in src/fonts), never a Google Fonts link.
    Colours must match docs/design/tokens/lokta-tokens.css: scripts/check-tokens.mjs fails on any drift.
    Dark only. RTL first: logical utilities only (ms/me/ps/pe/start/end); `pnpm lint:rtl` enforces it.
+   The shared components (buttons, fields, tabs, badges, chips, panels, dialog) are the `lk-*` classes in the
+   components layer below, so utilities can still adjust them per place.
    ========================================================================== */
 
 @theme {
@@ -17,31 +19,35 @@
   --font-*: initial;
   --text-*: initial;
   --spacing-*: initial;
+  --shadow-*: initial;
 
   /* ---------- Colors ---------- */
-  --color-bg-0: #090C11;
-  --color-bg-1: #0D1118;
-  --color-surface-1: #131922;
-  --color-surface-2: #1A222E;
-  --color-surface-3: #232D3B;
-  --color-line: #263142;
+  --color-bg-0: #0A0D12;
+  --color-bg-1: #0D1117;
+  --color-surface-1: #10151C;
+  --color-surface-2: #161C25;
+  --color-surface-3: #1D2530;
+  --color-line: rgb(174 185 200 / 0.11);   /* hairlines between rows; panels have no outline */
   --color-line-strong: #5C6B80;
-  --color-frame: #8492A6;
-  --color-text-1: #EDF1F6;
-  --color-text-2: #AEB9C8;
-  --color-text-3: #8492A6;
-  --color-gold: #D6AC55;          /* contract price, primary action, the لقطة tag ONLY (≤ 2% of a screen) */
-  --color-gold-bright: #EBC772;
-  --color-gold-tint: rgb(214 172 85 / 0.16);
-  --color-on-gold: #0D1118;
-  --color-verified: #5ED2E4;
-  --color-verified-fill: #0F3540;
+  --color-line-measure: rgb(169 180 195 / 0.38);
+  --color-frame: rgb(131 144 163 / 0.55);
+  --color-text-1: #E8ECF2;
+  --color-text-2: #A9B4C3;
+  --color-text-3: #8390A3;
+  --color-gold: #D4B06A;          /* contract price, primary action, the لقطة tag, the hero's find ONLY */
+  --color-gold-bright: #D9BF8C;
+  --color-gold-tint: rgb(212 176 106 / 0.16);
+  --color-on-gold: #11151C;
+  --color-verified: #7CCFDB;
+  --color-verified-fill: rgb(13 30 36 / 0.86);
+  --color-verified-line: rgb(124 207 219 / 0.55);
   --color-success: #48C792;
   --color-success-tint: rgb(72 199 146 / 0.14);
   --color-warning: #F0A452;
   --color-warning-tint: rgb(240 164 82 / 0.14);
   --color-error: #F37474;
   --color-error-tint: rgb(243 116 116 / 0.14);
+  --color-scrim: rgb(10 13 18 / 0.7);
   --color-paper: #E6E1D6;         /* one light band per page at most: the seller section */
   --color-paper-ink: #141820;
   --color-paper-ink-2: #4A5262;
@@ -51,49 +57,66 @@
   --color-current: currentColor;
 
   /* ---------- Type scale (rem; 1rem = the browser default, 16px unless the reader changed it) ---------- */
-  --text-display-xl: 6rem;        --text-display-xl--line-height: 1.1;    --text-display-xl--font-weight: 700;
-  --text-display-xl-m: 2.625rem;  --text-display-xl-m--line-height: 1.1;  --text-display-xl-m--font-weight: 700;
-  /* Token override (Michael, 2026-11-17): the home hero headline stays at 86px as on the board's screen 06.1,
-     not display-xl's 96px. */
-  --text-hero: 5.375rem;          --text-hero--line-height: 1.1;          --text-hero--font-weight: 700;
-  --text-display: 4rem;           --text-display--line-height: 1.15;      --text-display--font-weight: 700;
-  --text-display-m: 1.875rem;     --text-display-m--line-height: 1.2;     --text-display-m--font-weight: 700;
-  --text-display-light: 3.25rem;  --text-display-light--line-height: 1.2; --text-display-light--font-weight: 300;
-  --text-display-light-m: 2.625rem; --text-display-light-m--line-height: 1.15; --text-display-light-m--font-weight: 300;
-  --text-h1: 2.75rem;             --text-h1--line-height: 1.28;           --text-h1--font-weight: 700;
-  --text-h1-m: 1.625rem;          --text-h1-m--line-height: 1.35;         --text-h1-m--font-weight: 700;
-  --text-h2: 1.875rem;            --text-h2--line-height: 1.35;           --text-h2--font-weight: 600;
-  --text-h2-m: 1.5rem;            --text-h2-m--line-height: 1.4;          --text-h2-m--font-weight: 600;
-  --text-h3: 1.25rem;             --text-h3--line-height: 1.5;            --text-h3--font-weight: 600;
-  --text-lead: 1.125rem;          --text-lead--line-height: 1.85;
+  --text-hero: 5.5rem;            --text-hero--line-height: 1.2;          --text-hero--font-weight: 300;
+  --text-hero-m: 2.75rem;         --text-hero-m--line-height: 1.2;        --text-hero-m--font-weight: 300;
+  --text-hero-light: 3.375rem;    --text-hero-light--line-height: 1.45;   --text-hero-light--font-weight: 200;
+  --text-hero-light-m: 2.5rem;    --text-hero-light-m--line-height: 1.2;  --text-hero-light-m--font-weight: 200;
+  --text-display-xl: 5.5rem;      --text-display-xl--line-height: 1.2;    --text-display-xl--font-weight: 300;
+  --text-display-xl-m: 2.75rem;   --text-display-xl-m--line-height: 1.2;  --text-display-xl-m--font-weight: 300;
+  --text-display: 4.75rem;        --text-display--line-height: 1.25;      --text-display--font-weight: 300;
+  --text-display-m: 2.25rem;      --text-display-m--line-height: 1.3;     --text-display-m--font-weight: 300;
+  --text-display-light: 3.375rem; --text-display-light--line-height: 1.45; --text-display-light--font-weight: 200;
+  --text-display-light-m: 2.5rem; --text-display-light-m--line-height: 1.2; --text-display-light-m--font-weight: 200;
+  --text-section: 3.5rem;         --text-section--line-height: 1.3;       --text-section--font-weight: 300;
+  --text-section-m: 2rem;         --text-section-m--line-height: 1.35;    --text-section-m--font-weight: 300;
+  --text-h1: 3.375rem;            --text-h1--line-height: 1.35;           --text-h1--font-weight: 300;
+  --text-h1-m: 1.875rem;          --text-h1-m--line-height: 1.45;         --text-h1-m--font-weight: 300;
+  --text-h2: 2.125rem;            --text-h2--line-height: 1.3;            --text-h2--font-weight: 300;
+  --text-h2-m: 1.625rem;          --text-h2-m--line-height: 1.35;         --text-h2-m--font-weight: 300;
+  --text-h3: 1.25rem;             --text-h3--line-height: 1.55;           --text-h3--font-weight: 400;
+  --text-lead: 1.0625rem;         --text-lead--line-height: 1.9;
   --text-body: 0.9375rem;         --text-body--line-height: 1.85;
   --text-small: 0.8125rem;        --text-small--line-height: 1.7;
-  --text-price: 2.625rem;         --text-price--line-height: 1.05;        --text-price--font-weight: 600;
-  --text-price-card: 1.625rem;    --text-price-card--line-height: 1.1;    --text-price-card--font-weight: 600;
+  --text-price: 3.25rem;          --text-price--line-height: 1.05;        --text-price--font-weight: 300;
+  --text-price-m: 2.5rem;         --text-price-m--line-height: 1.05;      --text-price-m--font-weight: 300;
+  --text-price-card: 2.125rem;    --text-price-card--line-height: 1;      --text-price-card--font-weight: 300;
+  --text-price-card-m: 1.75rem;   --text-price-card-m--line-height: 1;    --text-price-card-m--font-weight: 300;
   --text-annotation: 0.75rem;     --text-annotation--line-height: 1.4;    --text-annotation--font-weight: 500;
-  --text-micro: 0.6875rem;        --text-micro--line-height: 1.3;         /* card labels: 11px, never smaller */
+  --text-micro: 0.75rem;          --text-micro--line-height: 1.4;         /* card labels: 12px on the boards (was 11) */
   --tracking-display: -0.01em;    /* Latin display only; Arabic stays at 0 */
   --tracking-wordmark: 0.24em;
 
   /* ---------- Spacing (4px base; p-1 = 4px … p-24 = 96px) ---------- */
   --spacing: 4px;
-  --spacing-gutter: 48px;
-  --spacing-gutter-mobile: 20px;
+  --spacing-gutter: 64px;
+  --spacing-gutter-mobile: 24px;
+  --spacing-section: 160px;
+  --spacing-section-m: 96px;
+  --spacing-control-xl: 56px;
   --spacing-control-lg: 52px;
   --spacing-control-md: 44px;
   --spacing-control-sm: 40px;
   --spacing-header: 80px;
 
   /* ---------- Radius ---------- */
-  --radius: 2px;
-  --radius-sm: 2px;               /* everything rectangular */
-  --radius-none: 0;               /* toggles, segmented controls, the لقطة tag */
+  --radius: 10px;
+  --radius-xs: 4px;               /* the unit code block, skeleton bars */
+  --radius-chip: 6px;             /* badges and chips */
+  --radius-sm: 10px;              /* controls: buttons, fields, tab items, thumbnails (the old 2px "everything") */
+  --radius-md: 14px;              /* photos */
+  --radius-lg: 16px;              /* panels, tab tracks */
+  --radius-xl: 20px;              /* dialogs, the phone sheet, large blocks */
+  --radius-none: 0;               /* marks stay sharp: the لقطة tag, the drawn plate */
   --radius-full: 9999px;          /* section marks, stamp, north arrow only */
 
+  /* ---------- Depth: one ambient shadow ---------- */
+  --shadow-ambient: 0 24px 60px rgb(0 0 0 / 0.35);
+
   /* ---------- Motion ---------- */
-  --ease-draw: cubic-bezier(.25, .8, .25, 1);
+  --ease-soft: cubic-bezier(.22, .61, .36, 1);
+  --ease-draw: cubic-bezier(.22, .61, .36, 1);
   --animate-draw: lk-draw 900ms var(--ease-draw) both;
-  --animate-fade: lk-fade 500ms ease-out both;
+  --animate-fade: lk-fade 600ms var(--ease-soft) both;
   @keyframes lk-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes lk-fade { from { opacity: 0; } to { opacity: 1; } }
 }
@@ -109,14 +132,17 @@
 /* Line weights and durations as plain variables (use with arbitrary values: border-[length:var(--stroke-frame)]) */
 :root {
   --stroke-hair: 1px;
-  --stroke-frame: 1.5px;
+  --stroke-frame: 1px;
   --stroke-active: 2px;
-  --stroke-measure: 3px;
-  --duration-ui: 150ms;
-  --duration-value: 300ms;
-  --duration-fade: 500ms;
+  --stroke-measure: 2px;
+  --duration-ui: 400ms;
+  --duration-value: 400ms;
+  --duration-fade: 600ms;
   --duration-draw: 900ms;
+  --duration-photo: 1200ms;
   --stagger-draw: 420ms;
+  --focus-ring: 2px solid rgb(232 236 242 / 0.9);
+  --focus-halo: 0 0 0 7px var(--color-gold-tint);
 }
 
 @layer base {
@@ -125,6 +151,7 @@
     background: var(--color-bg-0);
     color: var(--color-text-1);
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -133,13 +160,23 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    background: var(--color-bg-0);
+    -webkit-font-smoothing: antialiased;
   }
-  :focus-visible { outline: var(--stroke-active) solid var(--color-text-1); outline-offset: 3px; }
+  /* Focus (REV 5): a 2px light ring 3px out, with a soft gold halo, on every surface. */
+  :focus-visible { outline: var(--focus-ring); outline-offset: 3px; box-shadow: var(--focus-halo); }
   a { color: inherit; text-underline-offset: 6px; }
+  /* Motion answers the reader: links and buttons ease their opacity, fill and shadow (never `all`). */
+  a, button, summary, [role="tab"] {
+    transition-property: opacity, background-color, box-shadow, color;
+    transition-duration: var(--duration-ui);
+    transition-timing-function: var(--ease-soft);
+  }
   /* Design pass 2026-11-29 (UX register U16): headings break into balanced lines, prose avoids a lone last word. */
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li, dd, figcaption { text-wrap: pretty; }
   ::selection { background: var(--color-surface-3); color: var(--color-text-1); }
+  select, input, textarea { background-color: var(--color-bg-1); color: var(--color-text-1); }
 }
 
 @layer components {
@@ -147,7 +184,131 @@
   .lk-content a { color: var(--color-text-1); text-decoration: underline; text-decoration-color: var(--color-gold); }
   .lk-content a:hover { color: var(--color-gold-bright); }
   .lk-content p + p { margin-block-start: 1em; }
+
+  /* ---------- Buttons (board: shared components) ---------- */
+  /* Primary: gold fill, 10px radius, 52px on phones and 56px from md, Alexandria 500/15, one per screen.
+     Secondary: a 1px line-strong ring. Ink: on paper. Hover: opacity to 82% over 400ms. Disabled: 45%. */
+  .lk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: var(--spacing-control-lg);
+    padding-inline: 1.75rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  @media (width >= 48rem) { .lk-btn { min-height: var(--spacing-control-xl); } }
+  .lk-btn:hover { opacity: 0.82; }
+  .lk-btn:disabled, .lk-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+  .lk-btn-gold { background: var(--color-gold); color: var(--color-on-gold); }
+  .lk-btn-line { box-shadow: inset 0 0 0 1px var(--color-line-strong); color: var(--color-text-1); }
+  .lk-btn-line:focus-visible { box-shadow: inset 0 0 0 1px var(--color-line-strong), var(--focus-halo); }
+  .lk-btn-ink { background: var(--color-paper-ink); color: var(--color-paper); }
+  /* A compact button (header, inline actions): 44px, same shape. */
+  .lk-btn-sm { min-height: var(--spacing-control-md); padding-inline: 1.25rem; }
+  @media (width >= 48rem) { .lk-btn-sm { min-height: var(--spacing-control-sm); } }
+  /* Text link with a hairline underline, 44px target. */
+  .lk-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-control-md);
+    font-weight: 500;
+    color: var(--color-text-1);
+    text-decoration: none;
+    box-shadow: inset 0 -1px 0 var(--color-line-strong);
+  }
+  .lk-link:hover { opacity: 0.82; }
+
+  /* ---------- Fields: 52px, 10px radius, bg-1 fill, 1px line-strong border (3.4:1) ---------- */
+  .lk-field {
+    min-height: var(--spacing-control-lg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-bg-1);
+    padding-inline: 1rem;
+    color: var(--color-text-1);
+    transition: border-color var(--duration-ui) var(--ease-soft), box-shadow var(--duration-ui) var(--ease-soft);
+  }
+  .lk-field::placeholder { color: var(--color-text-3); }
+  .lk-field:focus-visible { outline: var(--focus-ring); outline-offset: 3px; box-shadow: var(--focus-halo); }
+  .lk-field[aria-invalid="true"] { border-color: var(--color-error); }
+  .lk-field:disabled { opacity: 0.55; border-color: rgb(92 107 128 / 0.45); }
+  textarea.lk-field { padding-block: 0.875rem; }
+
+  /* ---------- Tabs and segmented controls: a track, items 44px, the active one filled; never an underline ---------- */
+  .lk-tabs { display: inline-flex; gap: 2px; padding: 6px; border-radius: var(--radius-lg); background: var(--color-bg-1); }
+  .lk-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--spacing-control-md);
+    padding-inline: 1.125rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-2);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .lk-tab:hover { color: var(--color-text-1); }
+  .lk-tab[aria-selected="true"], .lk-tab[aria-current="page"], .lk-tab[aria-pressed="true"],
+  :checked + .lk-tab, .lk-tab:has(:checked) { background: var(--color-surface-3); color: var(--color-text-1); font-weight: 500; }
+  :focus-visible + .lk-tab, .lk-tab:has(:focus-visible) { outline: var(--focus-ring); outline-offset: 3px; box-shadow: var(--focus-halo); }
+
+  /* ---------- Badges and chips ---------- */
+  .lk-badge-verified {
+    display: inline-flex; align-items: center; gap: 6px; height: 24px; padding-inline: 10px;
+    border: 1px solid var(--color-verified-line); border-radius: var(--radius-chip);
+    background: var(--color-verified-fill); color: var(--color-verified);
+    font-size: 0.75rem; font-weight: 500; line-height: 1; white-space: nowrap;
+  }
+  /* The لقطة tag: gold, square, notched at the reading end; a mark, so it stays sharp. */
+  .lk-tag {
+    display: inline-flex; align-items: center; height: 24px; padding-inline: 10px 16px;
+    background: var(--color-gold); color: var(--color-on-gold);
+    font-size: 0.75rem; font-weight: 700; line-height: 1; white-space: nowrap;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7px 50%);
+  }
+  [dir="rtl"] .lk-tag { padding-inline: 16px 10px; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%); }
+  .lk-chip {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding-inline: 10px;
+    border-radius: var(--radius-chip); background: rgb(10 13 18 / 0.6);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 33%, transparent);
+    font-size: 0.75rem; font-weight: 500; line-height: 1.2;
+  }
+  .lk-chip-success { color: var(--color-success); }
+  .lk-chip-warning { color: var(--color-warning); }
+  .lk-chip-error { color: var(--color-error); }
+
+  /* ---------- Surfaces ---------- */
+  .lk-panel { border-radius: var(--radius-lg); background: var(--color-surface-1); }
+  .lk-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-md); background: var(--color-surface-1); }
+  .lk-photo img { transition: transform var(--duration-photo) var(--ease-soft); }
+  article:hover .lk-photo img, figure:hover .lk-photo img { transform: scale(1.03); }
+  /* The fade under a badge or label sitting on a photo. */
+  .lk-photo-fade::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(10 13 18 / 0.5), rgb(10 13 18 / 0) 42%); }
+
+  /* ---------- Dialog: surface-2, 20px radius, 32px padding, the ambient shadow, max 480px; a sheet on phones ---------- */
+  .lk-dialog {
+    width: min(30rem, calc(100vw - 2rem)); padding: 2rem; border-radius: var(--radius-xl);
+    background: var(--color-surface-2); color: var(--color-text-1); box-shadow: var(--shadow-ambient);
+  }
+  .lk-dialog::backdrop { background: var(--color-scrim); }
+  .lk-dialog[open] { animation: lk-rise var(--duration-ui) var(--ease-soft) both; }
+  @media (width < 48rem) {
+    .lk-dialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-end-start-radius: 0; border-end-end-radius: 0; padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  }
+
+  /* ---------- Table rows: 54px, a hairline between rows, the highlighted row a tonal fill ---------- */
+  .lk-rows > * { min-height: 54px; }
+  .lk-rows > * + * { border-block-start: 1px solid var(--color-line); }
+  .lk-row-mark { border-radius: var(--radius-sm); background: var(--color-surface-2); }
 }
+
+@keyframes lk-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @utility tabular { font-variant-numeric: tabular-nums; }
 @utility origin-start { transform-origin: right; [dir="ltr"] & { transform-origin: left; } }
@@ -168,7 +329,8 @@ body:has([data-wizard]) [data-site-chrome] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-draw, .animate-fade, .lk-rule { animation: none; }
+  .animate-draw, .animate-fade, .lk-rule, .lk-dialog[open] { animation: none; }
+  article:hover .lk-photo img, figure:hover .lk-photo img { transform: none; }
 }
 
 /*
@@ -176,6 +338,6 @@ body:has([data-wizard]) [data-site-chrome] { display: none; }
  * :focus-visible, only :focus-within (phase 8.6 keyboard walk). Outside the layers, so no utility can hide it.
  */
 input[type='date']:focus-within {
-  outline: var(--stroke-active) solid var(--color-text-1);
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }

@@ -29,7 +29,7 @@ function MessageField({ label, name, error, defaultValue, max }: { label: string
         rows={6}
         defaultValue={defaultValue}
         aria-invalid={error ? true : undefined}
-        className="rounded-sm border border-line-strong bg-bg-1 p-4 text-body text-text-1 outline-none focus:border-text-1 focus:shadow-[0_0_0_4px_var(--color-gold-tint)] aria-[invalid=true]:border-error"
+        className="lk-field p-4 text-body"
       />
       {error ? (
         <span role="alert" className="text-error">

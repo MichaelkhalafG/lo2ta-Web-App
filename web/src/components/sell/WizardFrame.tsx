@@ -134,7 +134,7 @@ function TopProgress({ current }: { current: number }) {
       </div>
       <div aria-hidden="true" className="relative h-3.5">
         <span className="absolute inset-x-0 top-1/2 h-px bg-line-strong" />
-        <span className="absolute start-0 top-[6px] h-[3px] bg-text-1" style={{ width: `${width}%` }} />
+        <span className="absolute start-0 top-[6px] h-[length:var(--stroke-measure)] bg-text-1" style={{ width: `${width}%` }} />
         <span className="absolute start-0 top-0 h-3.5 w-px bg-text-1" />
         <span className="absolute top-0 h-3.5 w-px bg-text-1" style={{ insetInlineStart: `${width}%` }} />
         <span className="absolute end-0 top-0 h-3.5 w-px bg-line-strong" />
@@ -356,7 +356,7 @@ export function StepNav({
           onClick={onNext}
           disabled={disabled || advancing}
           aria-busy={advancing || undefined}
-          className="inline-flex h-control-lg flex-1 items-center justify-center gap-3 rounded-sm bg-gold px-6 text-[1rem] font-semibold text-on-gold transition-colors duration-150 hover:bg-gold-bright disabled:opacity-50 aria-busy:cursor-wait lg:flex-none"
+          className="lk-btn lk-btn-gold flex-1 disabled:opacity-50 aria-busy:cursor-wait lg:flex-none"
         >
           {nextLabel}
           <span aria-hidden="true" className="rtl:rotate-180">

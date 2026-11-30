@@ -61,8 +61,8 @@ export function PlanLine({
         </div>
       </div>
       <div aria-hidden="true" className="relative h-4">
-        <span className="absolute inset-x-0 top-1/2 h-px bg-line-strong" />
-        <span className="absolute start-0 top-1/2 h-[3px] -translate-y-px bg-text-1" style={{ width: `${share}%` }} />
+        <span className="absolute inset-x-0 top-1/2 h-px bg-line-measure" />
+        <span className="absolute start-0 top-1/2 h-[length:var(--stroke-measure)] -translate-y-px bg-text-1" style={{ width: `${share}%` }} />
         <span className="absolute start-0 top-0 h-4 w-px bg-text-1" />
         <span className="absolute top-0 h-4 w-px bg-text-1" style={{ insetInlineStart: `${share}%` }} />
         <span className="absolute end-0 top-0 h-4 w-px bg-line-strong" />

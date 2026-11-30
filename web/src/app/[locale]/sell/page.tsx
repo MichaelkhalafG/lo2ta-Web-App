@@ -93,10 +93,10 @@ export default async function SellPage({ params, searchParams }: PageProps<"/[lo
           </div>
         ) : (
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href={`/login?${returnQuery(PATH, "sell")}`} className="inline-flex h-control-lg items-center justify-center rounded-sm bg-gold px-8 text-[1rem] font-semibold text-on-gold hover:bg-gold-bright">
+            <Link href={`/login?${returnQuery(PATH, "sell")}`} className="lk-btn lk-btn-gold">
               {t("login")}
             </Link>
-            <Link href={`/register?${returnQuery(PATH, "sell")}`} className="inline-flex h-control-lg items-center justify-center rounded-sm border border-line-strong px-8 text-[1rem] text-text-1 hover:bg-surface-2">
+            <Link href={`/register?${returnQuery(PATH, "sell")}`} className="lk-btn lk-btn-line">
               {t("register")}
             </Link>
           </div>

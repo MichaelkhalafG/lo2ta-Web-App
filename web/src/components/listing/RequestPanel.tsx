@@ -76,7 +76,7 @@ export function RequestPanel({
               maxLength={500}
               rows={3}
               defaultValue={state.values?.question ?? ""}
-              className="rounded-sm border border-line-strong bg-bg-1 p-3 text-body text-text-1 outline-none focus:border-text-1"
+              className="lk-field p-3 text-body"
             />
             <span className="text-micro text-text-3">{t("questionHint")}</span>
           </label>
@@ -93,7 +93,7 @@ export function RequestPanel({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex h-control-lg w-full items-center justify-center gap-3 rounded-sm bg-gold px-6 text-[1rem] font-semibold text-on-gold hover:bg-gold-bright"
+          className="lk-btn lk-btn-gold w-full"
         >
           {t("open")}
           <span aria-hidden="true" className="rtl:rotate-180">

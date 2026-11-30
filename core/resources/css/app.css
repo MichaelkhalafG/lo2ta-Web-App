@@ -38,7 +38,7 @@
   --sidebar-accent: var(--lk-surface-2);
   --sidebar-border: var(--lk-line);
 
-  --radius: 2px;
+  --radius: 10px;
 }
 
 @theme inline {
@@ -80,14 +80,15 @@
   --color-gold-bright: var(--lk-gold-bright);
   --color-text-2: var(--lk-text-2);
 
-  /* Every rectangle is 2px (board 04). shadcn derives sm/md/lg/xl from --radius by subtraction, which would go
-     negative at 2px, so each step is pinned. rounded-full stays for real circles (stamp, avatar dot). */
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
+  /* REV 5 (2026-11-30, the shared components board): chips 6px, controls 10px, panels 16px, dialogs 20px. Each
+     step is pinned (shadcn would derive them from --radius by subtraction). rounded-full stays for real circles. */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 20px;
+  --shadow-ambient: 0 24px 60px rgb(0 0 0 / 0.35);
 
   --font-sans: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Alexandria', ui-monospace, monospace;
@@ -125,10 +126,11 @@
   /* Design pass 2026-11-29 (UX register U16): headings break into balanced lines, prose avoids a lone last word. */
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
-  /* Focus ring (board 04): 2px text-1, 3px offset, on every surface. */
+  /* Focus ring (REV 5): 2px light ring 3px out with a soft gold halo, on every surface. */
   :focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid rgb(232 236 242 / 0.9);
     outline-offset: 3px;
+    box-shadow: 0 0 0 7px var(--lk-gold-tint);
   }
 }
 

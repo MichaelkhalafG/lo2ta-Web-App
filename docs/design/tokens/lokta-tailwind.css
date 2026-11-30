@@ -1,5 +1,7 @@
 /* ==========================================================================
    Lokta · لقطة — Tailwind CSS v4 theme (Identity C "Blueprint", REV 4)
+   SUPERSEDED 2026-11-30 by REV 5 (direction A "Gallery", softened): the values now live in lokta-tokens.css and
+   the site's theme web/src/styles/lokta-theme.css (PLAN 2.11). This file is kept as the record of REV 4.
    Usage (main CSS):   @import "tailwindcss";   @import "./lokta-tailwind.css";
    Values match lokta-tokens.css. For RTL, use logical utilities: ms-*, me-*, ps-*, pe-*, start-*, end-*,
    border-s, border-e, text-start, text-end. Put dir="rtl" lang="ar" on <html> for Arabic.

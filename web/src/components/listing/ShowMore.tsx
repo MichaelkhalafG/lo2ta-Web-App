@@ -54,7 +54,7 @@ export function ShowMore({
               setLast(next.lastPage);
             })
           }
-          className="inline-flex h-control-lg items-center justify-center self-center rounded-sm border border-line-strong px-8 text-body text-text-1 hover:bg-surface-2 disabled:opacity-60"
+          className="lk-btn lk-btn-line self-center"
         >
           {pending ? loading : label}
         </button>

@@ -169,11 +169,11 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
               <input type="checkbox" name="verified" value="1" defaultChecked={filters.verified === true} className="peer sr-only" />
               <span
                 aria-hidden="true"
-                className="relative h-5 w-9 shrink-0 rounded-[2px] border border-verified bg-bg-1 peer-checked:bg-verified-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-text-1 after:absolute after:inset-y-[3px] after:start-[3px] after:w-3 after:bg-text-3 peer-checked:after:start-auto peer-checked:after:end-[3px] peer-checked:after:bg-verified"
+                className="relative h-5 w-9 shrink-0 rounded-full border border-verified bg-bg-1 peer-checked:bg-verified-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-text-1 after:absolute after:inset-y-[3px] after:start-[3px] after:w-3 after:rounded-full after:bg-text-3 peer-checked:after:start-auto peer-checked:after:end-[3px] peer-checked:after:bg-verified"
               />
               {t("verifiedOnly")}
             </label>
-            <button type="submit" className="inline-flex h-control-lg items-center justify-center rounded-sm bg-gold px-6 font-semibold text-on-gold hover:bg-gold-bright md:hidden">
+            <button type="submit" className="lk-btn lk-btn-gold md:hidden">
               {t("showResults")}
             </button>
           </div>
@@ -220,7 +220,7 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
             <p className="text-body text-text-2">{t("empty")}</p>
             {/* An empty result leads somewhere (UX register U10): back to every unit. */}
             {isFiltered(filters) ? (
-              <Link href={PATH} className="inline-flex min-h-control-md items-center rounded-sm border border-line-strong px-4 text-small text-text-1 transition-colors duration-150 hover:bg-surface-2">
+              <Link href={PATH} className="lk-btn lk-btn-line lk-btn-sm text-small">
                 {t("clear")}
               </Link>
             ) : null}

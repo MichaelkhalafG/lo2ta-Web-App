@@ -20,7 +20,7 @@ export function StartSelling({ title, body, confirm }: { title: string; body: st
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="inline-flex h-control-lg items-center justify-center gap-3 self-start rounded-sm bg-gold px-8 text-[1rem] font-semibold text-on-gold hover:bg-gold-bright"
+        className="lk-btn lk-btn-gold self-start"
       >
         {t("start")}
         <span aria-hidden="true" className="rtl:rotate-180">

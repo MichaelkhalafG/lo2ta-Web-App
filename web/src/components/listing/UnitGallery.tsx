@@ -88,7 +88,7 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
     );
   };
 
-  const chip = "rounded-[2px] bg-bg-0/85 px-2.5 py-0.5 text-small text-text-2";
+  const chip = "lk-chip bg-bg-0/85 text-text-2";
   const main = items[0]!;
 
   return (
@@ -120,7 +120,7 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
               </span>
             ) : last && layout.more > 0 ? (
               <span className="absolute inset-0 grid place-items-center bg-bg-0/40">
-                <span className="rounded-[2px] bg-bg-0/90 px-3 py-1 text-body font-semibold text-text-1">{words.more.replace("{count}", String(layout.more))}</span>
+                <span className="rounded-sm bg-bg-0/90 px-3 py-1 text-body font-medium text-text-1">{words.more.replace("{count}", String(layout.more))}</span>
               </span>
             ) : p.is_project_image ? (
               <span className={`absolute end-3 bottom-3 ${chip}`}>{words.projectImage}</span>
@@ -149,7 +149,7 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
         </div>
         <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between">
           <span className="pointer-events-auto">{save}</span>
-          <span className="min-h-control-md content-center rounded-[2px] bg-bg-0/90 px-3 font-mono text-annotation text-text-1" dir="ltr" aria-live="polite">
+          <span className="min-h-control-md content-center rounded-sm bg-bg-0/90 px-3 font-mono text-annotation text-text-1" dir="ltr" aria-live="polite">
             {count(seen)}
           </span>
         </div>

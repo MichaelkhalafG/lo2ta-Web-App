@@ -1033,6 +1033,36 @@ Questions for Michael (open):
 Q27 (the `lk_signed_in` cookie, and the privacy policy not listing cookies) and Q28 (gold hover on cards, likely
 settled by the redesign) also stay open: the choices taken in 2.9 stand until Michael decides.
 
+### 2.11 Public-site redesign (unattended run 2026-11-30)
+
+Michael's brief of 2026-11-29 (23:27 Cairo): build the whole public-site redesign from the Claude Design exports
+(direction A "Gallery", softened) without stopping, in parts, each with its checks, a browser run in both languages at
+1280 and 390 with before and after screenshots, a pause save and its own commit script. My recommendation is taken on
+every decision: build choices are D items, his choices Q items (options, recommended first, and why). The words come
+from the repository; the boards are a layout guide. New words: only the ones he approved (the chapter titles
+"المشكلة" / "The problem" and "الفكرة" / "The idea", the photo-review strip copy, "لازم توافق على العمولة" / "You
+need to agree to the fee", "الرسالة مطلوبة." / "Message is required."). No money rule, privacy rule, legal text or
+public unit field changes. The progress of the run is in `docs/PROGRESS_2026-11-30.md`.
+
+Questions for Michael (each taken because it is safe and reversible):
+
+| # | Question | Options (recommended first) | Taken, and why |
+|---|---|---|---|
+| Q31 | Where the five exports live (37.6 MB, 28 MB compressed; the repository is 11 MB) | A. On disk in `docs/design/redesign-2026-11/` but git-ignored, with a README that lists them and their sha256, and a second copy in `D:\coding\lokta-design-2026-11` (no repository growth; a lost disk loses them unless backed up elsewhere). B. Commit them (the repository grows about fourfold, and every later export again). C. Commit only the components board (0.3 MB) and keep the rest outside | **A.** They are reference files that change with every export; the README keeps the record of which ones the build followed. Reversing: drop the ignore line and commit them |
+| Q32 | The export has the boards but not the identity changes table, the photo safeguards board or the per-board change lists | A. Read every value from the boards (they carry each colour, radius, shadow, size and motion inline, and the components board's notes) and record them as REV 5 of the tokens. B. Stop the identity part until the table is exported | **A.** The boards are the agreed design and agree with the brief's list (gold #D4B06A, Alexandria 200, display 300, finer line, one ambient shadow, focus halo, slower motion). If the table differs, the tokens are one file per app plus the reference |
+
+**Part X1 (tokens and shared components):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D173 | Tokens REV 5 (`docs/design/tokens/lokta-tokens.css`, copied into the site's theme and the dashboard's token file; the check now covers 31 colours): bg-0 #0A0D12, bg-1 #0D1117, surfaces #10151C / #161C25 / #1D2530; lines become hairlines (rgb(174 185 200 / 0.11)) with a new measure line (38%) and a 55% frame; text #E8ECF2 / #A9B4C3 / #8390A3; gold #D4B06A (gold-bright #D9BF8C only for links in written content; buttons fade to 82%), on-gold #11151C; verified #7CCFDB on a dark tint with a 55% ring; scrim 70%. Radii: chips 6, controls 10, photos 14, panels 16, dialogs 20, the code block 4; marks stay sharp. Type: headings weight 300 (hero 88/44, story titles 76/36, section titles 56/32, page titles 54/30, h2 34/26, h3 20 at 400), the quieter hero line weight 200, prices weight 300 (52 page, 34 card), card labels 12px. Gutters 64/24, section rhythm 160/96, buttons 56/52. Dimension segment 2px, frame 1px. One ambient shadow (0 24px 60px, 35%). Focus: a 2px light ring 3px out with a 7px gold halo. Motion 400ms on one ease, photos to 103% over 1.2 s, all off under reduced motion | Q32; the brief's identity list | the three token files |
+| D174 | The shared components are CSS classes in the site theme's components layer (`lk-btn`, `-gold`, `-line`, `-ink`, `-sm`, `lk-link`, `lk-field`, `lk-tabs`/`lk-tab`, `lk-badge-verified`, `lk-tag`, `lk-chip` with success, warning, error, `lk-panel`, `lk-photo`, `lk-dialog`, `lk-rows`), so utilities still adjust them per place. The 27 repeated button and field class strings (site, wizard, My account, forms) were moved onto them by a script that changed only exact matches; `ArrowButton` and the state pages' two action classes use them too; the arrow is the boards' thin drawn arrow | one place for each component; areas not yet redesigned pick them up without layout changes (brief) | classes |
+| D175 | One dimension line component (`DimensionLine`) for the card, the ledger row and the week's find: everything about the paid part at the reading-start edge (figure above, 2px segment from the start, label and share below), the remaining part at the end. This fixes the live defect: the card's figures row was forced left to right while its heavy segment started at the other edge, so in Arabic the heavy segment sat under the remaining amount. The unit page's plan line, the wizard's progress and the exit drawing keep their layout and get the 2px segment and the 38% base line | brief: fix the dimension line everywhere | 1 component |
+| D176 | The compound number flipping in Arabic ("مشروع تجريبي 1-2" shown as "2-1": after Arabic letters the digits count as Arabic numbers and the hyphen between them is neutral): numbers joined by a hyphen, dash or slash in names read from core's public answers (keys name, title, label and the place list) are wrapped in a left-to-right isolate (U+2066 ... U+2069, invisible) as they are read, so every page, select option and title shows them right; structured data strips the marks. Signed-in reads (forms that send values back) are not touched; the dashboard is not changed (not part of the public site). Test `tests/bidi.test.ts` | brief: fix the live defect | 2 lines in `lib/core.ts` |
+| D177 | The unit card and the ledger row rebuilt on the board: no borders; photo at 4:3, 14px, a fade under its badges; verified badge, the notched لقطة tag and status chips; meta line and code, title 400/20, place; a price panel (surface-1, 16px) with the contract price in gold and the dimension line; footer with installments and the open link (44px). Ledger: a 148px thumbnail and columns from lg, a hairline between rows; on phones the thumbnail beside the title and figures below. A unit with no usable photo shows the drawn plate (`DrawnPlate`: grid, corner ticks, unit code). The open link fades on hover like every link (board), which settles Q28 | components board | 2 components |
+| D178 | The dashboard takes only the tokens, the radius steps (6, 10, 16, 20), the ambient shadow and the focus halo; no layout changes until its own design | brief | 2 CSS files |
+| D179 | Before screenshots are the set of 2026-11-29 (`D:\coding\lokta-screens-2026-11-29`, taken at the same code as the run's start); after screenshots per part in `D:\coding\lokta-pause-2026-11-30-xN\after`, taken by the same capture script and plan entries (scratch only; the signed-in shots use temporary random passwords that are made unknown again at the end of the run) | like with like, and no second identical "before" set | none |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1626,6 +1656,7 @@ The table as it stood for the review:
 | Q1-Q22 | Michael's first review | this section's table (Q22, hosting and mail, is still his call) |
 | Q23-Q26 | Michael's answers of 2026-11-28 | 8.2 |
 | Q27-Q30 | Open for Michael | 2.9 (Q27, Q28), 2.10 (Q29, Q30) |
+| Q31 onwards, D173 onwards | The public-site redesign (run of 2026-11-30) | 2.11 |
 | D1-D20 | Decisions of the first run, accepted by Michael | `docs/RUN_2026-11-17.md` (PLAN cites them as "RUN Dx") |
 | D21-D172 | Our choices, phase by phase | 2.2 to 2.10, each next to its subject (phase 9 checklist lines name the D items they close) |
 | G1-G20 | Dashboard operations, approved by Michael | 2.7 |

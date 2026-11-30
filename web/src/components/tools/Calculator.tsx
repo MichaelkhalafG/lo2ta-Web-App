@@ -172,7 +172,7 @@ function SellerAnswer({ result, deepLossBp, ctaHref, transferConditions }: { res
       {result.provisional.length > 0 ? <p className="text-micro text-text-3">{t("result.provisional")}</p> : null}
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <Link href={ctaHref} className="inline-flex h-control-lg items-center justify-center rounded-sm bg-gold px-6 font-semibold text-on-gold transition-colors duration-150 hover:bg-gold-bright">
+        <Link href={ctaHref} className="lk-btn lk-btn-gold">
           {t("result.cta")}
         </Link>
         <span className="text-small text-text-3">{t("result.ctaHint")}</span>
@@ -231,7 +231,7 @@ function BuyerAnswer({ result }: { result: BuyerResult }) {
       </div>
       <p className="text-micro text-text-3">{t("buyer.result.noTransferFee")}</p>
       <div>
-        <Link href="/opportunities" className="inline-flex h-control-lg items-center justify-center rounded-sm bg-gold px-6 font-semibold text-on-gold transition-colors duration-150 hover:bg-gold-bright">
+        <Link href="/opportunities" className="lk-btn lk-btn-gold">
           {t("buyer.result.cta")}
         </Link>
       </div>

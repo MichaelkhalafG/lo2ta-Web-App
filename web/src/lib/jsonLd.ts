@@ -77,5 +77,6 @@ export function itemList(paths: string[], locale: Locale): Node {
 
 /** JSON for a script tag: "<" escaped so a text can never close the tag. */
 export function jsonLdText(data: Node | Node[]): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  // The left-to-right isolates of lib/bidi.ts are for display only: structured data gets the plain names.
+  return JSON.stringify(data).replace(/[\u2066-\u2069]/g, "").replace(/</g, "\\u003c");
 }

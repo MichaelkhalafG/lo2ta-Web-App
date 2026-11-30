@@ -1,134 +1,143 @@
 /* ==========================================================================
-   Lokta · لقطة — Identity C "Blueprint" — design tokens (REV 4 · 2026-11-17)
+   Lokta · لقطة — design tokens, REV 5 · 2026-11-30
+   Direction A "Gallery", softened (Claude Design, agreed by Michael 2026-11-29), on the Blueprint marks of
+   Identity C (REV 4, 2026-11-17). Values read from the boards in docs/design/redesign-2026-11 (PLAN 2.11, Q32).
    Dark only. Arabic RTL first: always use logical properties
    (margin-inline-start, padding-inline-end, inset-inline-start, border-inline-start…).
-
-   Fonts (add to <head>):
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+   Fonts: Alexandria (variable, 100-900; 200 to 500 in use, 700 and 800 only in marks) and IBM Plex Mono 400/500,
+   self-hosted in both apps.
+   What changed from REV 4: softer surfaces and text, gold #D4B06A, a softer verified colour, hairlines instead of
+   container borders, radii instead of square corners, display weight 300 (200 for the quieter hero line), larger
+   section spacing, a finer dimension line (2px), one ambient shadow, a focus ring with a gold halo, slower motion.
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
   /* ---------- Ground ---------- */
-  --lk-bg-0: #090C11;          /* Page background. ~64% of every screen. */
-  --lk-bg-1: #0D1118;          /* Sunken areas: fields, sticky bars, footer strip, dropdown backdrop. */
-  --lk-surface-1: #131922;     /* Raised: unit cards, deal panel, dropdown panels. */
-  --lk-surface-2: #1A222E;     /* Hover rows, active nav or step row, secondary button hover. */
-  --lk-surface-3: #232D3B;     /* Progress tracks and pressed states only. Never put text-3 on it. */
+  --lk-bg-0: #0A0D12;          /* Page background. */
+  --lk-bg-1: #0D1117;          /* Sunken areas: fields, tab tracks, sticky bars. */
+  --lk-surface-1: #10151C;     /* Raised: price panels, card panels, filter bars, footer. */
+  --lk-surface-2: #161C25;     /* Dialogs, menus, hover rows. */
+  --lk-surface-3: #1D2530;     /* The active tab or segment, pressed states, skeleton bars. Never text-3 on it. */
 
-  /* ---------- Lines ---------- */
-  --lk-line: #263142;          /* Hairlines: table rules, card borders, separators. Decorative only. */
-  --lk-line-strong: #5C6B80;   /* Field borders, secondary buttons, toggles. 3.4:1 on surface-1 (WCAG UI). */
-  --lk-frame: #8492A6;         /* Outer frame of title blocks, figure blocks, deal panel. Use with --lk-stroke-frame. */
+  /* ---------- Lines (no container borders: a panel is a surface, not an outline) ---------- */
+  --lk-line: rgba(174, 185, 200, 0.11);      /* Hairlines: rules between rows, table rules, separators. */
+  --lk-line-strong: #5C6B80;                 /* Field borders, secondary buttons. 3.4:1 on bg-1 (WCAG UI). */
+  --lk-line-measure: rgba(169, 180, 195, 0.38); /* The base line of a dimension line (the remaining part). */
+  --lk-frame: rgba(131, 144, 163, 0.55);     /* Title blocks, the unit code block (with --lk-stroke-hair). */
 
   /* ---------- Text (all ≥ 4.5:1 on bg-0 … surface-2) ---------- */
-  --lk-text-1: #EDF1F6;        /* Headlines, values, primary labels. */
-  --lk-text-2: #AEB9C8;        /* Body copy, secondary labels, remaining segment of a dimension line. */
-  --lk-text-3: #8492A6;        /* Captions, field helpers, table headers, codes in passing. */
+  --lk-text-1: #E8ECF2;        /* Headlines, values, primary labels. */
+  --lk-text-2: #A9B4C3;        /* Body copy, secondary labels, the remaining figure of a dimension line. */
+  --lk-text-3: #8390A3;        /* Captions, field helpers, table headers, codes in passing. */
 
-  /* ---------- Gold (≤ 2% of any screen) ---------- */
-  --lk-gold: #D6AC55;          /* Only: contract price, primary button, لقطة tag, today's gap on the hero line. */
-  --lk-gold-bright: #EBC772;   /* Primary button hover. */
-  --lk-gold-tint: rgba(214, 172, 85, 0.16); /* 4px halo around a focused field. */
-  --lk-on-gold: #0D1118;       /* Text and arrow on gold. 9.4:1. */
+  /* ---------- Gold (one main gold action per screen; ≤ 2% of a screen, a full-width phone button may exceed it) ---------- */
+  --lk-gold: #D4B06A;          /* Only: contract price, the primary button, the لقطة tag, the hero's find. */
+  --lk-gold-bright: #D9BF8C;   /* Gold links inside written content on hover (buttons fade to 82% instead). */
+  --lk-gold-tint: rgba(212, 176, 106, 0.16); /* The 7px halo of the focus ring. */
+  --lk-on-gold: #11151C;       /* Text and arrow on gold. */
 
   /* ---------- Signal ---------- */
-  --lk-verified: #5ED2E4;      /* Verified stamp, square badge, "verified only" toggle. Never gold, never success. */
-  --lk-verified-fill: #0F3540; /* Fill behind the square verified badge and the toggle track. */
-  --lk-success: #48C792;       /* "Owner accepts from…", "transferred", completed steps. */
+  --lk-verified: #7CCFDB;      /* Verified stamp and badge, the "verified only" toggle. Never gold, never success. */
+  --lk-verified-fill: rgba(13, 30, 36, 0.86); /* Behind the verified badge (also over photos). */
+  --lk-verified-line: rgba(124, 207, 219, 0.55); /* The badge's 1px ring. */
+  --lk-success: #48C792;       /* "Owner accepts from…", completed steps. */
   --lk-success-tint: rgba(72, 199, 146, 0.14);
-  --lk-warning: #F0A452;       /* Next installment due, "under review". */
+  --lk-warning: #F0A452;       /* Next installment due, "under review", photo warnings. */
   --lk-warning-tint: rgba(240, 164, 82, 0.14);
   --lk-error: #F37474;         /* Validation errors, "reserved", destructive actions. */
   --lk-error-tint: rgba(243, 116, 116, 0.14);
+  --lk-scrim: rgba(10, 13, 18, 0.7); /* Behind dialogs and the phone menu. */
 
   /* ---------- Paper (max one light band per page: the seller section) ---------- */
-  --lk-paper: #E6E1D6;         /* Trace-paper band background. */
-  --lk-paper-ink: #141820;     /* Text and primary button on paper. 13.6:1. */
+  --lk-paper: #E6E1D6;
+  --lk-paper-ink: #141820;     /* Text and the ink button on paper. 13.6:1. */
   --lk-paper-ink-2: #4A5262;   /* Body text on paper. 6.0:1. */
   --lk-paper-line: #B9B2A3;    /* Rules on paper. */
-  --lk-gold-ink: #7A5818;      /* Gold accent text on paper (step numbers). 5.0:1. */
+  --lk-gold-ink: #7A5818;      /* Gold accent text on paper. 5.0:1. */
 
   /* ---------- Typography ---------- */
-  --lk-font-sans: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;  /* Everything: Arabic + Latin headlines, body, prices, buttons. */
-  --lk-font-mono: 'IBM Plex Mono', ui-monospace, monospace;      /* Annotation only: dimension values, unit codes, dates, spec values. */
-
-  /* size / line-height / weight — mobile size in the comment */
-  --lk-text-display-xl: 96px;    --lk-leading-display-xl: 1.1;    --lk-weight-display-xl: 700;   /* Hero headline. Mobile 42px. */
-  --lk-text-display: 64px;       --lk-leading-display: 1.15;      --lk-weight-display: 700;      /* Page titles (Opportunities). Mobile 30px. */
-  --lk-text-display-light: 52px; --lk-leading-display-light: 1.2; --lk-weight-display-light: 300;/* Second, quieter hero line. Mobile same size as display-xl, weight 300. */
-  --lk-text-h1: 44px;            --lk-leading-h1: 1.28;           --lk-weight-h1: 700;           /* Unit title on detail. Mobile 26px. */
-  --lk-text-h2: 30px;            --lk-leading-h2: 1.35;           --lk-weight-h2: 600;           /* Section titles. Mobile 24px. */
-  --lk-text-h3: 20px;            --lk-leading-h3: 1.5;            --lk-weight-h3: 600;           /* Card titles, table row titles. */
-  --lk-text-lead: 18px;          --lk-leading-lead: 1.85;         --lk-weight-lead: 400;         /* Intro paragraphs under headlines. */
-  --lk-text-body: 15px;          --lk-leading-body: 1.85;         --lk-weight-body: 400;         /* Default body and UI text. Arabic needs the tall leading. */
-  --lk-text-small: 13px;         --lk-leading-small: 1.7;         --lk-weight-small: 400;        /* Helpers, captions, labels above values. */
-  --lk-text-price: 42px;         --lk-leading-price: 1.05;        --lk-weight-price: 600;        /* Contract price on detail (gold, tabular-nums). Card 26px. */
-  --lk-text-annotation: 12px;    --lk-leading-annotation: 1.4;    --lk-weight-annotation: 500;   /* Mono annotations. Never below 11px. */
-  --lk-tracking-display: -0.01em; /* Latin display only; leave Arabic at 0. */
-  --lk-tracking-wordmark: 0.24em; /* "LOKTA" next to the Arabic wordmark. */
+  --lk-font-sans: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
+  --lk-font-mono: 'IBM Plex Mono', ui-monospace, monospace;   /* Annotation only: codes, dimension values, dates. */
+  /* size / line-height / weight — phone size in the comment */
+  --lk-text-hero: 88px;          --lk-leading-hero: 1.2;          --lk-weight-hero: 300;         /* Home hero. Phone 44px. */
+  --lk-text-hero-light: 54px;    --lk-leading-hero-light: 1.45;   --lk-weight-hero-light: 200;   /* The hero's quieter second line. Phone 40px. */
+  --lk-text-display: 76px;       --lk-leading-display: 1.25;      --lk-weight-display: 300;      /* Story page titles. Phone 36px. */
+  --lk-text-section: 56px;       --lk-leading-section: 1.3;       --lk-weight-section: 300;      /* Home and story section titles. Phone 32px. */
+  --lk-text-h1: 54px;            --lk-leading-h1: 1.35;           --lk-weight-h1: 300;           /* Page and unit titles. Phone 30px. */
+  --lk-text-h2: 34px;            --lk-leading-h2: 1.3;            --lk-weight-h2: 300;           /* Section titles inside a page. Phone 26px. */
+  --lk-text-h3: 20px;            --lk-leading-h3: 1.55;           --lk-weight-h3: 400;           /* Card and row titles. */
+  --lk-text-lead: 17px;          --lk-leading-lead: 1.9;          --lk-weight-lead: 400;
+  --lk-text-body: 15px;          --lk-leading-body: 1.85;         --lk-weight-body: 400;
+  --lk-text-small: 13px;         --lk-leading-small: 1.7;         --lk-weight-small: 400;
+  --lk-text-price: 52px;         --lk-leading-price: 1.05;        --lk-weight-price: 300;        /* Contract price on the unit page (gold). Phone 40px. */
+  --lk-text-price-card: 34px;    --lk-leading-price-card: 1;      --lk-weight-price-card: 300;   /* Contract price on a card. Phone 28px. */
+  --lk-text-annotation: 12px;    --lk-leading-annotation: 1.4;    --lk-weight-annotation: 500;   /* Mono. Never below 11px. */
+  --lk-tracking-display: -0.01em;
+  --lk-tracking-wordmark: 0.24em;
 
   /* ---------- Spacing (4px base) ---------- */
-  --lk-space-1: 4px;    /* Label to value inside a cell. */
-  --lk-space-2: 8px;    /* Field label to field; badge gaps. */
-  --lk-space-3: 12px;   /* Between small controls. */
-  --lk-space-4: 16px;   /* Cell padding in tables and title blocks. */
-  --lk-space-5: 20px;   /* Mobile page margin; card padding. */
-  --lk-space-6: 24px;   /* Gaps between fields and cards. */
-  --lk-space-8: 32px;   /* Panel padding. */
-  --lk-space-10: 40px;  /* Between groups inside a section. */
-  --lk-space-12: 48px;  /* Desktop page margin. */
-  --lk-space-14: 56px;  /* Between main column and aside; between detail sections. */
-  --lk-space-18: 72px;  /* Between columns in editorial bands. */
-  --lk-space-24: 96px;  /* Vertical padding of home sections: a deliberate rhythm change. */
-  --lk-gutter: var(--lk-space-12);
-  --lk-gutter-mobile: var(--lk-space-5);
-  --lk-control-lg: 52px; /* Primary/secondary buttons, fields. */
-  --lk-control-md: 44px; /* Compact buttons, menu rows. Minimum touch target. */
-  --lk-control-sm: 40px; /* Header "Sell your unit" only (desktop). */
+  --lk-gutter: 64px;             /* Desktop page margin (was 48). */
+  --lk-gutter-mobile: 24px;      /* Phone page margin (was 20). */
+  --lk-section: 160px;           /* Vertical rhythm between home and story sections (was 96). */
+  --lk-section-mobile: 96px;
+  --lk-control-xl: 56px;         /* Primary and secondary buttons on wide screens. */
+  --lk-control-lg: 52px;         /* Fields; buttons on phones. */
+  --lk-control-md: 44px;         /* Tabs, compact buttons, menu rows. Minimum touch target on phones. */
+  --lk-control-sm: 40px;         /* Header links (desktop). */
   --lk-header-height: 80px;
 
   /* ---------- Radius ---------- */
-  --lk-radius: 2px;        /* Everything rectangular: buttons, fields, cards, panels, badges. */
-  --lk-radius-none: 0;     /* Toggles, segmented controls inside a frame, the لقطة tag (cut with clip-path). */
-  --lk-radius-round: 50%;  /* Only: section marks, verified stamp, north arrow. */
+  --lk-radius-xs: 4px;           /* The unit code block, skeleton bars. */
+  --lk-radius-sm: 6px;           /* Badges and chips. */
+  --lk-radius: 10px;             /* Buttons, fields, tab items, list thumbnails, the focus ring. */
+  --lk-radius-md: 14px;          /* Photos. */
+  --lk-radius-lg: 16px;          /* Panels, tab tracks. */
+  --lk-radius-xl: 20px;          /* Dialogs, the phone sheet, large blocks. */
+  --lk-radius-none: 0;           /* Marks stay sharp: the لقطة tag (cut with clip-path), the drawn plate. */
+  --lk-radius-round: 50%;        /* Only: section marks, verified stamp, north arrow. */
 
   /* ---------- Line weights ---------- */
-  --lk-stroke-hair: 1px;     /* Rules, borders, dimension extension ticks, remaining segment. */
-  --lk-stroke-frame: 1.5px;  /* Title-block and deal-panel outer frames, figure-block top rule. */
-  --lk-stroke-active: 2px;   /* Active nav underline, focus ring, verified stamp outer ring. */
-  --lk-stroke-measure: 3px;  /* Paid segment of a dimension line; completed part of the step line. */
-  --lk-tick-height: 15px;    /* Dimension-line ticks (13px in cards/mobile). Slash tick rotated 45°. */
+  --lk-stroke-hair: 1px;
+  --lk-stroke-frame: 1px;        /* Was 1.5px. */
+  --lk-stroke-active: 2px;       /* Focus ring, verified stamp outer ring. */
+  --lk-stroke-measure: 2px;      /* The paid segment of a dimension line (was 3px). */
+  --lk-tick-height: 13px;        /* Dimension-line ticks; the slash is rotated 45°. */
+
+  /* ---------- Depth: one ambient shadow, for what floats (dialogs, menus, the phone sheet) ---------- */
+  --lk-shadow-ambient: 0 24px 60px rgba(0, 0, 0, 0.35);
 
   /* ---------- Focus ---------- */
-  --lk-focus-ring: var(--lk-stroke-active) solid var(--lk-text-1);
+  --lk-focus-ring: var(--lk-stroke-active) solid rgba(232, 236, 242, 0.9);
   --lk-focus-offset: 3px;
+  --lk-focus-halo: 0 0 0 7px var(--lk-gold-tint);
 
-  /* ---------- Motion (only where it explains) ---------- */
-  --lk-duration-ui: 150ms;      /* Hover and colour changes. */
-  --lk-duration-value: 300ms;   /* A dimension line resizing after the user edits a number. */
-  --lk-duration-fade: 500ms;    /* Values fading in above a dimension line. */
-  --lk-duration-draw: 900ms;    /* One dimension segment drawing in from the inline-start edge. */
-  --lk-stagger-draw: 420ms;     /* Delay between chained segments: paid → remaining → overall. */
-  --lk-delay-fade: 350ms;       /* Value labels start after their segment has begun. */
-  --lk-ease-draw: cubic-bezier(.25, .8, .25, 1);
-  --lk-ease-ui: ease-out;
+  /* ---------- Motion (slower, eased; only where it explains) ---------- */
+  --lk-ease: cubic-bezier(.22, .61, .36, 1);
+  --lk-duration-ui: 400ms;       /* Hover (opacity to 82%), colour changes, dialogs (fade and an 8px rise). */
+  --lk-duration-value: 400ms;    /* A dimension line resizing after an edit. */
+  --lk-duration-fade: 600ms;
+  --lk-duration-draw: 900ms;     /* A dimension segment drawing in from the inline-start edge, once. */
+  --lk-duration-photo: 1200ms;   /* A card photo easing to 103% on hover. */
+  --lk-stagger-draw: 420ms;
+  --lk-delay-fade: 350ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --lk-duration-value: 0ms; --lk-duration-fade: 0ms; --lk-duration-draw: 0ms;
-    --lk-stagger-draw: 0ms; --lk-delay-fade: 0ms;
+    --lk-duration-ui: 0ms; --lk-duration-value: 0ms; --lk-duration-fade: 0ms; --lk-duration-draw: 0ms;
+    --lk-duration-photo: 0ms; --lk-stagger-draw: 0ms; --lk-delay-fade: 0ms;
   }
 }
 
-/* Dimension-line draw-in (play once, when the line enters the viewport).
-   <span class="lk-draw" style="--i:0"></span>  — --i = segment order. */
+/* Photo rule: every listing photo is shown at 4:3 (cards, lists, the gallery's tiles), with a bottom fade only where
+   a badge or label sits on it; a unit without a usable photo shows the drawn plate (grid, corner ticks, unit code). */
+
+/* Dimension-line draw-in (once, when the line enters the viewport). */
 @keyframes lk-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes lk-fade { from { opacity: 0; } to { opacity: 1; } }
-.lk-draw { transform-origin: right; animation: lk-draw var(--lk-duration-draw) var(--lk-ease-draw) calc(var(--i, 0) * var(--lk-stagger-draw)) both; }
+.lk-draw { transform-origin: right; animation: lk-draw var(--lk-duration-draw) var(--lk-ease) calc(var(--i, 0) * var(--lk-stagger-draw)) both; }
 [dir="ltr"] .lk-draw { transform-origin: left; }
-.lk-fade { animation: lk-fade var(--lk-duration-fade) var(--lk-ease-ui) calc(var(--lk-delay-fade) + var(--i, 0) * var(--lk-stagger-draw)) both; }
+.lk-fade { animation: lk-fade var(--lk-duration-fade) var(--lk-ease) calc(var(--lk-delay-fade) + var(--i, 0) * var(--lk-stagger-draw)) both; }
 @media (prefers-reduced-motion: reduce) { .lk-draw, .lk-fade { animation: none; } }

@@ -22,5 +22,5 @@ export function StatePage({ sheet, label, title, body, children }: { sheet: stri
   );
 }
 
-export const primaryAction = "inline-flex h-control-lg items-center rounded-sm bg-gold px-6 font-semibold text-on-gold hover:bg-gold-bright";
-export const secondaryAction = "inline-flex h-control-lg items-center rounded-sm border border-line-strong px-6 text-text-1 hover:bg-surface-2";
+export const primaryAction = "lk-btn lk-btn-gold";
+export const secondaryAction = "lk-btn lk-btn-line";

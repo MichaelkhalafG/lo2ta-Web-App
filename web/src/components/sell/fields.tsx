@@ -369,7 +369,7 @@ export function TextArea({
         rows={7}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className="w-full rounded-sm border border-line-strong bg-bg-1 p-4 text-body text-text-1 outline-none transition-shadow duration-150 focus:border-text-1 focus:shadow-[0_0_0_4px_var(--color-gold-tint)] aria-[invalid=true]:border-error"
+        className="lk-field w-full p-4 text-body"
       />
       <span className="self-end font-mono text-annotation text-text-3 tabular" dir="ltr">
         {counter}

@@ -38,7 +38,7 @@ export function Field({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={[hintId, errorId].filter(Boolean).join(" ") || undefined}
-        className="h-control-lg w-full rounded-sm border border-line-strong bg-bg-1 px-4 text-text-1 outline-none transition-shadow duration-150 placeholder:text-text-3 focus:border-text-1 focus:shadow-[0_0_0_4px_var(--color-gold-tint)] aria-[invalid=true]:border-error"
+        className="lk-field w-full"
         {...(input.type === "email" ? { spellCheck: false, autoCapitalize: "none" } : {})}
         {...input}
       />
@@ -64,7 +64,7 @@ export function Submit({ children, pendingLabel }: { children: string; pendingLa
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="inline-flex h-control-lg w-full items-center justify-center rounded-sm bg-gold px-6 text-[1rem] font-semibold text-on-gold transition-colors duration-150 hover:bg-gold-bright disabled:opacity-60"
+      className="lk-btn lk-btn-gold w-full"
     >
       {pending ? pendingLabel : children}
     </button>

@@ -7,7 +7,10 @@
 /folderico-*.ico
 /*.png
 /*.dc.html
+/*.html
 /commit-*.ps1
+# Claude Design exports (37.6 MB, PLAN Q31): on disk only; the folder's README lists them with their sha256
+/docs/design/redesign-2026-11/*.html
 
 # Research raw data stays out of the repository (handover 5.4); notes in docs/research are tracked
 /research-raw/

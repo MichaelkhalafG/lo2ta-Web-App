@@ -53,10 +53,10 @@ export default async function SellDonePage({ params }: PageProps<"/[locale]/sell
           </li>
         </ol>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href={`/account/units/${unit.id}`} className="inline-flex h-control-lg items-center justify-center rounded-sm bg-gold px-8 text-[1rem] font-semibold text-on-gold hover:bg-gold-bright">
+          <Link href={`/account/units/${unit.id}`} className="lk-btn lk-btn-gold">
             {t("track")}
           </Link>
-          <Link href="/" className="inline-flex h-control-lg items-center justify-center rounded-sm border border-line-strong px-8 text-[1rem] hover:bg-surface-2">
+          <Link href="/" className="lk-btn lk-btn-line">
             {t("home")}
           </Link>
         </div>

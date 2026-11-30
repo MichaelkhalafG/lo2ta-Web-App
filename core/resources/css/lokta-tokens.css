@@ -1,6 +1,6 @@
 /* ==========================================================================
    Lokta · لقطة — design tokens for the staff dashboard (dark only).
-   The dashboard's copy of docs/design/tokens/lokta-tokens.css (REV 4). The apps cannot share one file, so
+   The dashboard's copy of docs/design/tokens/lokta-tokens.css (REV 5, 2026-11-30: direction A "Gallery", softened). The apps cannot share one file, so
    scripts/check-tokens.mjs fails if any colour here differs from the reference.
    ========================================================================== */
 
@@ -8,37 +8,40 @@
   color-scheme: dark;
 
   /* Ground */
-  --lk-bg-0: #090C11;
-  --lk-bg-1: #0D1118;
-  --lk-surface-1: #131922;
-  --lk-surface-2: #1A222E;
-  --lk-surface-3: #232D3B;
+  --lk-bg-0: #0A0D12;
+  --lk-bg-1: #0D1117;
+  --lk-surface-1: #10151C;
+  --lk-surface-2: #161C25;
+  --lk-surface-3: #1D2530;
 
   /* Lines */
-  --lk-line: #263142;
+  --lk-line: rgba(174, 185, 200, 0.11);
   --lk-line-strong: #5C6B80;
-  --lk-frame: #8492A6;
+  --lk-line-measure: rgba(169, 180, 195, 0.38);
+  --lk-frame: rgba(131, 144, 163, 0.55);
 
   /* Text */
-  --lk-text-1: #EDF1F6;
-  --lk-text-2: #AEB9C8;
-  --lk-text-3: #8492A6;
+  --lk-text-1: #E8ECF2;
+  --lk-text-2: #A9B4C3;
+  --lk-text-3: #8390A3;
 
   /* Gold: the one primary action of a screen only */
-  --lk-gold: #D6AC55;
-  --lk-gold-bright: #EBC772;
-  --lk-gold-tint: rgba(214, 172, 85, 0.16);
-  --lk-on-gold: #0D1118;
+  --lk-gold: #D4B06A;
+  --lk-gold-bright: #D9BF8C;
+  --lk-gold-tint: rgba(212, 176, 106, 0.16);
+  --lk-on-gold: #11151C;
 
   /* Signal */
-  --lk-verified: #5ED2E4;
-  --lk-verified-fill: #0F3540;
+  --lk-verified: #7CCFDB;
+  --lk-verified-fill: rgba(13, 30, 36, 0.86);
+  --lk-verified-line: rgba(124, 207, 219, 0.55);
   --lk-success: #48C792;
   --lk-success-tint: rgba(72, 199, 146, 0.14);
   --lk-warning: #F0A452;
   --lk-warning-tint: rgba(240, 164, 82, 0.14);
   --lk-error: #F37474;
   --lk-error-tint: rgba(243, 116, 116, 0.14);
+  --lk-scrim: rgba(10, 13, 18, 0.7);
 
   /* Paper (not used in the dashboard; kept so the check covers every reference colour) */
   --lk-paper: #E6E1D6;

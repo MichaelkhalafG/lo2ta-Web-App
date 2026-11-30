@@ -107,8 +107,8 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
           <div className="flex flex-col gap-3">
             <h1 className="text-h1-m md:text-h1">{unit.title}</h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              {unit.deal_tag ? <span className="rounded-none bg-gold px-2.5 py-1 text-small font-bold text-on-gold">{t("deal")}</span> : null}
-              {unit.state === "reserved" ? <span className="rounded-[2px] border border-line px-2.5 py-1 text-small text-text-2">{t("reserved")}</span> : null}
+              {unit.deal_tag ? <span className="lk-tag">{t("deal")}</span> : null}
+              {unit.state === "reserved" ? <span className="lk-chip lk-chip-error">{t("reserved")}</span> : null}
               <p className="text-body text-text-2">{place}</p>
               {/* On phones with pictures, Save sits on the photo strip instead (board 06.4). */}
               <div className={photos.length > 0 || plan ? "hidden md:block" : undefined}>
@@ -330,7 +330,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
             </div>
             <Link
               href={`${path}?request=1#request`}
-              className="inline-flex h-control-md shrink-0 items-center gap-2 rounded-sm bg-gold px-5 font-semibold text-on-gold hover:bg-gold-bright"
+              className="lk-btn lk-btn-gold lk-btn-sm shrink-0"
             >
               {tr("open")}
               <span aria-hidden="true" className="rtl:rotate-180">

@@ -63,7 +63,7 @@ export function FavoriteButton({ code, saved: initial }: { code: string; saved: 
         disabled={pending}
         aria-label={saved ? t("remove", { code }) : t("save", { code })}
         data-saved={saved ? "1" : "0"}
-        className="inline-flex h-control-md items-center gap-2 rounded-sm border border-line-strong bg-bg-0/90 px-3 text-small text-text-1 transition-colors duration-150 hover:bg-surface-2 disabled:opacity-70"
+        className="lk-btn lk-btn-line lk-btn-sm gap-2 bg-bg-0/90 text-small"
       >
         <span aria-hidden="true" className={saved ? "text-text-1" : "text-text-2"}>
           {saved ? "♥" : "♡"}

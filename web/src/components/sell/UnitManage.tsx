@@ -134,7 +134,7 @@ function LiveEditForm() {
           {notice}
         </p>
       ) : null}
-      <button type="button" onClick={save} disabled={saving} className="inline-flex h-control-lg items-center justify-center self-start rounded-sm bg-gold px-6 font-semibold text-on-gold hover:bg-gold-bright disabled:opacity-50">
+      <button type="button" onClick={save} disabled={saving} className="lk-btn lk-btn-gold self-start disabled:opacity-50">
         {saving ? t("saving") : t("save")}
       </button>
     </section>

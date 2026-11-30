@@ -29,7 +29,7 @@ export default async function AccountUnitsPage({ params }: PageProps<"/[locale]/
       {units.length === 0 ? (
         <div className="flex flex-col items-start gap-4 rounded-sm border border-line bg-surface-1 p-6">
           <p className="text-body text-text-2">{t("empty")}</p>
-          <Link href="/sell" className="inline-flex h-control-lg items-center rounded-sm bg-gold px-6 font-semibold text-on-gold hover:bg-gold-bright">
+          <Link href="/sell" className="lk-btn lk-btn-gold">
             {t("sell")}
           </Link>
         </div>

@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import { isolateNumbers } from "./bidi";
 import { coreConfig, coreUrl } from "./coreConfig";
 
 /*
@@ -8,6 +9,25 @@ import { coreConfig, coreUrl } from "./coreConfig";
  */
 
 const REVALIDATE_SECONDS = 300;
+
+/*
+ * Names that come from data (compounds, developers, places, unit titles, choice labels) get their joined numbers
+ * isolated as they are read, so "مشروع 1-2" never shows as "2-1" in Arabic (lib/bidi.ts). Public reads only: the
+ * signed-in reads (lib/account.ts) feed forms whose values go back to core, and stay untouched. Structured data
+ * strips the marks again (jsonLdText).
+ */
+const NAME_KEYS = new Set(["name", "title", "label"]);
+
+function reviveNames(key: string, value: unknown): unknown {
+  if (typeof value === "string" && NAME_KEYS.has(key)) return isolateNumbers(value);
+  if (key === "place" && Array.isArray(value)) return value.map((v) => (typeof v === "string" ? isolateNumbers(v) : v));
+
+  return value;
+}
+
+async function readJson<T>(response: Response): Promise<T> {
+  return JSON.parse(await response.text(), reviveNames) as T;
+}
 
 async function coreGet<T>(path: string, locale: Locale, tags: string[]): Promise<T> {
   const { base, key } = coreConfig();
@@ -19,7 +39,7 @@ async function coreGet<T>(path: string, locale: Locale, tags: string[]): Promise
     throw new Error(`Core API ${path} answered ${response.status}.`);
   }
 
-  return (await response.json()) as T;
+  return readJson<T>(response);
 }
 
 /**
@@ -40,7 +60,7 @@ export async function coreFind<T>(path: string, locale: Locale, tags: string[], 
     throw new Error(`Core API ${path} answered ${response.status}.`);
   }
 
-  return (await response.json()) as T;
+  return readJson<T>(response);
 }
 
 /** Site texts of one group, keyed by text key. */

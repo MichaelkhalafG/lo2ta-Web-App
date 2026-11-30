@@ -64,7 +64,7 @@ export async function SiteHeader() {
           </Link>
           <Link
             href={paths.sell}
-            className="inline-flex h-control-sm items-center rounded-sm border border-line-strong px-4 text-text-1 transition-colors duration-150 hover:bg-surface-2"
+            className="lk-btn lk-btn-line lk-btn-sm"
           >
             {t("sell")}
           </Link>

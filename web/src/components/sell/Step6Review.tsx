@@ -101,7 +101,7 @@ export function Step6Review() {
           type="button"
           onClick={submit}
           disabled={!all || submitting}
-          className="inline-flex h-control-lg items-center justify-center gap-3 rounded-sm bg-gold px-8 text-[1rem] font-semibold text-on-gold transition-colors duration-150 hover:bg-gold-bright disabled:opacity-50"
+          className="lk-btn lk-btn-gold disabled:opacity-50"
         >
           {submitting ? t("submitting") : t("submit")}
           <span aria-hidden="true" className="rtl:rotate-180">
