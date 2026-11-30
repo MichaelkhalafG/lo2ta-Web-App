@@ -1166,6 +1166,17 @@ Open after the run (none of them a money, privacy or legal change):
 - The English prefetch weight was a prefetch loop on the language link, fixed (D209).
 - Q31 to Q36 are decided (Q36: 4G TBT measured again on the host); the photo-safeguards board, the identity table and the change lists, if Michael has them, to
   compare against REV 5 (Q32).
+- The English filter labels on Opportunities are cut off at 1280 ("Any am..." under "You pay the owner" and
+  "Installment"); from X3, found in X9, not fixed yet.
+- Q37 below (the photo floor's strictness).
+
+| # | Question for Michael | Options | Recommended |
+|---|---|---|---|
+| Q37 | The photo floor (D197, D207: long side 1200, short side 900, brightness 18%) decides what is published. Ordinary photos can miss it: the Pexels test photos at 1280 x 854 (a common 3:2 export) fail the 900 px short side by 46 px and would be kept off the site | A. Review it with real seller photos once the client sends some, then decide. B. Lower the short side to 800 now (3:2 photos from 1200 px wide pass; 4:3 phone photos are far above either line). C. Keep 1200 x 900 | **A**, with B as the likely outcome; nothing changed until Michael decides |
+
+The hand-off of 2026-11-30 (`docs/HANDOFF_2026-11-30.md`) lists where things stand, what is open, what the client
+still has to send and the local review setup (the core relay); the redesign of the other areas (accounts, the seller
+wizard, My account, the dashboard, the e-mails, the exit report) follows when Claude Design has their boards.
 
 ---
 
@@ -1771,7 +1782,7 @@ The table as it stood for the review:
 | S1-S4 | Michael's decisions on the phase 8 open items | 2.9 |
 | U1-U21 | Design and user-experience principles with sources | `docs/design/UX_RESEARCH_2026-11-29.md` |
 
-Each run's narrative is in `docs/PROGRESS_<date>.md`; the hand-off of 2026-11-29 is `docs/HANDOFF_2026-11-29.md`.
+Each run's narrative is in `docs/PROGRESS_<date>.md`; the latest hand-off is `docs/HANDOFF_2026-11-30.md` (it replaces `docs/HANDOFF_2026-11-29.md`).
 
 ---
 
