@@ -1112,6 +1112,21 @@ Questions for Michael:
 | D200 | Sell (signed out and in): the larger title, the three facts as panels, the six steps on hairlines, the owner-only note and the drafts as panels; gold sign-in and outlined registration, as before | board "Sell" | 1 file |
 | D201 | Developers: the partnership form as one panel with its fields in two columns from 768 px (the message and the button across the width); the page text keeps the shared text page (restyled in X6) | board "Developers" | 2 files |
 
+**Part X6 (story and text pages):**
+
+Question for Michael:
+
+| # | Question | Options (recommended first) | Taken, and why |
+|---|---|---|---|
+| Q35 | The FAQ board groups the ten questions in four topics (A Fees, B The transfer, C Documents, D The exit report); "Fees" and "The transfer" are not words of the repository | A. Approve four topic titles (the board's, or his own) as site texts; the grouping is then one small change. B. Keep one numbered list | **B, built.** The rule is no new words without his approval; the list is restyled on the board (numbers, hairlines) and ready to group |
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D202 | The shared text page (how it works, buyers, FAQ, contact, privacy, terms; and developers' page text): the label, the title at 76px (36 on phones), a larger intro, the sheet's rule across the page (a hairline with end ticks), and the body at reading size in the second column; FAQ answers numbered on hairlines; titled sections at 34px | REV 5 part 3 boards | 2 components |
+| D203 | About as four chapters of one drawing sheet, the client's words unchanged: each chapter with its sheet number, its title at the reading start and its text beside it; 1 "المشكلة" / "The problem" and 2 "الفكرة" / "The idea" hold the two halves of the story by paragraph (the first in a larger, lighter voice); 3 "how Lokta works" has each audience as a row and the closing paragraphs as a large statement; 4 the founders as two signatures on one sheet: one frame, two equal columns, a drawn portrait plate, name, role, title line and story each. The two chapter titles are new site texts (`about.chapter_problem`, `about.chapter_idea`, approved by Michael 2026-11-29; added on scratch by the add-only seeder). The board's exit drawing inside the first chapter was not added: it puts example money figures on the client's page | brief; the client's text stays as written | 1 page, 2 texts |
+| D204 | Scroll-driven motion, CSS only: blocks ease up and rules draw in as they enter the view (`animation-timeline: view()`), only inside `@supports` and `prefers-reduced-motion: no-preference`; elsewhere everything is still and shown at once. Transform and opacity only; no script, so the content policy is unchanged | brief: scroll-driven motion, CSS only | CSS |
+| D205 | Reports: indicators as panels, section titles at 34px; 404 and error pages: a drawn empty sheet above the sheet code, the title at 64px, the same gold and outlined actions | boards | 3 files |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)

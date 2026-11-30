@@ -326,6 +326,18 @@
 .lk-h-stamp { animation: lk-h-stamp 1s var(--ease-soft) backwards; }
 /* Latin runs longer than Arabic on the same floor: the English hero lines are 36px (board). */
 :lang(en) .lk-hero-line { font-size: 2.25rem; }
+
+/* Story pages (REV 5, part 3 boards): scroll-driven reveals, CSS only. Without support for view timelines, or when
+   the reader asks for reduced motion, nothing moves and everything is shown at once. Only transform and opacity. */
+@keyframes lk-sc-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes lk-sc-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lk-sc-up { animation: lk-sc-up linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .lk-sc-line { transform-origin: left; animation: lk-sc-x linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    [dir="rtl"] .lk-sc-line { transform-origin: right; }
+  }
+}
 :lang(en) .lk-hero-lead { line-height: 2rem; }
 /* Today's price for a similar unit: light and outlined, still a solid colour that passes AA. */
 .lk-h-outline { color: var(--color-text-3); -webkit-text-stroke: 0.6px rgb(169 180 195 / 0.75); }

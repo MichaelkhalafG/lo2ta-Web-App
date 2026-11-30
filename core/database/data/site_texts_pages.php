@@ -139,6 +139,9 @@ return [
         ),
         $aboutEn, 'client'],
     ['about.founders_title', 'about', 'المؤسسون', 'The founders', 'About page: heading over the two founders\' stories'],
+    // Approved by Michael with the redesign boards (2026-11-29): the titles of the story's two chapters.
+    ['about.chapter_problem', 'about', 'المشكلة', 'The problem', 'About page: title of the first chapter of the platform story (redesign 2026-11-30)'],
+    ['about.chapter_idea', 'about', 'الفكرة', 'The idea', 'About page: title of the second chapter of the platform story (redesign 2026-11-30)'],
     ['about.tawfik.name', 'about', 'م. محمد توفيق', 'Eng. Mohamed Tawfik', $aboutEn, 'client'],
     ['about.tawfik.role', 'about', 'الشريك المعماري', 'Architect partner', 'About page: role under the name (the home page caption)', 'client'],
     ['about.tawfik.title', 'about',

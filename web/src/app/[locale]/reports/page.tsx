@@ -37,29 +37,29 @@ export default async function ReportsPage({ params }: PageProps<"/[locale]/repor
   const deepLossBp = typeof settings.deep_loss_ratio_bp === "number" ? settings.deep_loss_ratio_bp : null;
 
   return (
-    <article className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-20 md:pb-24">
+    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-16 md:pb-section">
       <Crumbs locale={locale} trail={[[text(texts, "reports.title"), PATH]]} />
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <header className="flex flex-col gap-5">
           <span className="font-mono text-annotation text-text-3" dir="ltr">
             LK-T2
           </span>
-          <h1 className="text-h1-m md:text-h1">{text(texts, "reports.title")}</h1>
+          <h1 className="text-display-m md:text-[4rem] md:leading-[1.3]">{text(texts, "reports.title")}</h1>
           <p className="text-lead text-text-2">{text(texts, "reports.intro")}</p>
         </header>
 
-        <div className="flex max-w-[44rem] flex-col gap-14">
+        <div className="lk-sc-up flex max-w-[46rem] flex-col gap-16">
           {items.length > 0 ? (
             <section aria-labelledby="indicators-title" className="flex flex-col gap-4">
-              <h2 id="indicators-title" className="text-h3">
+              <h2 id="indicators-title" className="text-h2-m md:text-h2">
                 {t("indicators.title")}
               </h2>
-              <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
+              <ul className="grid gap-4 sm:grid-cols-2">
                 {items.map((item) => (
-                  <li key={`${item.title}-${item.as_of}`} className="flex flex-col gap-2 bg-bg-0 p-5">
+                  <li key={`${item.title}-${item.as_of}`} className="lk-panel flex flex-col gap-2 rounded-xl p-6">
                     <span className="text-small text-text-2">{item.title}</span>
                     <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-h2-m font-semibold text-text-1 tabular md:text-h2" dir="ltr">
+                      <span className="text-h2-m text-text-1 tabular md:text-h2" dir="ltr">
                         {indicatorValue(item)}
                       </span>
                       {item.unit === "egp" || item.unit === "months" || item.unit === "years" ? <span className="text-small text-text-2">{t(`indicators.units.${item.unit}`)}</span> : null}
@@ -75,7 +75,7 @@ export default async function ReportsPage({ params }: PageProps<"/[locale]/repor
           <ValuesList values={market.values} locale={locale} deepLossBp={deepLossBp} />
 
           <section aria-labelledby="method-title" className="lk-content flex flex-col gap-3 text-text-2">
-            <h2 id="method-title" className="text-h3 text-text-1">
+            <h2 id="method-title" className="text-h2-m text-text-1 md:text-h2">
               {t("methodTitle")}
             </h2>
             <Body text={text(texts, "reports.methodology")} headingLevel={3} />
