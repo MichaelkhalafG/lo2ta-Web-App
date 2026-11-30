@@ -1028,7 +1028,7 @@ Questions for Michael (open):
 | # | Question | State |
 |---|---|---|
 | Q29 | Keep the invented scratch data of D170 for future screens, or remove it (by the manifest)? | open: kept until Michael decides |
-| Q30 | When to fix the blank dashboard 404 page of D172: now on its own, or in the security fix batch before launch? | open |
+| Q30 | When to fix the blank dashboard 404 page of D172: now on its own, or in the security fix batch before launch? | **Now, decided by Michael 2026-11-30** (in the security fix batch, D215) |
 
 Q27 (the `lk_signed_in` cookie, and the privacy policy not listing cookies) and Q28 (gold hover on cards, likely
 settled by the redesign) also stay open: the choices taken in 2.9 stand until Michael decides.
@@ -1143,9 +1143,20 @@ Question for Michael:
 | D210 | The scroll reveal (`lk-sc-up`, D204) rises without fading: a scroll-driven fade leaves text that rests near the bottom of the view half faded, and axe and Lighthouse measured it at 2.2 to 4.4 : 1 on the text pages (accessibility 96 on `/en/about` and `/en/faq`). Transform only now; still CSS only, still off under reduced motion | H14 accessibility 100; contrast AA | 1 CSS rule |
 | D211 | The closing measurements finished (D206), on builds with indexing on, Lighthouse one page per process with the free memory checked before each page (it stayed above 2.7 GB). Scratch's invented photos are dark placeholder drawings (127 of 135 below the floor), so for the measurements their brightness was set aside (unmeasured) and put back afterwards, value for value: the pages load photos as they will with real ones. The first card of a listing (compound page, opportunities) loads its photo at once with high priority: it is the phones' largest paint, and lazy loading made the compound page's 4G LCP 2.68 s; now 1.69 s. The weight script's TBT was fixed (v2): v1 could skip the long task when it was reported before the first paint was known, so its TBT jumped between 0 and the real figure on the same page; v2 computes it after the load. Results: `D:\coding\lokta-pause-2026-11-30-x8\regress\RESULTS.md` (summary in the progress note) | Michael 2026-11-30: finish X7, one page at a time; fix any LCP or TBT over target | 1 component, 2 pages |
 
+**Security fix batch and the photo placeholder (2026-11-30, commit script `commit-x9-security.ps1`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D212 | M1: `core/config/inertia.php` published from the package with `devtools.enabled` fixed to `false` (not read from the environment): the package switched DevTools on whenever APP_ENV was "local" and then served every recorded dashboard page with its data, without a sign-in. Test: off even with the environment set to "local", `/_inertia/devtools/entries` 404; launch check in DEPLOY_NOTES 6; the local recordings (128 files in `core/storage/inertia-devtools`, git-ignored) deleted | security test M1; Michael 2026-11-30 | 1 config file |
+| D213 | L1: registration counts every valid attempt before the "already registered" answer (kept, decision 4A): settings `rl_register_ip` (10 an hour) and `rl_register_email` (5 an hour, the address hashed in the key); over a limit, 429 "too many attempts" | security test L1; Michael 2026-11-30 | 2 settings, 1 controller |
+| D214 | L2: `composer update "symfony/*"` only (composer.json unchanged): 11 Symfony packages to 7.4.24 or 7.4.25; `composer audit` clean. L3: the proxy skips only the file extensions the site serves (txt, xml, ico, images, fonts, js, css, json, pdf), so a page path with a dot gets the full policy; files still served as files. L4: the site's global header rule leaves `/api/seller/...` without a policy of its own, so core's sandbox policy reaches the browser; the file proxy adds the same sandbox policy should core ever send none | security test L2 to L4 | lock file, 3 site files |
+| D215 | The blank dashboard 404 (D172, Q30): the error handler's response had no content type when the security middleware ran, so it got the deny-all policy and its own CSS and JS were blocked; the type is set now. An address matching no dashboard route also never ran the dashboard middleware, so the page showed its keys ("errors.404.title"): the handler now gives the page its words, direction and site name itself. 404 and 500 render with the page policy; an expired set-password link shows its "link not valid" page | Q30, Michael 2026-11-30: fix it now | bootstrap/app.php |
+| D216 | The photo placeholder replaces the drawn plate wherever a unit has no good photo (cards in grid and list, the week's card, the unit page, compound pages, the home finds): the wordmark centred on a calm zone, a fine building elevation behind it in the Blueprint language (1 px hairlines at any size, the dimension lines with their ticks, the paid segment in soft gold; mirrored in Arabic), and one line, "صور الوحدة قيد المراجعة" / "Unit photos under review" (site text `listing.photos_review`, approved by Michael 2026-11-30, added on scratch by the add-only seeder). Static SVG, no motion; on small frames the line drops and the wordmark scales down. On the unit page it is an image named by its line; a unit with only a floor plan shows the placeholder above the plan. The unused message `listing.card.noPhoto` is removed | Michael 2026-11-30 | 1 component (DrawnPlate removed) |
+| D217 | Scratch only: the 50 scratch units carry two to four of five Pexels photos (free licence; never the live site or the repository's seed data), covers cycling so neighbours differ. The AVIF files were converted to JPEG outside the repository; at 1280 x 854 their short side is under the photo floor (900), so a real upload of those exact files would be marked "Low resolution" and kept off the site: for a realistic review they were enlarged 5% to 1349 x 900 before the upload. Then the real pipeline: UploadService::photo (WebP, no EXIF, brightness 44 to 56%) and PhotoPublisher (public and card copies) on the 38 live units: 149 photos, 111 public. The old rows are kept in `D:\coding\lokta-scratch-photos\scratch-photos-manifest.json` (their files untouched) and `PHOTOS_MODE=undo` of `D:\coding\lokta-tools-r30\scratch-photos.php` puts them back | Michael 2026-11-30: real photos for the local review | scratch only |
+
 | # | Question for Michael | Options | Recommended |
 |---|---|---|---|
-| Q36 | 4G TBT (H14: 200 ms) is over on 13 of the 14 pages measured with the fixed script (medians 181 to 297 ms). The cause is one long task of about 300 to 370 ms at start-up on every page: React DOM hydrating and the Turbopack runtime starting the modules, under a 4x slower CPU; our own client code is about 8 KB of the 170 KB, and no page is heavier than another. It was the same before the redesign (phase 8: up to 327 ms, S1). Lighthouse's own TBT is 56 to 116 ms on all 12 pages | A. Keep S1: measure 4G TBT again on the real host in phase 9, and keep the client JS from growing. B. Trim the shared client code now: page words passed from the server instead of the client message formatter (about 12 KB), smaller header islands; likely 20 to 50 ms, not enough alone. C. Try a webpack production build beside Turbopack, measure only, to see whether the start-up task splits | **A**, with B as a phase 9 item if the host's numbers are still over |
+| Q36 | 4G TBT (H14: 200 ms) is over on 13 of the 14 pages measured with the fixed script (medians 181 to 297 ms). The cause is one long task of about 300 to 370 ms at start-up on every page: React DOM hydrating and the Turbopack runtime starting the modules, under a 4x slower CPU; our own client code is about 8 KB of the 170 KB, and no page is heavier than another. It was the same before the redesign (phase 8: up to 327 ms, S1). Lighthouse's own TBT is 56 to 116 ms on all 12 pages | A. Keep S1: measure 4G TBT again on the real host in phase 9, and keep the client JS from growing. B. Trim the shared client code now: page words passed from the server instead of the client message formatter (about 12 KB), smaller header islands; likely 20 to 50 ms, not enough alone. C. Try a webpack production build beside Turbopack, measure only, to see whether the start-up task splits | **A, decided by Michael 2026-11-30:** kept as the Phase 9 item S1; 4G TBT is measured again on the real host (Phase 9 list) |
 
 Open after the run (none of them a money, privacy or legal change):
 
@@ -1153,7 +1164,7 @@ Open after the run (none of them a money, privacy or legal change):
   99 to 100, mobile 91 to 98, accessibility, best practices and SEO 100), the axe, touch-target and keyboard sweep is
   clean, 4G LCP is under 2.5 s on every page (at most 2.18 s), CLS 0, weight within budget. Open: 4G TBT (Q36).
 - The English prefetch weight was a prefetch loop on the language link, fixed (D209).
-- Q36 above; Q31 to Q35 are decided; the photo-safeguards board, the identity table and the change lists, if Michael has them, to
+- Q31 to Q36 are decided (Q36: 4G TBT measured again on the host); the photo-safeguards board, the identity table and the change lists, if Michael has them, to
   compare against REV 5 (Q32).
 
 ---
@@ -1638,14 +1649,16 @@ first payment and all client texts) is a contract matter for Michael.
 
 **Phase 9: Delivery**
 - [ ] Re-measure 4G TBT on the real host against H14 (it was over the 200 ms target under shared load locally, D151;
-      Michael 2026-11-29, S1)
+      Michael 2026-11-29, S1; again 181 to 297 ms with the fixed script on 2026-11-30, framework start-up on every
+      page, Q36: Michael 2026-11-30, keep it for the host)
 - [ ] Re-check the English FAQ with Lighthouse desktop on the real host (it could not load it locally, 8.8; Michael
       2026-11-29, S4)
-- [ ] Security fix batch before launch (test of 2026-11-29, report
+- [x] Security fix batch before launch (test of 2026-11-29, report
       `D:\coding\lokta-pause-2026-11-29-security\SECURITY_TEST_2026-11-29.md`): M1 Inertia DevTools switched off in
       config (not by environment), with a launch check that `/_inertia/devtools/entries` answers 404; L1 the
       registration limit counted on every attempt; L2 the Symfony updates; L3 the content policy on page paths with a
-      dot; L4 core's sandbox policy kept on private files through the site; the blank dashboard 404 page (D172, Q30)
+      dot; L4 core's sandbox policy kept on private files through the site; the blank dashboard 404 page (D172, Q30).
+      Done 2026-11-30 (D212 to D215), each with its test, rechecked against the local servers (13 checks, 0 unexpected)
 - [ ] Launch settings per DEPLOY_NOTES: migrations, then `db:seed --class=ReferenceSeeder` (add-only);
       `photos:card-copies` (dry run first); `SITE_INDEXABLE=true` at launch only; the host adds no
       Content-Security-Policy header of its own

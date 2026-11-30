@@ -614,8 +614,7 @@
         "south": "south",
         "west": "west"
       },
-      "egp": "EGP",
-      "noPhoto": "No photos yet"
+      "egp": "EGP"
     },
     "page": {
       "count": "{count} units available.",

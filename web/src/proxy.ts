@@ -31,6 +31,7 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except API routes, Next internals and files with an extension.
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  // Everything except API routes, Next internals and the files the site serves (by their extension). A page whose
+  // path merely contains a dot (/en/units/x.y) still gets the policy (security test of 2026-11-29, L3).
+  matcher: "/((?!api|_next|_vercel|.*\\.(?:txt|xml|ico|png|jpe?g|webp|avif|gif|svg|webmanifest|json|js|css|map|woff2?|ttf|pdf)$).*)",
 };

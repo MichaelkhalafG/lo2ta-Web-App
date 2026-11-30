@@ -284,6 +284,10 @@ return [
         ),
         'For buyers body (PLAN 2.3)'],
 
+    // Listings: the photo placeholder's line, on every card, unit page and compound page without a good photo
+    // (approved by Michael 2026-11-30).
+    ['listing.photos_review', 'listing', 'صور الوحدة قيد المراجعة', 'Unit photos under review', 'Photo placeholder line: a unit with no photo above the photo floor'],
+
     // FAQ (a10 uses the legal notes approved in K2, so it waits for legal review)
     ['faq.title', 'faq', 'الأسئلة الشائعة', 'Frequently asked questions', 'FAQ page title'],
     ['faq.intro', 'faq', 'التنازل، الأقساط، والرسوم.', 'Transfers, installments and fees.', 'FAQ intro'],

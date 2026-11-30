@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/Arrow";
 import { DimensionLine } from "@/components/DimensionLine";
-import { DrawnPlate } from "@/components/DrawnPlate";
+import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Link } from "@/i18n/navigation";
 import { money, monthYear, type UnitCard as Card } from "@/lib/listing";
 
@@ -30,7 +30,8 @@ export type CardWords = {
   facade: string;
   sides: Record<string, string>;
   egp: string;
-  noPhoto: string;
+  /** The photo placeholder's line (site text listing.photos_review). */
+  photosReview: string;
 };
 
 export function VerifiedBadge({ label }: { label: string }) {
@@ -60,7 +61,7 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
         // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core; next/image would add a second copy
         <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="absolute inset-0 size-full object-cover" />
       ) : (
-        <DrawnPlate code={unit.code} className="absolute inset-0" />
+        <PhotoPlaceholder line={words.photosReview} className="absolute inset-0" />
       )}
       {!list && badges ? (
         <span className="absolute start-3.5 top-3.5 z-10 flex flex-wrap gap-2">

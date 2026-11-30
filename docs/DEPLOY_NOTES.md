@@ -205,6 +205,10 @@ SESSION_SECURE_COOKIE=true     # the default in production since the audit; keep
 
 hPanel PHP settings for core: `expose_php` **Off** (core also removes `X-Powered-By` itself).
 
+Inertia DevTools is switched off in `core/config/inertia.php` itself (security test M1, 2026-11-30), so no
+environment value turns it on. Launch check, from outside: `curl -s -o /dev/null -w "%{http_code}"
+https://<core host>/_inertia/devtools/entries` must print `404`. Never deploy a `core/storage/inertia-devtools` folder.
+
 The Next server reads the visitor's address from the right of `X-Forwarded-For`: the entry the host's proxy
 appended (`web/src/lib/clientIp.ts`). `TRUSTED_PROXY_HOPS` in the Next environment is the number of proxies in front
 of Next: `1` (the default) for Hostinger's web server alone; `2` if a CDN is put in front of it. A wrong value is
@@ -248,3 +252,8 @@ Follow-up of the same day (Michael's decisions, PLAN Q33 and Q35): a listing pho
 1200 × 900, or darker than 18%) is no longer published, and `photos:measure-light` also takes the public copies off
 a photo it finds too dark. Run it after the migration as above; its line now ends with how many were taken off. The
 four FAQ topic titles are new site texts (`faq.topic_*`): the add-only `ReferenceSeeder` adds them. No migration.
+
+Security fix batch of 2026-11-30: two new settings, `rl_register_ip` (10) and `rl_register_email` (5), and one new
+site text, `listing.photos_review` (the photo placeholder's line); the add-only `ReferenceSeeder` adds them. Core's
+vendor folder must come from the updated `composer.lock` (Symfony 7.4.24/25; `composer audit` clean). The site's
+error and file headers changed (L3, L4): rebuild the site.

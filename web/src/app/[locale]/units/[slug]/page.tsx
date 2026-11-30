@@ -1,5 +1,5 @@
 import { VerifiedBadge } from "@/components/listing/UnitCard";
-import { DrawnPlate } from "@/components/DrawnPlate";
+import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Arrow } from "@/components/Arrow";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -77,7 +77,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
   if (unit.slug && unit.slug !== slug) {
     permanentRedirect(localizedPath(`/units/${unit.slug}`, locale));
   }
-  const [t, tr, buyerTexts] = await Promise.all([getTranslations("listing.unit"), getTranslations("listing.request"), siteTexts("buyer", locale)]);
+  const [t, tr, buyerTexts, listingTexts] = await Promise.all([getTranslations("listing.unit"), getTranslations("listing.request"), siteTexts("buyer", locale), siteTexts("listing", locale)]);
   const path = `/units/${unit.slug ?? slug}`;
   const startOpen = (await searchParams).request === "1";
   const m = unit.money;
@@ -141,7 +141,9 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
         {/* Phones read photos, then the money, then the sheet; wide screens keep the money beside the sheet. */}
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
           {photos.length > 0 || plan ? (
-            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+              {/* No good photo but a floor plan: the placeholder first, the plan below it. */}
+              {photos.length === 0 ? <PhotoPlaceholder line={text(listingTexts, "listing.photos_review")} labelled className="rounded-md" /> : null}
               <UnitGallery
                 photos={photos}
                 plan={plan ?? null}
@@ -166,9 +168,9 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
               />
             </div>
           ) : (
-            // No public photo: the drawn plate stands for the gallery (REV 5 photo rule).
+            // No good photo (none sent, or all below the photo floor): the placeholder stands for the gallery.
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-              <DrawnPlate code={unit.code} label={t("photos")} className="rounded-md" />
+              <PhotoPlaceholder line={text(listingTexts, "listing.photos_review")} labelled className="rounded-md" />
             </div>
           )}
 

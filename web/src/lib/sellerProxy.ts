@@ -97,6 +97,9 @@ export async function forwardUpload(request: NextRequest, unit: string, target: 
 }
 
 /** GET a private file from core and stream it back with core's safety headers. */
+/** The policy of a private file when core sent none: nothing runs, nothing loads, never framed. */
+export const FILE_POLICY = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox; frame-ancestors 'none'";
+
 export async function forwardFile(request: NextRequest, unit: string, target: "documents" | "photos" | "exit-report", id: string | null): Promise<NextResponse> {
   if (!sameOrigin(request)) {
     return new NextResponse(null, { status: 403 });
@@ -123,6 +126,8 @@ export async function forwardFile(request: NextRequest, unit: string, target: "d
     }
   }
   pass["cache-control"] = "private, no-store, max-age=0";
+  // Core always sends a sandbox policy with a file; should one ever be missing, the file still gets one (L4).
+  pass["content-security-policy"] ??= FILE_POLICY;
 
   return new NextResponse(response.body, { status: 200, headers: pass });
 }

@@ -6,6 +6,7 @@ use App\Models\MailOutbox;
 use App\Models\User;
 use App\Support\Accounts\Links;
 use App\Support\Accounts\Phone;
+use App\Support\Settings\Settings;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 
@@ -164,4 +165,28 @@ it('resends the verification e-mail at most once a minute', function () {
     $this->postJson('/api/v1/auth/resend-verification', [], $auth)->assertStatus(429);
 
     expect(MailOutbox::query()->where('template', 'account.verify_email')->count())->toBe(1);
+});
+
+it('limits registration attempts per address and per e-mail, the already registered answer included (security L1)', function () {
+    $settings = app(Settings::class);
+    $settings->set('rl_register_email', 3);
+    $settings->set('rl_register_ip', 4);
+    User::factory()->create(['email' => 'mona@example.test']);
+    $from = fn (string $ip) => [...apiHeaders(), 'X-Client-Ip' => $ip];
+
+    // The same taken address from three visitors: "already registered" three times, then refused for the e-mail.
+    foreach (['41.33.1.1', '41.33.1.2', '41.33.1.3'] as $ip) {
+        $this->postJson('/api/v1/auth/register', registration(), $from($ip))->assertJsonValidationErrors('email')->assertStatus(422);
+    }
+    $this->postJson('/api/v1/auth/register', registration(), $from('41.33.1.4'))->assertStatus(429);
+
+    // One visitor trying a list of addresses: refused after the address limit, whatever the e-mail.
+    foreach (['a', 'b', 'c', 'd'] as $n) {
+        $this->postJson('/api/v1/auth/register', registration(['email' => "{$n}@example.test", 'phone' => '0123']), $from('41.33.2.1'))->assertStatus(422);
+    }
+    $this->postJson('/api/v1/auth/register', registration(['email' => 'new@example.test']), $from('41.33.2.1'))->assertStatus(429);
+
+    // A new visitor with a new address still registers.
+    $this->postJson('/api/v1/auth/register', registration(['email' => 'fresh@example.test']), $from('41.33.3.1'))->assertCreated();
+    expect(User::query()->count())->toBe(2);
 });

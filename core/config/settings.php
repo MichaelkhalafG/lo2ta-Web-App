@@ -69,6 +69,11 @@ return [
     // with its own counters (second security pass N1, Michael 2026-11-24).
     // Profile, favorites and budget writes per user and hour (audit L4).
     'rl_account_write_user' => ['type' => 'int', 'group' => 'limits', 'default' => 120, 'min' => 10, 'max' => 10000],
+    // Registration attempts per hour, counted on every valid attempt, an already registered e-mail included (security
+    // test 2026-11-29, L1; Michael 2026-11-30): the "already registered" answer stays (decision 4A), the limits keep
+    // it from being used to test a list of addresses.
+    'rl_register_ip' => ['type' => 'int', 'group' => 'limits', 'default' => 10, 'min' => 1, 'max' => 1000],
+    'rl_register_email' => ['type' => 'int', 'group' => 'limits', 'default' => 5, 'min' => 1, 'max' => 1000],
     'rl_login_account' => ['type' => 'int', 'group' => 'limits', 'default' => 20, 'min' => 3, 'max' => 1000],
     'login_window_minutes' => ['type' => 'int', 'group' => 'limits', 'default' => 60, 'min' => 5, 'max' => 1440],
     'login_lock_minutes' => ['type' => 'int', 'group' => 'limits', 'default' => 15, 'min' => 1, 'max' => 1440],

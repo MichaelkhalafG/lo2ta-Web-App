@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Middleware\SecurityHeaders;
+use App\Models\AdminPasswordLink;
+use App\Models\AdminUser;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
+use Inertia\DevTools\DevTools;
 use Symfony\Component\HttpFoundation\Response;
 
 /*
@@ -98,4 +102,49 @@ it('gives every dashboard page a fresh nonce policy that its own scripts carry, 
 
     $this->getJson('/api/v1/areas', apiHeaders())->assertHeader('Content-Security-Policy', SecurityHeaders::DENY_ALL);
     $this->get('/')->assertHeader('Content-Security-Policy', SecurityHeaders::DENY_ALL);
+});
+
+it('never runs Inertia DevTools, even with a wrong APP_ENV (security test M1)', function () {
+    expect(config('inertia.devtools.enabled'))->toBeFalse();
+    $env = app()->environment();
+    app()->detectEnvironment(fn () => 'local');
+    try {
+        expect(DevTools::enabled())->toBeFalse();
+    } finally {
+        app()->detectEnvironment(fn () => $env);
+    }
+    $this->get('/_inertia/devtools/entries')->assertNotFound();
+    $this->getJson('/_inertia/devtools/entries')->assertNotFound();
+});
+
+it('gives dashboard error pages the page policy, so their own CSS and JS load (D172, Q30)', function () {
+    $pagePolicy = function (TestResponse $response): void {
+        $policy = (string) $response->headers->get('Content-Security-Policy');
+        expect($policy)->not->toBe(SecurityHeaders::DENY_ALL)
+            ->toMatch("/script-src 'self' 'nonce-[A-Za-z0-9+\/=]+'/")
+            ->toContain("style-src 'self'");
+        preg_match("/'nonce-([^']+)'/", $policy, $m);
+        // Rendered with its own words, even where no dashboard middleware ran (an address that matches no route).
+        expect((string) $response->getContent())->toContain('nonce="'.$m[1].'"')->toContain('"component":"Error"')
+            ->toContain('\u0635\u0641\u062d\u0629')->not->toContain('errors.404.title');
+    };
+
+    // An expired staff set-password link: the set-password page says the link is no longer valid, styled.
+    $admin = AdminUser::factory()->create();
+    $token = str_repeat('ab', 32);
+    AdminPasswordLink::query()->forceCreate([
+        'admin_user_id' => $admin->id, 'token_hash' => hash('sha256', $token), 'purpose' => AdminPasswordLink::RESET,
+        'expires_at' => now()->subHour(),
+    ]);
+    $expired = $this->get('/dashboard/password/'.$token)->assertOk();
+    expect((string) $expired->headers->get('Content-Security-Policy'))->toContain("'nonce-");
+
+    // A link that is not a link at all, and a missing dashboard page: the dashboard's 404 page.
+    $pagePolicy($this->get('/dashboard/password/example-token-not-valid')->assertNotFound());
+    $pagePolicy($this->get('/dashboard/no-such-page')->assertNotFound());
+
+    // A server error without debug: the 500 page.
+    config(['app.debug' => false]);
+    Route::middleware('web')->get('/dashboard/_test-error', fn () => throw new RuntimeException('test'));
+    $pagePolicy($this->get('/dashboard/_test-error')->assertStatus(500));
 });

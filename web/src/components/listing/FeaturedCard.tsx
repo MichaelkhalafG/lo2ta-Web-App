@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/Arrow";
 import { DimensionLine } from "@/components/DimensionLine";
-import { DrawnPlate } from "@/components/DrawnPlate";
+import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Link } from "@/i18n/navigation";
 import { money, monthYear, type UnitCard as Card } from "@/lib/listing";
 import { VerifiedBadge, type CardWords } from "./UnitCard";
@@ -22,7 +22,7 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
           // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core
           <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} className="absolute inset-0 size-full object-cover" />
         ) : (
-          <DrawnPlate code={unit.code} className="absolute inset-0" />
+          <PhotoPlaceholder line={words.photosReview} className="absolute inset-0" />
         )}
         <span className="lk-tag absolute end-5 top-5 z-10">{label}</span>
         {unit.is_verified ? (

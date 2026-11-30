@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import type { CardWords } from "@/components/listing/UnitCard";
+import { siteTexts, text } from "@/lib/core";
 
 /** The card's words in one language, read on the server and handed to cards rendered in the browser too. */
 export async function cardWords(locale: Locale): Promise<CardWords> {
-  const t = await getTranslations({ locale, namespace: "listing.card" });
+  const [t, texts] = await Promise.all([getTranslations({ locale, namespace: "listing.card" }), siteTexts("listing", locale)]);
 
   return {
     verified: t("verified"),
@@ -22,6 +23,6 @@ export async function cardWords(locale: Locale): Promise<CardWords> {
     facade: t("facade"),
     sides: { north: t("sides.north"), east: t("sides.east"), south: t("sides.south"), west: t("sides.west") },
     egp: t("egp"),
-    noPhoto: t("noPhoto"),
+    photosReview: text(texts, "listing.photos_review"),
   };
 }

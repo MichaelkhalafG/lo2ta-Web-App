@@ -11,6 +11,7 @@ use App\Support\Accounts\LoginGuard;
 use App\Support\Accounts\Phone;
 use App\Support\Activity\ActivityLogger;
 use App\Support\Mail\Outbox;
+use App\Support\Settings\Settings;
 use App\Support\Text\PlainLine;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -29,10 +30,16 @@ use Illuminate\Validation\ValidationException;
  */
 class AuthController extends Controller
 {
-    public function register(Request $request, Outbox $outbox, ActivityLogger $log): JsonResponse
+    /**
+     * Registration limits (security test 2026-11-29, L1): per visitor address and per e-mail an hour (settings
+     * rl_register_ip, rl_register_email), counted on every valid attempt BEFORE the "already registered" answer, so
+     * that answer (kept, decision 4A) cannot be used to test a list of addresses.
+     */
+    public function register(Request $request, Outbox $outbox, ActivityLogger $log, Settings $settings): JsonResponse
     {
         $ip = ClientIp::of($request);
-        $this->limit("register:{$ip}", 5);
+        $byIp = "register:ip:{$ip}";
+        $this->limit($byIp, $settings->int('rl_register_ip'));
 
         $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:120', PlainLine::RULE],
@@ -43,6 +50,10 @@ class AuthController extends Controller
             'website' => ['prohibited'],
         ]);
         $email = Str::lower(trim($request->string('email')->toString()));
+        $byEmail = 'register:email:'.hash('sha256', $email);
+        $this->limit($byEmail, $settings->int('rl_register_email'));
+        RateLimiter::hit($byIp, 3600);
+        RateLimiter::hit($byEmail, 3600);
         $phone = Phone::normalize($request->string('phone')->toString());
         if ($phone === null) {
             throw ValidationException::withMessages(['phone' => __('validation.custom.phone.phone')]);
@@ -50,7 +61,6 @@ class AuthController extends Controller
         if (User::query()->where('email', $email)->exists()) {
             throw ValidationException::withMessages(['email' => __('validation.unique', ['attribute' => __('validation.attributes.email')])]);
         }
-        RateLimiter::hit("register:{$ip}", 3600);
 
         $user = User::query()->create([
             'name' => trim($request->string('name')->toString()),

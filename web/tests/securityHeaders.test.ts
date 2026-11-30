@@ -18,3 +18,12 @@ test("HSTS in production only, without subdomains", () => {
   assert.equal(asMap(false).has("Strict-Transport-Security"), false);
   assert.equal(asMap(true).get("Strict-Transport-Security"), "max-age=31536000");
 });
+
+// Security test of 2026-11-29, L4: the seller's private files keep core's sandbox policy through the site.
+test("the header rule for private files carries no policy of its own; every other path keeps frame-ancestors", () => {
+  const withoutPolicy = new Map(securityHeaders(true, { policy: false }).map((h) => [h.key, h.value]));
+  assert.equal(withoutPolicy.has("Content-Security-Policy"), false);
+  assert.equal(withoutPolicy.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(withoutPolicy.get("X-Frame-Options"), "DENY");
+  assert.equal(asMap(true).get("Content-Security-Policy"), "frame-ancestors 'none'");
+});

@@ -12,7 +12,13 @@ const nextConfig: NextConfig = {
   // the raw HTML (handover 5.1; phase 8.4 crawl).
   htmlLimitedBots: /.*/,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV === "production") }];
+    const production = process.env.NODE_ENV === "production";
+    // The seller's private files (/api/seller/...) carry core's sandbox policy through the site (L4): this rule leaves
+    // them without a policy of its own; every other path gets the frame-ancestors policy as before.
+    return [
+      { source: "/((?!api/seller/).*)", headers: securityHeaders(production) },
+      { source: "/api/seller/:path*", headers: securityHeaders(production, { policy: false }) },
+    ];
   },
   turbopack: {
     rules: {

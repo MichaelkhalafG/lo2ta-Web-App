@@ -63,7 +63,23 @@ return Application::configure(basePath: dirname(__DIR__))
             $shown = in_array($status, [403, 404, 419], true) || (in_array($status, [500, 503], true) && ! config('app.debug'));
 
             if ($dashboard && $shown && ! $request->is('api/*')) {
-                return Inertia::render('Error', ['status' => $status])->toResponse($request)->setStatusCode($status);
+                // The content type is set here: a response rendered from an exception is not prepared before the
+                // middleware sees it, and without "text/html" SecurityHeaders gave the page the deny-all policy,
+                // which blocked its own CSS and JS (the blank 404 of D172, Q30).
+                // What the page needs, given here: an address that matches no dashboard route never runs the
+                // dashboard middleware, so the shared words, direction and site name would be missing.
+                $locale = app()->getLocale();
+                $page = Inertia::render('Error', [
+                    'status' => $status,
+                    't' => ['errors' => trans('dashboard.errors')],
+                    'dir' => config("locales.supported.$locale.dir", 'rtl'),
+                    'siteName' => config("locales.supported.$locale.site_name"),
+                ])->toResponse($request)->setStatusCode($status);
+                if (! $page->headers->has('Content-Type')) {
+                    $page->headers->set('Content-Type', 'text/html; charset=UTF-8');
+                }
+
+                return $page;
             }
 
             return $response;
