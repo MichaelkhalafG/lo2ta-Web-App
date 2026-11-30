@@ -1127,6 +1127,26 @@ Question for Michael:
 | D204 | Scroll-driven motion, CSS only: blocks ease up and rules draw in as they enter the view (`animation-timeline: view()`), only inside `@supports` and `prefers-reduced-motion: no-preference`; elsewhere everything is still and shown at once. Transform and opacity only; no script, so the content policy is unchanged | brief: scroll-driven motion, CSS only | CSS |
 | D205 | Reports: indicators as panels, section titles at 34px; 404 and error pages: a drawn empty sheet above the sheet code, the title at 64px, the same gold and outlined actions | boards | 3 files |
 
+**Part X7 (closing pass, 2026-11-30):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D206 | Closing measurements as in phase 8 (D119, D151), on a build with indexing on: the crawler (210 pages, 0 failing, 116 sitemap URLs), page weight with simulated 4G (one run, 34 pages), Lighthouse median of 3 on 12 pages, and the axe, touch-target and keyboard sweep. Claude Code stopped the measuring run (and core's start wrapper) at about 03:05 Cairo because the machine was low on memory: Lighthouse had finished the home page only and the accessibility sweep had not started. Following the notice, the run was not started again; the rest is open for Michael (see the progress note) | the brief's no-regression list; the memory notice | none |
+
+Open after the run (none of them a money, privacy or legal change):
+
+- Lighthouse on the other 11 pages and the accessibility sweep (axe, targets, keyboard) were not run (D206): run
+  `D:\coding\lokta-tools-r30\regress-x7.sh` when memory allows. Measured so far: HTML 9.0 to 30.6 KB, first-load JS
+  170.1 to 175.4 KB, mobile first view 295 to 334 KB, CLS 0 everywhere; the home page's Lighthouse desktop 99 / 100 /
+  100 / 100 and mobile 94 / 100 / 100 / 100. One page over an H14 line in this single run under memory pressure:
+  `/en/compounds/sample-compound-1-1` mobile LCP 2.84 s (target 2.5 s); TBT 203 ms on `/compounds/sample-compound-1-1`
+  (the 4G TBT item is already a phase 9 re-measure, S1).
+- English text pages load about 2 MB of link prefetches on desktop (over 400 requests; Arabic about 50 KB). It was
+  the same on 2026-11-29 (phase 8 table), so not from the redesign; outside the H14 budgets (mobile first view). To be
+  looked at with the phase 9 performance items.
+- Q31 to Q35 above; the photo-safeguards board, the identity table and the change lists, if Michael has them, to
+  compare against REV 5 (Q32).
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
