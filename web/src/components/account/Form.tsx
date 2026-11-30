@@ -56,7 +56,8 @@ export function Field({
   );
 }
 
-export function Submit({ children, pendingLabel }: { children: string; pendingLabel: string }) {
+/** The form's submit: gold when it is the screen's main action, outlined when a gold action follows (REV 5). */
+export function Submit({ children, pendingLabel, tone = "gold" }: { children: string; pendingLabel: string; tone?: "gold" | "line" }) {
   const { pending } = useFormStatus();
 
   return (
@@ -64,7 +65,7 @@ export function Submit({ children, pendingLabel }: { children: string; pendingLa
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="lk-btn lk-btn-gold w-full"
+      className={`lk-btn ${tone === "gold" ? "lk-btn-gold" : "lk-btn-line"} w-full`}
     >
       {pending ? pendingLabel : children}
     </button>

@@ -17,7 +17,7 @@ import { useFocusFirstError } from "@/lib/useFocusFirstError";
  */
 
 const fieldClass =
-  "h-control-lg w-full rounded-sm border border-line-strong bg-bg-1 px-4 text-text-1 outline-none transition-shadow duration-150 focus:border-text-1 focus:shadow-[0_0_0_4px_var(--color-gold-tint)] aria-[invalid=true]:border-error";
+  "lk-field w-full";
 
 function SelectField({ label, name, hint, error, defaultValue, children }: { label: string; name: string; hint?: string; error?: string; defaultValue: string; children: React.ReactNode }) {
   const id = useId();
@@ -84,7 +84,7 @@ export function SellerCalculator({ deepLossBp, ctaHref, askYears, transferCondit
         )}
         <Field label={t("seller.overdue")} name="overdue_amount" inputMode="numeric" dir="ltr" defaultValue={v.overdue_amount} error={e.overdue_amount} hint={t("seller.overdueHint")} autoComplete="off" />
         <div className="max-w-xs">
-          <Submit pendingLabel={t("pending")}>{t("submit")}</Submit>
+          <Submit pendingLabel={t("pending")} tone="line">{t("submit")}</Submit>
         </div>
       </form>
 
@@ -95,7 +95,7 @@ export function SellerCalculator({ deepLossBp, ctaHref, askYears, transferCondit
 
 function EmptyAnswer({ text }: { text: string }) {
   return (
-    <div className="flex h-full min-h-48 items-center rounded-sm border border-dashed border-line-strong p-6 text-small text-text-3">
+    <div className="lk-panel flex h-full min-h-48 items-center rounded-xl p-8 text-body text-text-3">
       <p>{text}</p>
     </div>
   );
@@ -104,11 +104,11 @@ function EmptyAnswer({ text }: { text: string }) {
 function Line({ label, value, note, strong = false }: { label: string; value: string; note?: string | undefined; strong?: boolean }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-t border-line py-3">
-      <dt className={strong ? "font-semibold text-text-1" : "text-text-2"}>
+      <dt className={strong ? "font-medium text-text-1" : "text-text-2"}>
         {label}
         {note ? <span className="mt-0.5 block text-micro font-normal text-text-3">{note}</span> : null}
       </dt>
-      <dd className={`shrink-0 tabular ${strong ? "text-lead font-semibold text-text-1" : "font-medium text-text-1"}`} dir="ltr">
+      <dd className={`shrink-0 tabular ${strong ? "text-lead font-medium text-text-1" : "font-medium text-text-1"}`} dir="ltr">
         {value}
       </dd>
     </div>
@@ -124,9 +124,9 @@ function SellerAnswer({ result, deepLossBp, ctaHref, transferConditions }: { res
   const zone = cancel.zone === "deep_loss" ? t("result.zone.deep_loss", { line: percent(deepLossBp) }) : t(`result.zone.${cancel.zone}`);
 
   return (
-    <section className="flex flex-col gap-6 rounded-sm border border-line-strong bg-surface-1 p-5 sm:p-6" aria-labelledby="seller-answer">
+    <section className="lk-panel flex flex-col gap-7 rounded-xl p-6 sm:p-8" aria-labelledby="seller-answer">
       <header className="flex flex-col gap-2">
-        <h2 id="seller-answer" className="text-h3">
+        <h2 id="seller-answer" className="text-h2-m md:text-h2">
           {t("result.title")}
         </h2>
         <p className={`text-small font-semibold ${cancel.zone === "moderate_loss" ? "text-text-2" : "text-error"}`}>{zone}</p>
@@ -136,7 +136,7 @@ function SellerAnswer({ result, deepLossBp, ctaHref, transferConditions }: { res
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="flex flex-col text-small">
-          <h3 className="pb-2 text-body font-semibold">{t("result.cancelTitle")}</h3>
+          <h3 className="pb-2 text-body font-medium">{t("result.cancelTitle")}</h3>
           <dl className="flex flex-col">
             <Line
               label={t("result.deduction")}
@@ -149,7 +149,7 @@ function SellerAnswer({ result, deepLossBp, ctaHref, transferConditions }: { res
           </dl>
         </div>
         <div className="flex flex-col text-small">
-          <h3 className="pb-2 text-body font-semibold">{t("result.sellTitle")}</h3>
+          <h3 className="pb-2 text-body font-medium">{t("result.sellTitle")}</h3>
           <dl className="flex flex-col">
             <Line label={t("result.receive")} value={money(transfer.receive)} />
             <Line label={t("result.transferFee")} value={`− ${money(transfer.transfer_fee)}`} note={t("result.transferFeeNote")} />
@@ -162,10 +162,13 @@ function SellerAnswer({ result, deepLossBp, ctaHref, transferConditions }: { res
         </div>
       </div>
 
-      <div className="flex flex-col gap-1 border-t-[1.5px] border-text-3 pt-4">
+      <div className="flex flex-col gap-1.5 border-t border-line pt-6">
         <span className="text-small text-text-2">{t("result.difference")}</span>
-        <span className="text-h3 font-semibold text-success tabular" dir="ltr">
-          {range(result.advantage_min, result.advantage_max)} {currency}
+        <span className="flex flex-wrap items-baseline gap-x-2">
+          <span className="text-[2.25rem] leading-tight font-light text-success tabular md:text-[2.75rem]" dir="ltr">
+            {range(result.advantage_min, result.advantage_max)}
+          </span>
+          <span className="text-body text-text-2">{currency}</span>
         </span>
       </div>
 
@@ -198,7 +201,7 @@ export function BuyerCalculator() {
         <Field label={t("buyer.contract")} name="contract_price" inputMode="numeric" dir="ltr" required defaultValue={v.contract_price} error={e.contract_price} hint={t("buyer.contractHint")} autoComplete="off" />
         <Field label={t("buyer.today")} name="price_today" inputMode="numeric" dir="ltr" required defaultValue={v.price_today} error={e.price_today} hint={t("buyer.todayHint")} autoComplete="off" />
         <div className="max-w-xs">
-          <Submit pendingLabel={t("pending")}>{t("submit")}</Submit>
+          <Submit pendingLabel={t("pending")} tone="line">{t("submit")}</Submit>
         </div>
       </form>
 
@@ -213,8 +216,8 @@ function BuyerAnswer({ result }: { result: BuyerResult }) {
   const ahead = result.gain >= 0;
 
   return (
-    <section className="flex flex-col gap-5 rounded-sm border border-line-strong bg-surface-1 p-5 sm:p-6" aria-labelledby="buyer-answer">
-      <h2 id="buyer-answer" className="text-h3">
+    <section className="lk-panel flex flex-col gap-6 rounded-xl p-6 sm:p-8" aria-labelledby="buyer-answer">
+      <h2 id="buyer-answer" className="text-h2-m md:text-h2">
         {t("buyer.result.title")}
       </h2>
       <dl className="flex flex-col text-small">
@@ -222,10 +225,13 @@ function BuyerAnswer({ result }: { result: BuyerResult }) {
         <Line label={t("buyer.result.contract")} value={`− ${money(result.contract_price)}`} />
         <Line label={t("buyer.result.fee", { rate: percent(result.fee_bp) })} value={`− ${money(result.fee + result.fee_vat)}`} note={t("buyer.result.feeNote")} />
       </dl>
-      <div className="flex flex-col gap-1 border-t-[1.5px] border-text-3 pt-4">
+      <div className="flex flex-col gap-1.5 border-t border-line pt-6">
         <span className="text-small text-text-2">{t(ahead ? "buyer.result.gain" : "buyer.result.loss")}</span>
-        <span className={`text-h3 font-semibold tabular ${ahead ? "text-success" : "text-error"}`} dir="ltr">
-          {money(Math.abs(result.gain))} {currency}
+        <span className="flex flex-wrap items-baseline gap-x-2">
+          <span className={`text-[2.25rem] leading-tight font-light tabular md:text-[2.75rem] ${ahead ? "text-success" : "text-error"}`} dir="ltr">
+            {money(Math.abs(result.gain))}
+          </span>
+          <span className="text-body text-text-2">{currency}</span>
         </span>
         {ahead ? <span className="text-small text-text-2">{t("buyer.result.gainShare", { share: percent(result.gain_bp) })}</span> : null}
       </div>

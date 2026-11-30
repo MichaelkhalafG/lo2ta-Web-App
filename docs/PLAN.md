@@ -1104,6 +1104,14 @@ Questions for Michael:
 | D197 | The photo floor: each listing photo's mean brightness (0 to 100) is measured once at upload from the sanitized pixels and stored (`unit_photos.light_pct`, one nullable column, migration `2026_11_30_100000_add_photo_light`, rollback proven on scratch); a photo under 1200 × 900 (long × short side) or outside 18% to 85% is marked, never refused or hidden (`PhotoFloor`); floor plans are never marked. The marks reach the seller (step 5) and the team (unit review) as warning chips; nothing public carries them. `php artisan photos:measure-light` (with `--dry-run`) measures photos uploaded before; scratch: 135 measured | brief: photo floor at review | 1 migration, 1 class, 1 command |
 | D198 | Security review of the run's changes (security-review skill, its criteria applied by hand, no sub-agents): no finding at its bar. The measure reads only pixels already decoded and size-checked; the backfill reads only sanitized private files; the flags go to the unit's own seller and to staff only; the name isolation keeps the structured data's escaping | brief: security review on the photo pipeline | none |
 
+**Part X5 (calculator, sell, developers):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D199 | Calculator: the seller and buyer tabs as a segmented control; fields on the shared field; each answer one 20px panel with a 34px title; "Calculate" outlined, so the free exit report (or the listing link) in the answer is the screen's one gold action (the shared submit button got a `tone`); the difference at 44px weight 300 with the currency small beside it; the empty answer a quiet panel | board "Calculator", four states | 2 files |
+| D200 | Sell (signed out and in): the larger title, the three facts as panels, the six steps on hairlines, the owner-only note and the drafts as panels; gold sign-in and outlined registration, as before | board "Sell" | 1 file |
+| D201 | Developers: the partnership form as one panel with its fields in two columns from 768 px (the message and the button across the width); the page text keeps the shared text page (restyled in X6) | board "Developers" | 2 files |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)

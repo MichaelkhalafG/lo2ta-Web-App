@@ -33,38 +33,38 @@ export default async function SellPage({ params, searchParams }: PageProps<"/[lo
   const error = (await searchParams).error;
 
   return (
-    <section className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-20 md:pb-24">
+    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-20 md:pb-section">
       <Crumbs locale={locale} trail={[[t("metaTitle"), PATH]]} />
-      <div className="mx-auto flex max-w-4xl flex-col gap-10">
+      <div className="mx-auto flex max-w-4xl flex-col gap-12">
         <header className="flex flex-col gap-4">
           <span className="font-mono text-annotation text-text-3" dir="ltr">
             LK-S0
           </span>
-          <h1 className="text-h1-m md:text-h1">{t("title")}</h1>
+          <h1 className="text-display-m md:text-[4rem] md:leading-[1.3]">{t("title")}</h1>
           <p className="max-w-2xl text-lead text-text-2">{t("intro")}</p>
         </header>
 
         <div className="grid gap-4 md:grid-cols-3">
           {(["fee", "noOver", "review"] as const).map((key) => (
-            <div key={key} className="flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-5">
-              <span className="text-h3">{t(`points.${key}.title`)}</span>
+            <div key={key} className="lk-panel flex flex-col gap-2 rounded-xl p-6">
+              <span className="text-h3 font-medium">{t(`points.${key}.title`)}</span>
               <span className="text-small text-text-2">{t(`points.${key}.body`)}</span>
             </div>
           ))}
         </div>
 
-        <ol className="flex flex-col gap-3">
+        <ol className="flex flex-col">
           {[1, 2, 3, 4, 5, 6].map((n) => (
-            <li key={n} className="flex items-baseline gap-4 border-b border-line pb-3">
+            <li key={n} className="flex items-baseline gap-5 border-b border-line py-4">
               <span className="font-mono text-annotation text-text-3" dir="ltr">
                 {String(n).padStart(2, "0")}
               </span>
-              <span className="text-body">{t(`steps.${n}`)}</span>
+              <span className="text-[1.0625rem] font-medium">{t(`steps.${n}`)}</span>
             </li>
           ))}
         </ol>
 
-        <p className="rounded-sm border border-line bg-surface-1 px-4 py-3 text-small text-text-2">{text(texts, "seller.notice.owner_only")}</p>
+        <p className="lk-panel px-6 py-4 text-small text-text-2">{text(texts, "seller.notice.owner_only")}</p>
 
         {error === "throttled" ? <Notice tone="error">{t("throttled")}</Notice> : null}
         {error === "draft" ? <Notice tone="error">{t("draftFailed")}</Notice> : null}
@@ -77,7 +77,7 @@ export default async function SellPage({ params, searchParams }: PageProps<"/[lo
                 <ul className="flex flex-col gap-2">
                   {drafts.map((d) => (
                     <li key={d.id}>
-                      <Link href={`/sell/${d.id}/${Math.min(d.step_reached, 6)}`} className="flex flex-wrap items-center gap-3 rounded-sm border border-line bg-surface-1 px-4 py-3 hover:bg-surface-2">
+                      <Link href={`/sell/${d.id}/${Math.min(d.step_reached, 6)}`} className="lk-panel flex flex-wrap items-center gap-3 px-5 py-4 hover:bg-surface-2">
                         <span className="text-body">{[d.sub_type, d.compound].filter(Boolean).join(" · ") || t("untitled")}</span>
                         <span className="font-mono text-annotation text-text-3" dir="ltr">
                           {String(Math.min(d.step_reached, 6)).padStart(2, "0")} / 06

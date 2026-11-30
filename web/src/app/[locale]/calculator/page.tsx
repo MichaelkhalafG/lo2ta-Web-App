@@ -36,18 +36,18 @@ export default async function CalculatorPage({ params, searchParams }: PageProps
   ] as const;
 
   return (
-    <article className="flex flex-col gap-12 px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-20 md:pb-24">
+    <article className="flex flex-col gap-12 px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-20 md:pb-section">
       <Crumbs locale={locale} trail={[[text(texts, "calculator.title"), PATH]]} />
       <header className="flex max-w-3xl flex-col gap-5">
         <span className="font-mono text-annotation text-text-3" dir="ltr">
           LK-T1
         </span>
-        <h1 className="text-h1-m md:text-h1">{text(texts, "calculator.title")}</h1>
+        <h1 className="text-display-m md:text-[4rem] md:leading-[1.3]">{text(texts, "calculator.title")}</h1>
         <p className="text-lead text-text-2">{text(texts, tab === "buyer" ? "calculator.buyer_intro" : "calculator.intro")}</p>
       </header>
 
       <div className="flex flex-col gap-8">
-        <nav aria-label={t("tabs.label")} className="flex border-b border-line">
+        <nav aria-label={t("tabs.label")} className="lk-tabs self-start">
           {tabs.map((item) => {
             const current = item.key === tab;
 
@@ -56,7 +56,7 @@ export default async function CalculatorPage({ params, searchParams }: PageProps
                 key={item.key}
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`-mb-px inline-flex min-h-11 items-center border-b-2 px-4 text-body transition-colors duration-150 ${current ? "border-gold font-semibold text-text-1" : "border-transparent text-text-2 hover:text-text-1"}`}
+                className="lk-tab px-5 text-body"
               >
                 {item.label}
               </Link>

@@ -23,9 +23,9 @@ export default async function DevelopersPage({ params }: PageProps<"/[locale]/de
   return (
     <>
       <TextPage path={PATH} group="developers" locale={locale} label="LK-P3" sections={[{ body: "developers.body" }]} />
-      <section className="px-gutter-mobile pb-20 md:px-gutter md:pb-24">
-        <div className="mx-auto flex max-w-3xl flex-col gap-6">
-          <h2 className="text-h3">{t("partnershipTitle")}</h2>
+      <section className="px-gutter-mobile pb-section-m md:px-gutter md:pb-section">
+        <div className="lk-panel mx-auto flex max-w-4xl flex-col gap-8 rounded-xl p-6 md:p-10">
+          <h2 className="text-h2-m md:text-h2">{t("partnershipTitle")}</h2>
           <PartnershipForm max={max} />
         </div>
       </section>

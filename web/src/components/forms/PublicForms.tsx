@@ -83,18 +83,21 @@ export function PartnershipForm({ max }: { max: number }) {
   }
 
   return (
-    <form ref={formRef} action={action} className="flex max-w-xl flex-col gap-5" noValidate>
+    // Two columns from md on (REV 5 board "Developers"); the message and the button take the full width.
+    <form ref={formRef} action={action} className="grid gap-5 md:grid-cols-2 md:gap-x-6" noValidate>
       <input type="hidden" name="locale" value={locale} />
       <Honeypot label="website" />
-      {state.message && Object.keys(e).length === 0 ? <Notice tone="error">{state.message}</Notice> : null}
+      {state.message && Object.keys(e).length === 0 ? <div className="md:col-span-2"><Notice tone="error">{state.message}</Notice></div> : null}
       <Field label={t("company")} name="company" required defaultValue={v.company} error={e.company} autoComplete="organization" />
       <Field label={t("contactName")} name="contact_name" required defaultValue={v.contact_name} error={e.contact_name} autoComplete="name" />
       <Field label={t("jobTitleOptional")} name="job_title" defaultValue={v.job_title} error={e.job_title} autoComplete="organization-title" />
       <Field label={t("email")} name="email" type="email" dir="ltr" required defaultValue={v.email} error={e.email} autoComplete="email" />
       <Field label={t("phone")} name="phone" type="tel" dir="ltr" required defaultValue={v.phone} error={e.phone} autoComplete="tel" />
       <Field label={t("projectsOptional")} name="projects_count" inputMode="numeric" dir="ltr" defaultValue={v.projects_count} error={e.projects_count} />
-      <MessageField label={t("message")} name="message" defaultValue={v.message} error={e.message} max={max} />
-      <div className="max-w-xs">
+      <div className="md:col-span-2">
+        <MessageField label={t("message")} name="message" defaultValue={v.message} error={e.message} max={max} />
+      </div>
+      <div className="max-w-xs md:col-span-2 md:justify-self-end">
         <Submit pendingLabel={t("sending")}>{t("send")}</Submit>
       </div>
     </form>
