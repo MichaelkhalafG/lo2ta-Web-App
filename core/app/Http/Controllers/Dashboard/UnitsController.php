@@ -25,6 +25,7 @@ use App\Support\Review\ReviewActions;
 use App\Support\Review\UnitHistory;
 use App\Support\Seller\StepRules;
 use App\Support\Table\TableQuery;
+use App\Support\Uploads\PhotoFloor;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -169,6 +170,8 @@ class UnitsController extends Controller
             'hidden_reason' => $p->hidden_reason,
             'is_project_image' => $p->is_project_image,
             'is_public' => is_string($p->public_path),
+            // The photo floor (PLAN 2.11): marks for the review, never a reason to refuse or hide by themselves.
+            'floor' => PhotoFloor::flags($p),
         ])->values()->all();
 
         $duplicates = DuplicateAttempt::query()->where(fn ($q) => $q->where('unit_id', $unit->id)->orWhere('matched_unit_id', $unit->id))

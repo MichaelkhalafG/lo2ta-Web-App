@@ -10,13 +10,12 @@ import { money } from "@/lib/listing";
 /** A circled section mark: the part's letter over the number of parts, tied to the heading by a short rule. */
 export function SectionHead({ letter, total, title }: { letter: string; total: number; title: string }) {
   return (
-    <header className="flex items-center gap-3">
+    <header className="flex items-center gap-4">
       <span aria-hidden="true" className="grid size-12 shrink-0 grid-rows-2 rounded-full border border-line-strong font-mono text-annotation text-text-2" dir="ltr">
         <span className="grid place-items-end justify-center border-b border-line-strong pb-0.5">{letter}</span>
         <span className="grid place-items-start justify-center pt-0.5 text-text-3">{String(total).padStart(2, "0")}</span>
       </span>
-      <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
-      <h2 className="text-h3">{title}</h2>
+      <h2 className="text-h2-m md:text-h2">{title}</h2>
     </header>
   );
 }
@@ -120,10 +119,10 @@ export function NorthArrow({ facade, label }: { facade: string[]; label: string 
 /** One row of the money panel: label at the start, value at the end, an optional note under them. */
 export function MoneyRow({ label, value, note, emphasis = false }: { label: string; value: ReactNode; note?: ReactNode; emphasis?: boolean }) {
   return (
-    <div className="flex flex-col gap-1 border-t border-line px-5 py-4">
+    <div className="flex flex-col gap-1.5 border-t border-line px-6 py-5">
       <div className="flex items-baseline justify-between gap-4">
         <span className="text-small text-text-2">{label}</span>
-        <span className={`${emphasis ? "text-h3" : "text-lead font-semibold"} tabular`} dir="ltr">
+        <span className={`${emphasis ? "text-[1.3125rem]" : "text-[1.1875rem]"} font-medium tabular`} dir="ltr">
           {value}
         </span>
       </div>

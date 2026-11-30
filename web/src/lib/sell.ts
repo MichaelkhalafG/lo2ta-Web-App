@@ -38,7 +38,17 @@ export type ExitReport = {
 };
 
 export type SellerDocument = { id: string; type: string; status: string; name: string; mime: string; bytes: number; uploaded_at: string | null; note: string | null };
-export type SellerPhoto = { id: string; kind: "photo" | "floor_plan"; is_cover: boolean; is_project_image: boolean; is_hidden: boolean; width: number; height: number };
+export type SellerPhoto = {
+  id: string;
+  kind: "photo" | "floor_plan";
+  is_cover: boolean;
+  is_project_image: boolean;
+  is_hidden: boolean;
+  width: number;
+  height: number;
+  /** The photo floor (PLAN 2.11): below 1200 x 900, or too dark or too bright. A mark only; the photo is kept. */
+  floor?: ("resolution" | "light")[];
+};
 
 export type Step1 = {
   developer: string | null;

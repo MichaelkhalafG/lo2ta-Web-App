@@ -1,3 +1,6 @@
+import { VerifiedBadge } from "@/components/listing/UnitCard";
+import { DrawnPlate } from "@/components/DrawnPlate";
+import { Arrow } from "@/components/Arrow";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -85,10 +88,10 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
   const published = unit.state === "published";
 
   return (
-    <article className="px-gutter-mobile pt-8 pb-20 md:px-gutter md:pt-12 md:pb-24">
+    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-14 md:pb-section">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(unit, locale) }} />
       <Crumbs locale={locale} trail={[[t("opportunities"), "/opportunities"], ...(unit.compound ? [[unit.compound.name, `/compounds/${unit.compound.slug}`] as [string, string]] : []), [unit.title, path]]} />
-      <div className="mx-auto flex max-w-7xl flex-col gap-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10">
         <nav aria-label={t("breadcrumb")} className="flex flex-wrap items-center gap-x-2 text-small text-text-3">
           <Link href="/opportunities" className="inline-flex min-h-control-md items-center hover:text-text-1">
             {t("opportunities")}
@@ -103,8 +106,8 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
           ) : null}
         </nav>
 
-        <header className="flex flex-wrap items-start justify-between gap-6">
-          <div className="flex flex-col gap-3">
+        <header className="flex flex-wrap items-end justify-between gap-6 md:mt-4">
+          <div className="flex flex-col gap-5">
             <h1 className="text-h1-m md:text-h1">{unit.title}</h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {unit.deal_tag ? <span className="lk-tag">{t("deal")}</span> : null}
@@ -119,20 +122,24 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
           <div className="flex flex-wrap items-center gap-5">
             {unit.is_verified ? <VerifiedStamp label={t("verified")} className="hidden sm:grid" /> : null}
             {/* The title block of the sheet: sheet number and area, as on a drawing. */}
-            <dl className="grid grid-cols-[auto_auto] border border-line-strong text-small">
-              <dt className="border-e border-b border-line-strong px-3 py-2 text-text-3">{t("code")}</dt>
-              <dd className="border-b border-line-strong px-3 py-2 font-mono font-medium" dir="ltr">
+            <dl className="grid grid-cols-[auto_auto] rounded-xs border border-frame text-small">
+              <dt className="border-e border-b border-line px-3.5 py-2.5 text-text-3">{t("code")}</dt>
+              <dd className="border-b border-line px-3.5 py-2.5 font-mono font-medium" dir="ltr">
                 {unit.code}
               </dd>
-              <dt className="border-e border-line-strong px-3 py-2 text-text-3">{t("place")}</dt>
-              <dd className="px-3 py-2">{unit.location?.area?.name ?? "—"}</dd>
+              <dt className="border-e border-line px-3.5 py-2.5 text-text-3">{t("place")}</dt>
+              <dd className="px-3.5 py-2.5 font-medium">{unit.location?.area?.name ?? "—"}</dd>
             </dl>
-            {unit.is_verified ? <span className="inline-flex items-center gap-1.5 text-small font-semibold text-verified sm:hidden">✓ {t("verified")}</span> : null}
+            {unit.is_verified ? (
+              <span className="sm:hidden">
+                <VerifiedBadge label={t("verified")} />
+              </span>
+            ) : null}
           </div>
         </header>
 
         {/* Phones read photos, then the money, then the sheet; wide screens keep the money beside the sheet. */}
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
           {photos.length > 0 || plan ? (
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <UnitGallery
@@ -158,14 +165,19 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
                 }}
               />
             </div>
-          ) : null}
+          ) : (
+            // No public photo: the drawn plate stands for the gallery (REV 5 photo rule).
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+              <DrawnPlate code={unit.code} label={t("photos")} className="rounded-md" />
+            </div>
+          )}
 
           <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-            <div className="flex flex-col rounded-sm border border-line-strong bg-surface-1">
-              <div className="flex flex-col gap-1 px-5 pt-5 pb-4">
+            <div className="lk-panel flex flex-col rounded-xl px-2">
+              <div className="flex flex-col gap-2 px-6 pt-7 pb-5">
                 <span className="text-small text-text-2">{t("contractPrice")}</span>
                 <span className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-[2rem] leading-tight font-semibold text-gold tabular sm:text-price" dir="ltr">
+                  <span className="text-price-m text-gold tabular sm:text-price" dir="ltr">
                     {money(m.total_price)}
                   </span>
                   <span className="text-body text-text-2">{t("currency")}</span>
@@ -199,7 +211,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
                 }
               />
               <MoneyRow label={t("fee")} value={money(m.buyer_fee.amount)} note={<span className="text-micro text-text-3">{t("feeWhen")}</span>} />
-              <div id="request" className="scroll-mt-24 border-t border-line p-5">
+              <div id="request" className="scroll-mt-24 border-t border-line px-6 pt-6 pb-7">
                 {published ? (
                   <RequestPanel
                     key={startOpen ? "open" : "closed"}
@@ -222,10 +234,10 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
             ) : null}
           </aside>
 
-          <div className="flex min-w-0 flex-col gap-14 lg:col-start-1 lg:row-start-2">
-            <section className="flex flex-col gap-6">
+          <div className="flex min-w-0 flex-col gap-24 lg:col-start-1 lg:row-start-2">
+            <section className="flex flex-col gap-8">
               <SectionHead letter="A" total={PARTS} title={t("specs")} />
-              <dl className="grid grid-cols-2 border-t border-line md:grid-cols-4">
+              <dl className="grid grid-cols-2 gap-x-6 md:grid-cols-4">
                 <Spec label={t("size")} value={unit.size_m2 ? `${Number(unit.size_m2)} m²` : null} ltr />
                 <Spec label={t("rooms")} value={unit.bedrooms !== null ? t("roomsValue", { bedrooms: unit.bedrooms, bathrooms: unit.bathrooms ?? 0 }) : null} />
                 <Spec label={t("floor")} value={unit.floor ? (/^\d+$/.test(unit.floor) ? unit.floor : t(`floors.${unit.floor}`)) : null} />
@@ -240,7 +252,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
               {unit.features.length > 0 ? (
                 <ul className="flex flex-wrap gap-2">
                   {unit.features.map((f) => (
-                    <li key={f.code} className="rounded-sm border border-line px-3 py-1 text-small text-text-2">
+                    <li key={f.code} className="lk-chip text-small text-text-2">
                       {f.name}
                     </li>
                   ))}
@@ -248,9 +260,10 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
               ) : null}
             </section>
 
-            <section className="flex flex-col gap-6">
+            <section className="flex flex-col gap-8">
               <SectionHead letter="B" total={PARTS} title={t("plan")} />
               {m.total_price !== null && m.paid_amount !== null ? (
+                <div className="lk-panel px-6 py-8 md:px-9">
                 <PlanLine
                   paid={m.paid_amount}
                   remaining={m.remaining_amount ?? Math.max(0, m.total_price - m.paid_amount)}
@@ -260,13 +273,14 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
                   totalLabel={t("contractPrice")}
                   currency={t("currency")}
                 />
+                </div>
               ) : null}
               {unit.schedule.length > 0 ? (
                 <div className="flex flex-col gap-2">
                   <ScheduleTable rows={unit.schedule.slice(0, 4)} t={t} head />
                   {unit.schedule.length > 4 ? (
                     <details className="text-small">
-                      <summary className="flex min-h-control-md cursor-pointer items-center text-text-2 hover:text-text-1">
+                      <summary className="flex min-h-control-md cursor-pointer items-center font-medium text-text-1 hover:opacity-82">
                         {t("moreInstallments", { count: unit.schedule.length - 4, last: unit.schedule[unit.schedule.length - 1]!.date })}
                       </summary>
                       <ScheduleTable rows={unit.schedule.slice(4)} t={t} />
@@ -283,14 +297,14 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
               </dl>
             </section>
 
-            <section className="flex flex-col gap-6">
+            <section className="flex flex-col gap-8">
               <SectionHead letter="C" total={PARTS} title={t("location")} />
-              <div className="grid gap-6 border-t border-line pt-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                 <dl className="flex flex-col">
                   <Row label={t("place")}>{[place, unit.location?.governorate?.name].filter(Boolean).join("، ") || "—"}</Row>
                   <Row label={t("compound")}>
                     {unit.compound ? (
-                      <Link href={`/compounds/${unit.compound.slug}`} className="inline-flex min-h-control-md items-center text-text-1 underline underline-offset-4">
+                      <Link href={`/compounds/${unit.compound.slug}`} className="lk-link">
                         {unit.compound.name}
                       </Link>
                     ) : (
@@ -299,7 +313,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
                   </Row>
                   <Row label={t("developer")}>{unit.developer?.name ?? "—"}</Row>
                 </dl>
-                <div className="flex justify-center sm:border-s sm:border-line sm:ps-8">
+                <div className="lk-panel flex justify-center px-8 py-6">
                   <NorthArrow facade={unit.facade ?? []} label={sides ? t("facadeLabel", { sides }) : t("noFacade")} />
                 </div>
               </div>
@@ -307,9 +321,9 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
             </section>
 
             {unit.description ? (
-              <section className="flex flex-col gap-3">
-                <h2 className="text-h3">{t("description")}</h2>
-                <p className="text-body whitespace-pre-line text-text-2">{unit.description}</p>
+              <section className="flex flex-col gap-5">
+                <h2 className="text-h2-m md:text-h2">{t("description")}</h2>
+                <p className="max-w-[46rem] text-lead whitespace-pre-line text-text-2">{unit.description}</p>
               </section>
             ) : null}
 
@@ -319,11 +333,11 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
 
       {/* Phones: what the buyer pays the owner and the request, always in reach (board 06.4). */}
       {published ? (
-        <div data-sticky-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-bg-1/95 px-gutter-mobile py-3 backdrop-blur lg:hidden">
+        <div data-sticky-bar className="fixed inset-x-0 bottom-0 z-30 bg-surface-1/95 px-gutter-mobile pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-ambient backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
             <div className="flex min-w-0 flex-col">
               <span className="text-micro text-text-3">{t("payNow")}</span>
-              <span className="truncate text-lead font-semibold tabular">
+              <span className="truncate text-lead font-medium tabular">
                 <span dir="ltr">{money(m.paid_amount)}</span> <span className="text-small font-normal text-text-2">{t("currency")}</span>
               </span>
               {m.accepts_less && m.lowest_accepted_amount ? <span className="text-micro text-success">{t("ownerFromShort", { amount: money(m.lowest_accepted_amount) })}</span> : null}
@@ -333,9 +347,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
               className="lk-btn lk-btn-gold lk-btn-sm shrink-0"
             >
               {tr("open")}
-              <span aria-hidden="true" className="rtl:rotate-180">
-                →
-              </span>
+              <Arrow />
             </Link>
           </div>
         </div>
@@ -350,9 +362,9 @@ function Spec({ label, value, ltr = false, plain = false }: { label: string; val
   }
 
   return (
-    <div className={`flex flex-col gap-1 ${plain ? "" : "border-b border-line py-4 pe-4"}`}>
+    <div className={`flex flex-col gap-1.5 ${plain ? "" : "py-3"}`}>
       <dt className="text-small text-text-3">{label}</dt>
-      <dd className="text-body font-medium text-text-1 tabular">
+      <dd className="text-[1.0625rem] font-medium text-text-1 tabular">
         <span dir={ltr ? "ltr" : undefined}>{value}</span>
       </dd>
     </div>
@@ -361,7 +373,7 @@ function Spec({ label, value, ltr = false, plain = false }: { label: string; val
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-control-md items-center justify-between gap-6 border-b border-line py-1">
+    <div className="flex min-h-14 items-center justify-between gap-6 border-b border-line py-1">
       <dt className="text-small text-text-3">{label}</dt>
       <dd className="text-end text-body text-text-1">{children}</dd>
     </div>
@@ -373,28 +385,29 @@ function ScheduleTable({ rows, t, head = false }: { rows: UnitDetail["schedule"]
     <table className="w-full text-small">
       {head ? (
         <thead>
-          <tr className="border-b border-line text-text-3">
-            <th className="py-2 text-start font-normal">#</th>
-            <th className="py-2 text-start font-normal">{t("due")}</th>
-            <th className="py-2 text-start font-normal">{t("amount")}</th>
-            <th className="py-2 text-end font-normal">{t("status")}</th>
+          <tr className="text-annotation font-normal text-text-3">
+            <th className="px-4 py-3 text-start font-normal">#</th>
+            <th className="px-4 py-3 text-start font-normal">{t("due")}</th>
+            <th className="px-4 py-3 text-start font-normal">{t("amount")}</th>
+            <th className="px-4 py-3 text-end font-normal">{t("status")}</th>
           </tr>
         </thead>
       ) : null}
       <tbody>
         {rows.map((row) => (
-          <tr key={row.n} className="border-b border-line/60">
-            {/* Cells keep the table direction; only the values run left to right. */}
-            <td className="w-12 py-2 font-mono text-annotation text-text-3 tabular">
+          <tr key={row.n} className={row.n === 1 ? "bg-surface-2 [&>td:first-child]:rounded-s-sm [&>td:last-child]:rounded-e-sm" : "border-t border-line first:border-t-0"}>
+            {/* Cells keep the table direction; only the values run left to right. The next installment is the
+                highlighted row: a tonal fill, not bold between rules (shared components board). */}
+            <td className="h-14 w-14 px-4 font-mono text-annotation text-text-3 tabular">
               <span dir="ltr">{String(row.n).padStart(2, "0")}</span>
             </td>
-            <td className="py-2 font-mono text-annotation tabular">
+            <td className="px-4 font-mono text-[0.8125rem] tabular">
               <span dir="ltr">{row.date}</span>
             </td>
-            <td className="py-2 font-medium tabular">
+            <td className="px-4 text-body font-medium tabular">
               <span dir="ltr">{money(row.amount)}</span>
             </td>
-            <td className={`py-2 text-end ${row.n === 1 ? "text-text-1" : "text-text-3"}`}>{row.n === 1 ? t("statusNext") : t("statusLater")}</td>
+            <td className={`px-4 text-end ${row.n === 1 ? "font-medium text-text-1" : "text-text-3"}`}>{row.n === 1 ? t("statusNext") : t("statusLater")}</td>
           </tr>
         ))}
       </tbody>

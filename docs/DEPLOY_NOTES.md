@@ -238,3 +238,8 @@ Checklist, filled in the deploy log before anything goes live:
   It must sign in. If it is refused as "too many attempts", core sees the proxy, not the visitor: STOP as above.
   The account-wide lock (20 failures an hour, settings) counts by e-mail and is not affected by the address.
 - [ ] Record the answers (proxy yes or no, header, hop count) in this file under this heading.
+
+**Redesign of 2026-11-30 (public site, PLAN 2.11):** one migration, `2026_11_30_100000_add_photo_light` (adds the
+nullable `unit_photos.light_pct`), then `php artisan photos:measure-light --dry-run` and `php artisan
+photos:measure-light` (measures photos uploaded before; nothing to do on a first deploy with no units; safe to run
+again). No new route, setting or environment value. Both apps need a fresh build (new tokens and components).

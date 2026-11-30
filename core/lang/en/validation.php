@@ -34,6 +34,15 @@ return [
         'phone' => [
             'phone' => 'Enter a valid Egyptian mobile number (for example 01012345678).',
         ],
+        // Approved by Michael with the redesign boards (2026-11-29): the request form's fee consent and the message
+        // of the contact and partnership forms.
+        'fee_consent' => [
+            'required' => 'You need to agree to the fee',
+            'accepted' => 'You need to agree to the fee',
+        ],
+        'message' => [
+            'required' => 'Message is required.',
+        ],
     ],
 
     'attributes' => [

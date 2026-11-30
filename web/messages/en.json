@@ -472,7 +472,9 @@
       "floorPlan": "Floor plan (optional)",
       "addPlan": "Add the floor plan",
       "description": "Short description",
-      "descriptionHint": "{min} to {max} characters. Phone numbers, e-mails and links are not allowed."
+      "descriptionHint": "{min} to {max} characters. Phone numbers, e-mails and links are not allowed.",
+      "floorResolution": "Low resolution",
+      "floorLight": "Poor lighting"
     },
     "step6": {
       "title": "Review everything, then send it",

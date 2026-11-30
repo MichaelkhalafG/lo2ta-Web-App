@@ -54,6 +54,7 @@ interface PhotoRow {
     hidden_reason: string | null;
     is_project_image: boolean;
     is_public: boolean;
+    floor: ('resolution' | 'light')[];
 }
 
 interface Place {
@@ -728,6 +729,11 @@ function PhotosCard({ unit, photos }: Props) {
                             ) : null}
                             {p.is_project_image ? <Badge variant="outline">{t('units.photos.project')}</Badge> : null}
                             {p.is_public ? <Badge variant="success">{t('units.photos.public')}</Badge> : null}
+                            {p.floor.map((f) => (
+                                <Badge key={f} variant="warning">
+                                    {t(f === 'resolution' ? 'units.photos.floor_resolution' : 'units.photos.floor_light')}
+                                </Badge>
+                            ))}
                         </div>
                         {p.hidden_reason ? <p className="text-xs text-muted-foreground">“{p.hidden_reason}”</p> : null}
                         <div className="flex flex-wrap gap-1">

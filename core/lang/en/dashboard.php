@@ -384,6 +384,9 @@ return [
             'hide_consequence' => 'It leaves the site at once. Use it for a photo that shows a building number, a sign or a document.',
             'project' => 'Project image label',
             'floor_plan' => 'Floor plan',
+            // The photo floor (PLAN 2.11): the chips of the redesign boards.
+            'floor_resolution' => 'Low resolution',
+            'floor_light' => 'Poor lighting',
             'public' => 'On the site',
         ],
         'duplicates' => [

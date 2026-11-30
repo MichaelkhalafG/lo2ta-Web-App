@@ -30,16 +30,18 @@ final class ImageSanitizer
     public function __construct(private readonly Settings $settings) {}
 
     /**
-     * A listing photo or floor plan: re-encoded as WebP, at most 2000 px on the long side.
+     * A listing photo or floor plan: re-encoded as WebP, at most 2000 px on the long side, with its mean brightness
+     * measured from the decoded pixels (the photo floor, PhotoFloor).
      *
-     * @return array{bytes: string, width: int, height: int, mime: string, ext: string}
+     * @return array{bytes: string, width: int, height: int, mime: string, ext: string, light: int}
      */
     public function photo(string $path, string $mime): array
     {
         $image = $this->load($path, $mime, $this->settings->int('photo_min_px'));
         $image = self::fit($image, self::PHOTO_MAX_SIDE);
+        $light = PhotoFloor::light($image);
 
-        return self::encode($image, FileSniffer::WEBP);
+        return [...self::encode($image, FileSniffer::WEBP), 'light' => $light];
     }
 
     /**

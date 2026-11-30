@@ -17,6 +17,7 @@ use App\Support\Calculator\ExitCalculator;
 use App\Support\Review\FieldDisplay;
 use App\Support\Review\OpenDeals;
 use App\Support\Seller\StepRules;
+use App\Support\Uploads\PhotoFloor;
 use BackedEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -102,6 +103,8 @@ class SellerUnitResource extends JsonResource
                 'is_hidden' => $p->is_hidden,
                 'width' => $p->width,
                 'height' => $p->height,
+                // The photo floor (PLAN 2.11): marks for the seller, never a reason to refuse or hide the photo.
+                'floor' => PhotoFloor::flags($p),
             ])->values()->all()),
             'readiness' => $readiness,
             // Non-blocking notes from the stored data (step 3: installments that do not add up).

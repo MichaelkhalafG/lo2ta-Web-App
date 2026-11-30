@@ -384,6 +384,9 @@ return [
             'hide_consequence' => 'تختفي من الموقع فورًا. استخدمه لصورة يظهر فيها رقم مبنى أو لافتة أو مستند.',
             'project' => 'علامة صورة من المشروع',
             'floor_plan' => 'المسقط',
+            // The photo floor (PLAN 2.11): the chips of the redesign boards.
+            'floor_resolution' => 'دقّة ضعيفة',
+            'floor_light' => 'إضاءة ضعيفة',
             'public' => 'على الموقع',
         ],
         'duplicates' => [

@@ -129,6 +129,7 @@ final class UploadService
                     'sort' => $sort,
                     'width' => $out['width'],
                     'height' => $out['height'],
+                    'light_pct' => $out['light'],
                     'bytes' => strlen($out['bytes']),
                 ]);
                 $replaces?->delete();

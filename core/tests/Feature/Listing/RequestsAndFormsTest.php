@@ -131,3 +131,17 @@ it('takes a partnership request with a landline, and limits the forms per IP', f
     $send()->assertCreated();
     $send()->assertStatus(429);
 });
+
+it('words a missing fee consent and an empty message as approved with the redesign (2026-11-29), in both languages', function () {
+    $unit = Unit::factory()->published()->create(['total_price' => 5_000_000]);
+
+    ask($unit, $this->h, ['fee_consent' => false])->assertStatus(422)
+        ->assertJsonValidationErrors(['fee_consent' => 'لازم توافق على العمولة']);
+    $this->postJson('/api/v1/me/requests?locale=en', ['code' => $unit->code, 'readiness' => 'now', 'fee_amount' => 50_000], $this->h)
+        ->assertStatus(422)->assertJsonValidationErrors(['fee_consent' => 'You need to agree to the fee']);
+
+    $this->postJson('/api/v1/contact', ['name' => 'منى', 'email' => 'mona@example.test', 'message' => ''], apiHeaders())
+        ->assertStatus(422)->assertJsonValidationErrors(['message' => 'الرسالة مطلوبة.']);
+    $this->postJson('/api/v1/contact?locale=en', ['name' => 'Mona', 'email' => 'mona@example.test'], apiHeaders())
+        ->assertStatus(422)->assertJsonValidationErrors(['message' => 'Message is required.']);
+});

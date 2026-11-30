@@ -69,7 +69,7 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
           e.preventDefault();
           show(i);
         }}
-        className={`group relative block overflow-hidden rounded-sm ${p.kind === "floor_plan" ? "border border-line bg-bg-1" : "bg-surface-1"} ${className}`}
+        className={`group relative block overflow-hidden rounded-md ${p.kind === "floor_plan" ? "bg-bg-1" : "bg-surface-1"} ${className}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size WebP from core */}
         <img
@@ -180,7 +180,7 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
             <span className="font-mono text-annotation text-text-2" dir="ltr">
               {count(open)}
             </span>
-            <button type="button" onClick={() => dialog.current?.close()} aria-label={words.close} className="grid size-12 place-items-center rounded-sm border border-line-strong hover:bg-surface-2">
+            <button type="button" onClick={() => dialog.current?.close()} aria-label={words.close} className="lk-btn lk-btn-line size-12 min-h-12 p-0">
               <span aria-hidden="true">✕</span>
             </button>
           </div>
@@ -190,13 +190,13 @@ export function UnitGallery({ photos, plan, title, dir, words, save }: { photos:
           ) : null}
           {items.length > 1 ? (
             <div className="flex items-center justify-center gap-4">
-              <button type="button" onClick={() => setOpen((i) => step(i, -1, items.length))} aria-label={words.previous} className="grid size-12 place-items-center rounded-sm border border-line-strong hover:bg-surface-2">
+              <button type="button" onClick={() => setOpen((i) => step(i, -1, items.length))} aria-label={words.previous} className="lk-btn lk-btn-line size-12 min-h-12 p-0">
                 <span aria-hidden="true" className="rtl:rotate-180">
                   ←
                 </span>
               </button>
               <span className="min-w-40 text-center text-small text-text-2">{items[open]?.kind === "floor_plan" ? words.floorPlan : items[open]?.is_project_image ? words.projectImage : words.ownerPhoto}</span>
-              <button type="button" onClick={() => setOpen((i) => step(i, 1, items.length))} aria-label={words.next} className="grid size-12 place-items-center rounded-sm border border-line-strong hover:bg-surface-2">
+              <button type="button" onClick={() => setOpen((i) => step(i, 1, items.length))} aria-label={words.next} className="lk-btn lk-btn-line size-12 min-h-12 p-0">
                 <span aria-hidden="true" className="rtl:rotate-180">
                   →
                 </span>

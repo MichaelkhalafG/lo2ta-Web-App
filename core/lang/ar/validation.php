@@ -34,6 +34,15 @@ return [
         'phone' => [
             'phone' => 'اكتب رقم موبايل مصري صحيح (مثلًا 01012345678).',
         ],
+        // Approved by Michael with the redesign boards (2026-11-29): the request form's fee consent and the message
+        // of the contact and partnership forms.
+        'fee_consent' => [
+            'required' => 'لازم توافق على العمولة',
+            'accepted' => 'لازم توافق على العمولة',
+        ],
+        'message' => [
+            'required' => 'الرسالة مطلوبة.',
+        ],
     ],
 
     'attributes' => [

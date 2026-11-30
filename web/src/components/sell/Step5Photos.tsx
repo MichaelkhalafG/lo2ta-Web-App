@@ -132,6 +132,11 @@ export function PhotoManager({
               <div className="flex flex-wrap items-center gap-2 text-micro">
                 {p.is_cover ? <span className="text-gold">{t("cover")}</span> : null}
                 {p.is_hidden ? <span className="text-warning">{t("hidden")}</span> : null}
+                {(p.floor ?? []).map((f) => (
+                  <span key={f} className="lk-chip lk-chip-warning">
+                    {t(f === "resolution" ? "floorResolution" : "floorLight")}
+                  </span>
+                ))}
                 <label className="flex min-h-11 items-center gap-1 text-text-2 md:min-h-6">
                   <input
                     type="checkbox"

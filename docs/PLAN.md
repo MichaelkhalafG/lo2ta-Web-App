@@ -1088,6 +1088,22 @@ Questions for Michael (each taken because it is safe and reversible):
 | D193 | Compounds index: the 76px title, section heads at 34px, each compound a panel (20px) with its name, developer and place, a hairline and the count with an arrow. Compound page: the title at 64px, developer and place under it, the two-column cards | boards "Compounds" | markup |
 | D194 | The drawn plate frames the unit code in a small box (1px frame at 55%, 4px corners) with the corner ticks set in from the edges | board grid | 1 component |
 
+**Part X4 (unit page and photo safeguards):**
+
+Questions for Michael:
+
+| # | Question | Options (recommended first) | Taken, and why |
+|---|---|---|---|
+| Q33 | The approved photo-review strip copy: the export carries only its two chips ("دقّة ضعيفة", "إضاءة ضعيفة"), not the strip's sentence, and no English | A. Build the chips now (English "Low resolution", "Poor lighting", ours) and add the sentence when Michael sends it (one text). B. Wait for the copy before showing anything | **A.** The marks help the seller now; nothing invented beyond two English chip words, listed here for review |
+| Q34 | "The 4:3 crop and grade on upload" | A. Keep 4:3 as a display rule (cards, list thumbnails and gallery tiles crop to 4:3 on screen; the viewer shows the whole photo) and do not grade; add a stored crop or grade later from the photo safeguards board. B. Crop the public copies to 4:3 at publishing. C. Also grade them | **A.** A stored 4:3 crop cuts a portrait phone photo to about half of its height in the viewer, and a grade changes how the owner's photo looks; both change what buyers see, and the board that specifies them was not in the export. Reversing: both would sit in `PhotoPublisher` |
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D195 | Unit page on the board: the code block with a 55% frame, the verified badge on phones, the deal panel as a 20px surface with the price at 52/40px and hairline money rows, the payment plan inside a panel, the schedule's next installment as a tonal row (not bold between rules), section titles at 34px after their marks, the location rows beside a north-arrow panel, feature chips, the description at lead size, the phone bar as a raised surface with the ambient shadow; a unit with no public photo shows the drawn plate in place of the gallery; the gallery's tiles have 14px corners | board "Unit" and its states | markup |
+| D196 | The approved words: "لازم توافق على العمولة" / "You need to agree to the fee" (the request form's fee consent, required or not accepted) and "الرسالة مطلوبة." / "Message is required." (contact and partnership forms) as field messages in core's validation language files, where the forms' errors come from; a test pins both in both languages | brief: the approved words | 2 lang files |
+| D197 | The photo floor: each listing photo's mean brightness (0 to 100) is measured once at upload from the sanitized pixels and stored (`unit_photos.light_pct`, one nullable column, migration `2026_11_30_100000_add_photo_light`, rollback proven on scratch); a photo under 1200 × 900 (long × short side) or outside 18% to 85% is marked, never refused or hidden (`PhotoFloor`); floor plans are never marked. The marks reach the seller (step 5) and the team (unit review) as warning chips; nothing public carries them. `php artisan photos:measure-light` (with `--dry-run`) measures photos uploaded before; scratch: 135 measured | brief: photo floor at review | 1 migration, 1 class, 1 command |
+| D198 | Security review of the run's changes (security-review skill, its criteria applied by hand, no sub-agents): no finding at its bar. The measure reads only pixels already decoded and size-checked; the backfill reads only sanitized private files; the flags go to the unit's own seller and to staff only; the name isolation keeps the structured data's escaping | brief: security review on the photo pipeline | none |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
