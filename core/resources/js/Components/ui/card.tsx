@@ -3,11 +3,11 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-    return <div className={cn('rounded-xl border bg-card text-card-foreground shadow-sm', className)} {...props} />;
+    return <div className={cn('rounded-lg bg-card text-card-foreground', className)} {...props} />;
 }
 
 function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-    return <div className={cn('flex flex-col gap-1 border-b px-5 py-4', className)} {...props} />;
+    return <div className={cn('flex flex-col gap-1 border-b border-border/70 px-5 py-4', className)} {...props} />;
 }
 
 function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
@@ -23,7 +23,7 @@ function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 }
 
 function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-    return <div className={cn('flex items-center gap-2 border-t px-5 py-4', className)} {...props} />;
+    return <div className={cn('flex items-center gap-2 border-t border-border/70 px-5 py-4', className)} {...props} />;
 }
 
 export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };

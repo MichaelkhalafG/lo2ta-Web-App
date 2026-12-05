@@ -74,9 +74,17 @@ export default function DashboardLayout({
                         {flash.error ? <Alert tone="error">{flash.error}</Alert> : null}
 
                         {title ? (
-                            <div className="flex flex-wrap items-center justify-between gap-3">
-                                <h1 className="text-xl font-semibold sm:text-2xl">{title}</h1>
-                                {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+                            <div className="flex flex-col gap-4">
+                                <div className="flex flex-wrap items-end justify-between gap-3">
+                                    <h1 className="text-2xl font-semibold leading-tight sm:text-[2rem]">{title}</h1>
+                                    {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+                                </div>
+                                {/* The sheet's rule under the title, as on the public site's pages (redesign 2026-12-05). */}
+                                <div aria-hidden="true" className="relative h-[13px]">
+                                    <span className="absolute inset-x-0 top-1.5 h-px bg-input" />
+                                    <span className="absolute start-0 top-0 h-[13px] w-px bg-muted-foreground" />
+                                    <span className="absolute end-0 top-0 h-[13px] w-px bg-muted-foreground" />
+                                </div>
                             </div>
                         ) : null}
 

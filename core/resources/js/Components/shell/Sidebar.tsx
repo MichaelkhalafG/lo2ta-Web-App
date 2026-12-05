@@ -62,7 +62,7 @@ function Item({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
     const t = useT();
     const later = item.href === null;
     const shared = cn(
-        'group relative flex items-center gap-3 px-3 py-2.5 text-sm transition-colors',
+        'group relative flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm transition-colors',
         collapsed && 'justify-center px-0',
         item.active
             ? 'bg-sidebar-accent text-foreground'
@@ -72,7 +72,7 @@ function Item({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
 
     const body = (
         <>
-            {item.active ? <span aria-hidden="true" className="absolute inset-y-1.5 start-0 w-0.5 bg-foreground" /> : null}
+            {item.active ? <span aria-hidden="true" className="absolute inset-y-1.5 start-0 w-0.5 bg-gold" /> : null}
             <NavIcon name={item.icon} className="h-[18px] w-[18px] shrink-0" />
             {collapsed ? null : <span className="truncate">{item.label}</span>}
             {!collapsed && later ? (

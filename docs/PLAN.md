@@ -1222,6 +1222,12 @@ us in the public site's language (Michael 2026-12-05: Claude Design designed onl
 |---|---|---|---|
 | D228 | The seller wizard in the public site's language, its flow untouched: each step opens with the text pages' header (the sheet number "03 / 06", the title at 44 px, the intro at reading size, the sheet's rule; the round number badge is gone); the rail marks the current step with a gold tick and carries the commission note on a panel; every bordered box is a borderless panel or a tinted notice (22 places); the fields are the site's shared field (the same focus ring as every other form, instead of the wizard's own); the no-over modal is the site's dialog (a bottom sheet on phones) and its cancel is a 44 px target (it was bare text under 24 px). The dashed upload zones keep their dashes: they say "drop here" | one product; touch targets | 8 files (classes and the step header) |
 
+**Part X14 (the dashboard, commit script `commit-x14-dashboard.ps1`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D229 | The dashboard follows the public site's language at the kit level, so every screen and both roles change together and no screen's content, order or behaviour moves: cards are borderless panels (surface-1, 16 px, no shadow; a soft hairline under a card's header); alerts are tinted notices without a border; the outlined button is the site's inset line; badges take the chip's 6 px corner; dialogs are the site's dialog (surface-2, 20 px, the ambient shadow); menus round to 16 px; the sidebar's current item is marked in gold (as the wizard's rail) on a rounded row; each page title is larger with the sheet's rule under it. The dashboard keeps its density (a work tool: the site's 56 px buttons and display titles would cost rows on every screen), and the review sheet's revision block keeps its drawing-style top rule | one product; every screen at once | 9 kit files |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
