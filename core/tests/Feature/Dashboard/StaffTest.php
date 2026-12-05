@@ -59,14 +59,14 @@ it('invites new staff with a one-use link that sets their own password, then sig
     auth('admin')->logout();
     $this->get("/dashboard/password/{$token}")->assertOk()->assertInertia(fn (Assert $page) => $page->component('Auth/SetPassword')->where('purpose', 'invite')->where('name', 'Mona Ali'));
     $this->post("/dashboard/password/{$token}", ['password' => 'short', 'password_confirmation' => 'short'])->assertSessionHasErrors('password');
-    $this->post("/dashboard/password/{$token}", ['password' => 'a-long-new-password', 'password_confirmation' => 'a-long-new-password'])->assertRedirect('/dashboard/login');
+    $this->post("/dashboard/password/{$token}", ['password' => 'a-long-new-password-7', 'password_confirmation' => 'a-long-new-password-7'])->assertRedirect('/dashboard/login');
 
-    expect(Hash::check('a-long-new-password', $mona->refresh()->password))->toBeTrue()
+    expect(Hash::check('a-long-new-password-7', $mona->refresh()->password))->toBeTrue()
         ->and(ActivityLog::query()->where('action', 'admin.password_set')->where('subject_id', $mona->id)->exists())->toBeTrue();
     // One use only.
     $this->get("/dashboard/password/{$token}")->assertInertia(fn (Assert $page) => $page->where('token', null));
-    $this->post("/dashboard/password/{$token}", ['password' => 'another-long-one', 'password_confirmation' => 'another-long-one'])->assertSessionHasErrors('password');
-    $this->post('/dashboard/login', ['email' => 'mona@example.test', 'password' => 'a-long-new-password'])->assertRedirect('/dashboard');
+    $this->post("/dashboard/password/{$token}", ['password' => 'another-long-one-7', 'password_confirmation' => 'another-long-one-7'])->assertSessionHasErrors('password');
+    $this->post('/dashboard/login', ['email' => 'mona@example.test', 'password' => 'a-long-new-password-7'])->assertRedirect('/dashboard');
 });
 
 it('refuses an expired, unknown or switched-off link with one neutral message', function () {
@@ -84,7 +84,7 @@ it('refuses an expired, unknown or switched-off link with one neutral message', 
     app(StaffPasswords::class)->sendLink($staff, AdminPasswordLink::RESET, $this->admin);
     $fresh = staffLinkToken('old@example.test');
     $staff->update(['is_active' => false]);
-    $this->post("/dashboard/password/{$fresh}", ['password' => 'a-long-new-password', 'password_confirmation' => 'a-long-new-password'])->assertSessionHasErrors('password');
+    $this->post("/dashboard/password/{$fresh}", ['password' => 'a-long-new-password-7', 'password_confirmation' => 'a-long-new-password-7'])->assertSessionHasErrors('password');
 });
 
 it('ends earlier links when a new one is sent, and pauses an address that tries many bad links', function () {
@@ -125,23 +125,52 @@ it('changes your own password with the current one, keeps you signed in, and pau
     $reviewer = AdminUser::factory()->create(['email' => 'self@example.test']);
     $this->post('/dashboard/login', ['email' => 'self@example.test', 'password' => 'test-password-123']);
 
-    $this->put('/dashboard/account/password', ['current_password' => 'wrong-one-entirely', 'password' => 'a-long-new-password', 'password_confirmation' => 'a-long-new-password'])
+    $this->put('/dashboard/account/password', ['current_password' => 'wrong-one-entirely', 'password' => 'a-long-new-password-7', 'password_confirmation' => 'a-long-new-password-7'])
         ->assertSessionHasErrors('current_password');
-    $this->put('/dashboard/account/password', ['current_password' => 'test-password-123', 'password' => 'a-long-new-password', 'password_confirmation' => 'mismatch-mismatch'])
+    $this->put('/dashboard/account/password', ['current_password' => 'test-password-123', 'password' => 'a-long-new-password-7', 'password_confirmation' => 'mismatch-mismatch'])
         ->assertSessionHasErrors('password');
-    $this->put('/dashboard/account/password', ['current_password' => 'test-password-123', 'password' => 'a-long-new-password', 'password_confirmation' => 'a-long-new-password'])
+    $this->put('/dashboard/account/password', ['current_password' => 'test-password-123', 'password' => 'a-long-new-password-7', 'password_confirmation' => 'a-long-new-password-7'])
         ->assertSessionHasNoErrors();
 
-    expect(Hash::check('a-long-new-password', $reviewer->refresh()->password))->toBeTrue()
+    expect(Hash::check('a-long-new-password-7', $reviewer->refresh()->password))->toBeTrue()
         ->and(ActivityLog::query()->where('action', 'admin.password_changed')->where('subject_id', $reviewer->id)->exists())->toBeTrue();
     $this->get('/dashboard')->assertOk();
 
     foreach (range(1, 5) as $i) {
-        $this->put('/dashboard/account/password', ['current_password' => 'wrong-'.$i.'-wrong-wrong', 'password' => 'yet-another-password', 'password_confirmation' => 'yet-another-password']);
+        $this->put('/dashboard/account/password', ['current_password' => 'wrong-'.$i.'-wrong-wrong', 'password' => 'yet-another-password-7', 'password_confirmation' => 'yet-another-password-7']);
     }
-    $this->put('/dashboard/account/password', ['current_password' => 'a-long-new-password', 'password' => 'yet-another-password', 'password_confirmation' => 'yet-another-password'])
+    $this->put('/dashboard/account/password', ['current_password' => 'a-long-new-password-7', 'password' => 'yet-another-password-7', 'password_confirmation' => 'yet-another-password-7'])
         ->assertSessionHasErrors('current_password');
-    expect(Hash::check('a-long-new-password', $reviewer->refresh()->password))->toBeTrue();
+    expect(Hash::check('a-long-new-password-7', $reviewer->refresh()->password))->toBeTrue();
+});
+
+it('needs a letter and a number in every new staff password, in both languages (Q41)', function () {
+    $staff = AdminUser::factory()->create(['email' => 'rule@example.test']);
+    app(StaffPasswords::class)->sendLink($staff, AdminPasswordLink::RESET, $this->admin);
+    $token = staffLinkToken('rule@example.test');
+    auth('admin')->logout();
+
+    // Long enough, but letters only, then digits only: refused with the rule's own message, and the link still works.
+    $this->post("/dashboard/password/{$token}", ['password' => 'only-letters-here', 'password_confirmation' => 'only-letters-here'])
+        ->assertSessionHasErrors(['password' => __('validation.password.numbers', ['attribute' => __('validation.attributes.password')])]);
+    $this->post("/dashboard/password/{$token}", ['password' => '1234-5678-9012', 'password_confirmation' => '1234-5678-9012'])
+        ->assertSessionHasErrors(['password' => __('validation.password.letters', ['attribute' => __('validation.attributes.password')])]);
+    expect(AdminPasswordLink::query()->whereNull('used_at')->count())->toBe(1);
+    $this->post("/dashboard/password/{$token}", ['password' => 'letters-and-1-digit', 'password_confirmation' => 'letters-and-1-digit'])->assertRedirect('/dashboard/login');
+
+    // Changing your own password follows the same rule; Arabic letters count as letters.
+    $this->post('/dashboard/login', ['email' => 'rule@example.test', 'password' => 'letters-and-1-digit']);
+    $this->put('/dashboard/account/password', ['current_password' => 'letters-and-1-digit', 'password' => 'no-digits-at-all', 'password_confirmation' => 'no-digits-at-all'])
+        ->assertSessionHasErrors('password');
+    $this->put('/dashboard/account/password', ['current_password' => 'letters-and-1-digit', 'password' => 'كلمة-مرور-طويلة-٧', 'password_confirmation' => 'كلمة-مرور-طويلة-٧'])
+        ->assertSessionHasNoErrors();
+
+    app()->setLocale('ar');
+    expect(__('validation.password.letters', ['attribute' => __('validation.attributes.password')]))->toContain('كلمة المرور')
+        ->and(StaffPasswords::strongEnough('only-letters-here'))->toBeFalse()
+        ->and(StaffPasswords::strongEnough('123456789012'))->toBeFalse()
+        ->and(StaffPasswords::strongEnough('letters-and-1-digit'))->toBeTrue()
+        ->and(StaffPasswords::strongEnough('short-1'))->toBeFalse();
 });
 
 it('never lets you switch off or demote yourself, or the last active admin', function () {

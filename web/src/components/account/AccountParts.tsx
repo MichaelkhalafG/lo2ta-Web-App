@@ -159,7 +159,7 @@ export function BudgetForm({
   const areaError = e.areas ?? Object.entries(e).find(([k]) => k.startsWith("areas."))?.[1];
 
   return (
-    <form ref={formRef} action={action} className="flex flex-col gap-8" noValidate>
+    <form ref={formRef} action={action} className="flex flex-col gap-6" noValidate>
       <input type="hidden" name="locale" value={locale} />
       {state.ok ? <Notice tone="success">{t("saved")}</Notice> : null}
       {state.ok === false && Object.keys(e).length > 0 ? <Notice tone="error">{t("fix")}</Notice> : null}

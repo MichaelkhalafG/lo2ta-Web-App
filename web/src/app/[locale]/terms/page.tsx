@@ -25,7 +25,7 @@ export default async function TermsPage({ params }: PageProps<"/[locale]/terms">
       titleKey="legal.terms.title"
       sections={[{body: "legal.terms.body"}]}
     />
-      <section className="px-gutter-mobile pb-16 md:px-gutter md:pb-20">
+      <section className="px-gutter-mobile pb-10 md:px-gutter md:pb-12">
         <div className="mx-auto max-w-3xl border-t border-line pt-10">
           <CompanyFacts locale={locale} variant="page" />
         </div>

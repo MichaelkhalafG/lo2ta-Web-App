@@ -37,9 +37,9 @@ export default async function ReportsPage({ params }: PageProps<"/[locale]/repor
   const deepLossBp = typeof settings.deep_loss_ratio_bp === "number" ? settings.deep_loss_ratio_bp : null;
 
   return (
-    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-16 md:pb-section">
+    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-10 md:pb-section">
       <Crumbs locale={locale} trail={[[text(texts, "reports.title"), PATH]]} />
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-10">
         <header className="flex flex-col gap-5">
           <span className="font-mono text-annotation text-text-3" dir="ltr">
             LK-T2
@@ -48,7 +48,7 @@ export default async function ReportsPage({ params }: PageProps<"/[locale]/repor
           <p className="text-lead text-text-2">{text(texts, "reports.intro")}</p>
         </header>
 
-        <div className="lk-sc-up flex max-w-[46rem] flex-col gap-16">
+        <div className="lk-sc-up flex max-w-[46rem] flex-col gap-10">
           {items.length > 0 ? (
             <section aria-labelledby="indicators-title" className="flex flex-col gap-4">
               <h2 id="indicators-title" className="text-h2-m md:text-h2">

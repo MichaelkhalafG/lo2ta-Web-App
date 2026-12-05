@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { useId, useState, type ReactNode } from "react";
 
 /*
  * Controlled fields for the seller form (board 07: 52px fields, line-strong border, gold halo on focus, hint and
@@ -32,6 +33,17 @@ export function parseDecimal(text: string): string | null {
 
 export function formatMoney(value: number | null | undefined): string {
   return value === null || value === undefined ? "" : new Intl.NumberFormat("en-US").format(value);
+}
+
+/**
+ * Inline validation (review round 2026-12-05, note 18): a required field left empty says so as soon as focus leaves
+ * it, without waiting for "Next". The answer from core still wins: its error replaces this one.
+ */
+function useInline(required: boolean | undefined, empty: boolean, error: string | undefined) {
+  const t = useTranslations("sell.common");
+  const [left, setLeft] = useState(false);
+
+  return { error: error ?? (required && left && empty ? t("required") : undefined), onBlur: () => setLeft(true) };
 }
 
 export function FieldShell({
@@ -100,6 +112,8 @@ export function TextInput({
   placeholder?: string;
 }) {
   const id = useId();
+  const inline = useInline(required, (value ?? "").trim() === "", error);
+  error = inline.error;
 
   return (
     <FieldShell id={id} label={label} required={required} hint={hint} error={error}>
@@ -107,6 +121,7 @@ export function TextInput({
         id={id}
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value)}
+        onBlur={inline.onBlur}
         dir={dir}
         maxLength={maxLength}
         placeholder={placeholder}
@@ -139,6 +154,8 @@ export function MoneyInput({
   unit: string;
 }) {
   const id = useId();
+  const inline = useInline(required, value === null, error);
+  error = inline.error;
 
   return (
     <FieldShell id={id} label={label} required={required} hint={hint} error={error}>
@@ -151,6 +168,7 @@ export function MoneyInput({
           dir="ltr"
           value={formatMoney(value)}
           onChange={(e) => onChange(parseWhole(e.target.value))}
+          onBlur={inline.onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
           className={`${control} pe-16 tabular`}
@@ -181,6 +199,8 @@ export function NumberInput({
   decimal?: boolean;
 }) {
   const id = useId();
+  const inline = useInline(required, value === null || value === "", error);
+  error = inline.error;
 
   return (
     <FieldShell id={id} label={label} required={required} hint={hint} error={error}>
@@ -193,6 +213,7 @@ export function NumberInput({
           dir="ltr"
           value={value === null ? "" : String(value)}
           onChange={(e) => onChange(decimal ? parseDecimal(e.target.value) : parseWhole(e.target.value))}
+          onBlur={inline.onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
           className={`${control} tabular ${suffix ? "pe-16" : ""}`}
@@ -224,6 +245,8 @@ export function SelectInput({
 }) {
   const id = useId();
   const groups = [...new Set(options.map((o) => o.group ?? ""))];
+  const inline = useInline(required, value === null || value === "", error);
+  error = inline.error;
 
   return (
     <FieldShell id={id} label={label} required={required} hint={hint} error={error}>
@@ -231,6 +254,7 @@ export function SelectInput({
         id={id}
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value === "" ? null : e.target.value)}
+        onBlur={inline.onBlur}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
         className={control}
@@ -388,6 +412,33 @@ export function Section({ number, title, note, children }: { number: string; tit
         </span>
         <h2 className="text-h3">{title}</h2>
         {note ? <span className="text-small text-text-3">{note}</span> : null}
+      </header>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * One group of questions in a step (review round 2026-12-05, note 18): a numbered title, one helper line, and a check
+ * once every required answer in it is given, so a long step reads as a few short ones.
+ */
+export function FieldGroup({ n, title, help, done, children }: { n: number; title: string; help?: string; done: boolean; children: ReactNode }) {
+  const t = useTranslations("sell.common");
+  const id = useId();
+
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-5 rounded-lg border border-line bg-surface-1/60 p-5 md:p-6">
+      <header className="flex items-start justify-between gap-4">
+        <span className="flex flex-col gap-1">
+          <h2 id={id} className="flex items-center gap-3 text-h3 font-medium text-text-1">
+            <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-full font-mono text-annotation ${done ? "bg-success-tint text-success" : "bg-surface-3 text-text-2"}`}>
+              {done ? "✓" : n}
+            </span>
+            {title}
+            {done ? <span className="sr-only">({t("groupDone")})</span> : null}
+          </h2>
+          {help ? <span className="ps-10 text-small text-text-3">{help}</span> : null}
+        </span>
       </header>
       {children}
     </section>

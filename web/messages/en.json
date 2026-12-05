@@ -55,7 +55,9 @@
     "tools": "Tools",
     "clients": "For you",
     "brand": "Lokta",
-    "rights": "© {year} Lokta"
+    "rights": "© {year} Lokta",
+    "credit": "Designed and developed by Michael Khalaf",
+    "newTab": "(opens in a new tab)"
   },
   "common": {
     "currency": "EGP",
@@ -88,7 +90,6 @@
       "intro": "One account to sell and to buy. Every message reaches you by e-mail.",
       "emailHint": "The confirmation link and every update reach you by e-mail only.",
       "phoneHint": "For contact only; never shown to anyone.",
-      "passwordHint": "At least 8 characters.",
       "terms": "I have read and accept the <terms>terms and conditions</terms> and the <privacy>privacy policy</privacy>.",
       "submit": "Create account",
       "haveAccount": "Already have an account?",
@@ -221,6 +222,18 @@
       "browse": "Browse opportunities",
       "unitGone": "The unit is not listed right now",
       "fee": "Fee"
+    },
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password",
+      "ruleLength": "At least 8 characters",
+      "ruleLetter": "At least one letter",
+      "ruleNumber": "At least one number",
+      "ruleMet": "done",
+      "ruleUnmet": "not yet",
+      "match": "The passwords match",
+      "noMatch": "The passwords do not match",
+      "rulesTitle": "Your password needs:"
     }
   },
   "sell": {
@@ -273,7 +286,9 @@
       "back1": "← Back: contract",
       "back2": "← Back: unit",
       "back3": "← Back: price and installments",
-      "back4": "← Back: documents"
+      "back4": "← Back: documents",
+      "required": "This field is required.",
+      "groupDone": "complete"
     },
     "step1": {
       "title": "Contract",
@@ -295,7 +310,15 @@
       "contractYear": "Contract year",
       "contractMonth": "Contract month",
       "private": "The contract and unit numbers are never public; we use them for the review only.",
-      "next": "Next: unit"
+      "next": "Next: unit",
+      "groups": {
+        "where": "Where the unit is",
+        "whereHelp": "Pick the developer, the compound and the area from the lists, or type them if they are missing.",
+        "type": "The unit type",
+        "typeHelp": "Pick the main type, then the sub-type.",
+        "contract": "The contract",
+        "contractHelp": "As written in your contract with the developer."
+      }
     },
     "step2": {
       "title": "Unit",
@@ -335,6 +358,14 @@
         "building": "Building",
         "compound": "Compound",
         "view": "View"
+      },
+      "groups": {
+        "size": "Sizes and rooms",
+        "sizeHelp": "As in the contract or the unit's plan.",
+        "state": "Finishing and delivery",
+        "stateHelp": "The unit's state today, and its delivery date if it is not ready.",
+        "extras": "Facade and features",
+        "extrasHelp": "Optional; they help buyers compare."
       }
     },
     "step3": {
@@ -614,7 +645,8 @@
         "south": "south",
         "west": "west"
       },
-      "egp": "EGP"
+      "egp": "EGP",
+      "bedrooms": "Bedrooms"
     },
     "page": {
       "count": "{count} units available.",
@@ -628,11 +660,6 @@
         "land": "Land"
       },
       "area": "Area",
-      "anyArea": "All areas",
-      "allOf": "All of {name}",
-      "ownerMax": "You pay the owner",
-      "installmentMax": "Installment",
-      "anyAmount": "Any amount",
       "upTo": "up to {amount}",
       "sort": "Sort",
       "sorts": {
@@ -658,7 +685,27 @@
       "pageOf": "Page {page} of {last}",
       "weekDeal": "Deal of the week",
       "units": "{count, plural, one {# unit} other {# units}}",
-      "inPlace": "in {place}"
+      "compound": "Compound",
+      "developer": "Developer",
+      "bedrooms": "Bedrooms",
+      "delivery": "Delivery",
+      "ready": "Ready to move in",
+      "underConstruction": "Under construction",
+      "ownerRange": "Amount to the owner",
+      "installmentRange": "Installment",
+      "totalRange": "Total contract price",
+      "min": "Min",
+      "max": "Max",
+      "search": "Search {name}",
+      "noMatch": "No matches.",
+      "clearAll": "Clear all",
+      "remove": "Remove: {name}",
+      "close": "Close",
+      "between": "{min} to {max}",
+      "atLeast": "from {amount}",
+      "bedroomsTop": "{count}+",
+      "active": "Selected filters",
+      "updating": "Updating…"
     },
     "unit": {
       "breadcrumb": "Breadcrumb",
@@ -927,6 +974,34 @@
     "address": "Address",
     "phone": "Phone",
     "call": "Call",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "email": "E-mail"
+  },
+  "home": {
+    "stats": "Lokta in figures now",
+    "units": "units available",
+    "verified": "verified units",
+    "areas": "areas",
+    "compounds": "compounds with units",
+    "byType": "Units by type",
+    "faqAll": "All questions",
+    "founders": "The founders"
+  },
+  "developers": {
+    "cta": "Ask for a partnership",
+    "figures": "Lokta today",
+    "units": "units available",
+    "compounds": "compounds with units",
+    "developers": "developers with units listed",
+    "offerTitle": "What Lokta offers developers",
+    "offer1": "Reviewed units, owners dealing directly",
+    "offer2": "The same payment schedule, with your approval",
+    "offer3": "The deal followed through to the transfer",
+    "howTitle": "How a deal goes",
+    "step1": "The unit's data and documents reviewed",
+    "step2": "The owner and the buyer agree",
+    "step3": "The developer approves the transfer",
+    "step4": "Signing, payment and the transfer",
+    "contact": "Or contact us directly"
   }
 }

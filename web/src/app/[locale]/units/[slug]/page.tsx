@@ -88,7 +88,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
   const published = unit.state === "published";
 
   return (
-    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-14 md:pb-section">
+    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-8 md:pb-section">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(unit, locale) }} />
       <Crumbs locale={locale} trail={[[t("opportunities"), "/opportunities"], ...(unit.compound ? [[unit.compound.name, `/compounds/${unit.compound.slug}`] as [string, string]] : []), [unit.title, path]]} />
       <div className="mx-auto flex max-w-7xl flex-col gap-10">
@@ -139,7 +139,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
         </header>
 
         {/* Phones read photos, then the money, then the sheet; wide screens keep the money beside the sheet. */}
-        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
           {photos.length > 0 || plan ? (
             <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
               {/* No good photo but a floor plan: the placeholder first, the plan below it. */}
@@ -236,7 +236,7 @@ export default async function UnitPage({ params, searchParams }: PageProps<"/[lo
             ) : null}
           </aside>
 
-          <div className="flex min-w-0 flex-col gap-24 lg:col-start-1 lg:row-start-2">
+          <div className="flex min-w-0 flex-col gap-12 lg:col-start-1 lg:row-start-2">
             <section className="flex flex-col gap-8">
               <SectionHead letter="A" total={PARTS} title={t("specs")} />
               <dl className="grid grid-cols-2 gap-x-6 md:grid-cols-4">

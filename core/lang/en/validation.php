@@ -25,6 +25,11 @@ return [
         'string' => 'The :attribute must be at least :min characters.',
         'array' => 'Choose at least :min :attribute.',
     ],
+    // Passwords: at least one letter and one number, as the live rules under the field say (review round 2026-12-05).
+    'password' => [
+        'letters' => 'The :attribute must contain at least one letter.',
+        'numbers' => 'The :attribute must contain at least one number.',
+    ],
     'prohibited' => 'This field must stay empty.',
     'required' => 'The :attribute is required.',
     'string' => 'The :attribute is not valid.',

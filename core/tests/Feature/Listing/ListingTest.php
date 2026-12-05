@@ -137,3 +137,47 @@ it('lists compounds with their published units and opens a compound page', funct
         ->and($page['units'])->toHaveCount(1)->and($page['intro'])->toBe('نبذة')->and($page['intro_is_placeholder'])->toBeTrue();
     $this->getJson('/api/v1/compound-pages/no-such-compound', apiHeaders())->assertNotFound();
 });
+
+it('counts what the listed units cover, places rolled up, from listed units only', function () {
+    $this->seed(ReferenceSeeder::class);
+    $fifth = Area::query()->where('slug', 'fifth-settlement')->sole();
+    $madinaty = Area::query()->where('slug', 'madinaty')->sole();
+    listed(['area_id' => $fifth->id, 'bedrooms' => 3, 'delivery_year' => 2027])->forceFill(['verified_at' => now()])->save();
+    listed(['area_id' => $fifth->id, 'bedrooms' => 2, 'delivery_year' => 2027]);
+    listed(['area_id' => $madinaty->id, 'main_type' => MainType::Land, 'sub_type' => SubType::ResidentialLand, 'bedrooms' => null, 'delivery_year' => 2029]);
+    Unit::factory()->create(['state' => UnitState::Draft, 'area_id' => $madinaty->id]);
+
+    $facets = $this->getJson('/api/v1/unit-facets', apiHeaders())->assertOk()->json('data');
+
+    expect($facets['total'])->toBe(3)
+        ->and($facets['verified'])->toBe(1)
+        ->and($facets['types'])->toMatchArray(['land' => 1])
+        ->and($facets['places'])->toMatchArray(['fifth-settlement' => 2, 'new-cairo' => 2, 'madinaty' => 1, 'cairo' => 3])
+        ->and($facets['place_count'])->toBe(2)
+        ->and($facets['bedrooms'])->toMatchArray(['2' => 1, '3' => 1])
+        ->and($facets['delivery_years']['2027'])->toBe(2);
+});
+
+it('takes several values in a list filter, and ranges for the owner amount, the installment and the total price', function () {
+    $this->seed(ReferenceSeeder::class);
+    $fifth = Area::query()->where('slug', 'fifth-settlement')->sole();
+    $madinaty = Area::query()->where('slug', 'madinaty')->sole();
+    $a = listed(['area_id' => $fifth->id, 'bedrooms' => 2, 'delivery_year' => 2027, 'total_price' => 4_000_000, 'paid_amount' => 1_000_000, 'installment_amount' => 80_000]);
+    $b = listed(['area_id' => $madinaty->id, 'bedrooms' => 6, 'delivery_year' => 2029, 'total_price' => 9_000_000, 'paid_amount' => 3_000_000, 'installment_amount' => 200_000]);
+    $land = listed(['area_id' => $madinaty->id, 'main_type' => MainType::Land, 'sub_type' => SubType::ResidentialLand, 'bedrooms' => null, 'delivery_year' => 2028, 'total_price' => 2_000_000, 'paid_amount' => 2_000_000, 'installment_amount' => null, 'installment_frequency' => null, 'next_due_date' => null]);
+
+    expect(codes(['area' => 'fifth-settlement,madinaty']))->toEqualCanonicalizing([$a->code, $b->code, $land->code])
+        ->and(codes(['area' => ['fifth-settlement']]))->toBe([$a->code])
+        ->and(codes(['type' => 'land,residential']))->toEqualCanonicalizing([$a->code, $b->code, $land->code])
+        ->and(codes(['bedrooms' => '5']))->toBe([$b->code])
+        ->and(codes(['bedrooms' => '2,5']))->toEqualCanonicalizing([$a->code, $b->code])
+        ->and(codes(['delivery' => '2027,2028']))->toEqualCanonicalizing([$a->code, $land->code])
+        ->and(codes(['owner_min' => 1_500_000]))->toEqualCanonicalizing([$b->code, $land->code])
+        ->and(codes(['owner_min' => 1_500_000, 'owner_max' => 2_500_000]))->toBe([$land->code])
+        ->and(codes(['installment_min' => 100_000]))->toBe([$b->code])
+        ->and(codes(['total_min' => 3_000_000, 'total_max' => 5_000_000]))->toBe([$a->code])
+        ->and(codes(['area' => 'madinaty', 'bedrooms' => '5']))->toBe([$b->code]);
+    foreach (['area' => 'madinaty,nowhere', 'type' => 'land,castle', 'bedrooms' => '9', 'delivery' => '1999', 'developer' => 'nobody', 'total_min' => 'x'] as $key => $value) {
+        $this->getJson('/api/v1/units?'.$key.'='.urlencode($value), apiHeaders())->assertStatus(422);
+    }
+});

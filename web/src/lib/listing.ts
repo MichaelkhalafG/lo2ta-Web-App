@@ -12,6 +12,7 @@ export type UnitCard = {
   main_type: Choice | null;
   sub_type: Choice | null;
   size_m2: string | null;
+  bedrooms: number | null;
   facade: string[] | null;
   place: string[];
   delivery: { status: string | null; month: number | null; year: number | null };
@@ -99,25 +100,70 @@ export type CompoundIndexItem = {
 
 export type CompoundPage = CompoundIndexItem & { intro: string | null; intro_is_placeholder: boolean; units: UnitCard[] };
 
-/** The opportunities filters, as the URL carries them (PLAN 2.5; Michael 2026-11-22). */
-export type Filters = {
-  type?: string;
-  area?: string;
-  owner_max?: number;
-  installment_max?: number;
-  verified?: boolean;
-  /** Only units with the لقطة tag (home "لقطات الأسبوع"); not offered as a filter on the page. */
-  deal?: boolean;
-  sort?: string;
-  view?: "grid" | "list";
-  page?: number;
+/** What the listed units cover (core unit-facets): counts only, from listed units; places roll up to every level. */
+export type Named = { slug: string; name: string; count: number };
+export type Facets = {
+  total: number;
+  verified: number;
+  deal: number;
+  types: Record<string, number>;
+  places: Record<string, number>;
+  place_count: number;
+  compounds: Named[];
+  developers: Named[];
+  bedrooms: Record<string, number>;
+  delivery_years: Record<string, number>;
+  delivery_statuses: Record<string, number>;
 };
+
+/** The list filters (review round 2026-12-05, note 10): several values each, comma-separated in the URL. */
+export const LIST_KEYS = ["type", "area", "compound", "developer", "bedrooms", "delivery"] as const;
+export type ListKey = (typeof LIST_KEYS)[number];
+/** The range filters: a lower and an upper bound for the amount to the owner, the installment and the total price. */
+export const RANGE_KEYS = ["owner_min", "owner_max", "installment_min", "installment_max", "total_min", "total_max"] as const;
+export type RangeKey = (typeof RANGE_KEYS)[number];
+const RANGE_TOP: Record<RangeKey, number> = {
+  owner_min: 1_000_000_000,
+  owner_max: 1_000_000_000,
+  installment_min: 100_000_000,
+  installment_max: 100_000_000,
+  total_min: 10_000_000_000,
+  total_max: 10_000_000_000,
+};
+/** At most this many values in one list (core refuses more). */
+export const LIST_MAX = 40;
+/** The bedrooms choices; the last means "that many or more" (core BEDROOMS_TOP). */
+export const BEDROOMS = ["1", "2", "3", "4", "5"] as const;
+export const DELIVERY_STATES = ["ready", "under_construction"] as const;
+
+/** The opportunities filters, as the URL carries them (PLAN 2.5; Michael 2026-11-22; lists and ranges 2026-12-05). */
+export type Filters = Partial<Record<ListKey, string[]>> &
+  Partial<Record<RangeKey, number>> & {
+    verified?: boolean;
+    /** Only units with the لقطة tag (home "لقطات الأسبوع"); not offered as a filter on the page. */
+    deal?: boolean;
+    sort?: string;
+    view?: "grid" | "list";
+    page?: number;
+  };
 
 export const SORTS = ["default", "owner_low", "installment_low", "newest"] as const;
 export const TYPES = ["residential", "commercial", "administrative", "land"] as const;
-/** Ready-made amounts for the two money filters (EGP). */
-export const OWNER_STEPS = [500_000, 750_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000, 5_000_000];
-export const INSTALLMENT_STEPS = [25_000, 50_000, 75_000, 100_000, 150_000, 250_000];
+
+const SLUG = /^[a-z0-9-]{1,96}$/;
+const VALID: Record<ListKey, (v: string) => boolean> = {
+  type: (v) => (TYPES as readonly string[]).includes(v),
+  area: (v) => SLUG.test(v),
+  compound: (v) => SLUG.test(v),
+  developer: (v) => SLUG.test(v),
+  bedrooms: (v) => (BEDROOMS as readonly string[]).includes(v),
+  delivery: (v) => (DELIVERY_STATES as readonly string[]).includes(v) || /^20\d\d$/.test(v),
+};
+
+/** Digits as typed: Arabic-Indic digits read as Western, thousands separators and spaces dropped. */
+export function digitsOf(value: string): string {
+  return value.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[\s,\u066c.]/g, "");
+}
 
 /** Only known values pass, so core never sees a bad query and a crafted URL changes nothing. */
 export function parseFilters(params: Record<string, string | string[] | undefined>): Filters {
@@ -126,18 +172,21 @@ export function parseFilters(params: Record<string, string | string[] | undefine
     return typeof value === "string" ? value : undefined;
   };
   const whole = (key: string, max: number): number | undefined => {
-    const value = one(key);
-    return value !== undefined && /^\d{1,10}$/.test(value) && Number(value) >= 1 && Number(value) <= max ? Number(value) : undefined;
+    const raw = one(key);
+    const value = raw === undefined ? undefined : digitsOf(raw);
+    return value !== undefined && /^\d{1,11}$/.test(value) && Number(value) >= 1 && Number(value) <= max ? Number(value) : undefined;
   };
   const filters: Filters = {};
-  const type = one("type");
-  if (type && (TYPES as readonly string[]).includes(type)) filters.type = type;
-  const area = one("area");
-  if (area && /^[a-z0-9-]{1,96}$/.test(area)) filters.area = area;
-  const owner = whole("owner_max", 1_000_000_000);
-  if (owner) filters.owner_max = owner;
-  const installment = whole("installment_max", 100_000_000);
-  if (installment) filters.installment_max = installment;
+  for (const key of LIST_KEYS) {
+    const raw = params[key];
+    const values = (Array.isArray(raw) ? raw : raw === undefined ? [] : [raw]).flatMap((v) => v.split(",")).map((v) => v.trim());
+    const kept = [...new Set(values.filter((v) => v !== "" && VALID[key](v)))].sort().slice(0, LIST_MAX);
+    if (kept.length > 0) filters[key] = kept;
+  }
+  for (const key of RANGE_KEYS) {
+    const value = whole(key, RANGE_TOP[key]);
+    if (value) filters[key] = value;
+  }
   if (one("verified") === "1") filters.verified = true;
   const sort = one("sort");
   if (sort && (SORTS as readonly string[]).includes(sort) && sort !== "default") filters.sort = sort;
@@ -148,21 +197,38 @@ export function parseFilters(params: Record<string, string | string[] | undefine
   return filters;
 }
 
-/** The query string of a filter set (only what is set), for links and the core call. */
+/** The query string of a filter set (only what is set; lists comma-joined), for links and the core call. */
 export function filterQuery(filters: Filters, overrides: Partial<Filters> = {}): string {
   const merged: Filters = { ...filters, ...overrides };
-  const params = new URLSearchParams();
+  const parts: string[] = [];
   for (const [key, value] of Object.entries(merged)) {
     if (value === undefined || value === false || value === "" || (key === "page" && value === 1) || (key === "view" && value === "grid")) continue;
-    params.set(key, value === true ? "1" : String(value));
+    if (Array.isArray(value)) {
+      if (value.length > 0) parts.push(`${key}=${value.map((v) => encodeURIComponent(String(v))).join(",")}`);
+      continue;
+    }
+    parts.push(`${key}=${encodeURIComponent(value === true ? "1" : String(value))}`);
   }
 
-  return params.toString();
+  return parts.join("&");
 }
 
 /** A filtered listing is a search result: never indexed (PLAN 1.2); plain pages 2..n are. */
 export function isFiltered(filters: Filters): boolean {
-  return Object.entries(filters).some(([key, value]) => key !== "page" && key !== "view" && value !== undefined);
+  return Object.entries(filters).some(([key, value]) => key !== "page" && key !== "view" && value !== undefined && !(Array.isArray(value) && value.length === 0));
+}
+
+/** A filter set without one value of one filter: the target of a removable chip. */
+export function without(filters: Filters, key: ListKey | RangeKey | "verified", value?: string): Filters {
+  const next: Filters = { ...filters, page: undefined };
+  if ((LIST_KEYS as readonly string[]).includes(key) && value !== undefined) {
+    const kept = (filters[key as ListKey] ?? []).filter((v) => v !== value);
+    next[key as ListKey] = kept.length > 0 ? kept : undefined;
+  } else {
+    delete next[key as RangeKey | "verified"];
+  }
+
+  return next;
 }
 
 /** The unit code at the end of a slug: "…-lk-nc-0124" (PLAN 5.2 point 7). */
@@ -181,12 +247,9 @@ export function monthYear(month: number | null, year: number | null): string | n
   return year ? `${month ? String(month).padStart(2, "0") + "." : ""}${year}` : null;
 }
 
-/**
- * Filters kept behind the phone "تصفية" button (approved proposal 2026-11-24): area, both amounts and verified. The
- * count beside the button tells how many are set; type and sort stay outside the panel.
- */
+/** How many filters are set (every value of every list, each bound, verified): the count on the phone button. */
 export function panelFilterCount(filters: Filters): number {
-  return [filters.area, filters.owner_max, filters.installment_max, filters.verified].filter((v) => v !== undefined && v !== false).length;
+  return LIST_KEYS.reduce((n, key) => n + (filters[key]?.length ?? 0), 0) + RANGE_KEYS.filter((key) => filters[key] !== undefined).length + (filters.verified ? 1 : 0);
 }
 
 /** The week's لقطة stands wide at the top of page 1 of the plain list only, never on a search or a later page. */
@@ -194,7 +257,7 @@ export function showsFeatured(filters: Filters): boolean {
   return !isFiltered(filters) && (filters.page ?? 1) === 1;
 }
 
-/** Where a place slug sits in the area tree, for the result line ("38 units in New Cairo"). */
+/** Where a place slug sits in the area tree: its name, for the chips ("New Cairo"). */
 export function placeName(tree: { slug: string; name: string; areas: { slug: string; name: string; districts: { slug: string; name: string }[] }[] }[], slug: string | undefined): string | null {
   if (!slug) return null;
   for (const gov of tree) {
@@ -207,10 +270,4 @@ export function placeName(tree: { slug: string; name: string; areas: { slug: str
   }
 
   return null;
-}
-
-/** A filter field left out of the address: empty, the default sort, or an unchecked radio or box. */
-export function omitted(el: { name: string; value: string; type?: string; checked?: boolean }): boolean {
-  if (el.type === "radio" || el.type === "checkbox") return !el.checked || el.value === "";
-  return el.value === "" || (el.name === "sort" && el.value === "default");
 }

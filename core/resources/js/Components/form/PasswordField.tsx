@@ -28,7 +28,7 @@ export function PasswordField({
                         {...attrs}
                         type={revealed ? 'text' : 'password'}
                         dir="ltr"
-                        className="pe-10"
+                        className="pe-10 max-sm:h-11 max-sm:pe-11"
                         autoComplete={autoComplete}
                         value={value}
                         onChange={(event) => onChange(event.target.value)}
@@ -44,7 +44,7 @@ export function PasswordField({
                                 ? t('auth.hide_password', 'إخفاء كلمة المرور')
                                 : t('auth.show_password', 'إظهار كلمة المرور')
                         }
-                        className="absolute inset-y-0 end-0 flex w-10 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="absolute inset-y-0 end-0 flex w-10 items-center max-sm:w-11 justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                         <Icon className="h-4 w-4" aria-hidden="true" />
                     </button>

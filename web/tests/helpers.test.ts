@@ -32,16 +32,16 @@ test("intentPath and returnQuery", () => {
 test("parseFilters drops unknown and out-of-range values", () => {
   assert.deepEqual(parseFilters({ type: "castle", area: "../x", owner_max: "1e9", installment_max: "0", sort: "drop", page: "1", view: "map" }), {});
   assert.deepEqual(parseFilters({ type: "land", area: "new-cairo", owner_max: "1000000000", verified: "1", sort: "newest", page: "3", view: "list" }), {
-    type: "land",
-    area: "new-cairo",
+    type: ["land"],
+    area: ["new-cairo"],
     owner_max: 1_000_000_000,
     verified: true,
     sort: "newest",
     view: "list",
     page: 3,
   });
-  assert.deepEqual(parseFilters({ owner_max: "1000000001", page: "1001", type: ["land", "land"] }), {});
-  assert.equal(filterQuery({ type: "land", page: 1, view: "grid" }, { verified: true }), "type=land&verified=1");
+  assert.deepEqual(parseFilters({ owner_max: "1000000001", page: "1001", type: ["land", "land"] }), { type: ["land"] });
+  assert.equal(filterQuery({ type: ["land"], page: 1, view: "grid" }, { verified: true }), "type=land&verified=1");
 });
 
 test("codeFromSlug", () => {

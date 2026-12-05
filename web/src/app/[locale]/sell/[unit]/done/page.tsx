@@ -27,7 +27,7 @@ export default async function SellDonePage({ params }: PageProps<"/[locale]/sell
   const t = await getTranslations("sell.done");
 
   return (
-    <section className="px-gutter-mobile pt-12 pb-20 md:px-gutter md:pt-20 md:pb-24">
+    <section className="px-gutter-mobile pt-8 pb-12 md:px-gutter md:pt-12 md:pb-12">
       <div className="mx-auto flex max-w-xl flex-col gap-8">
         <span className="font-mono text-annotation text-text-3" dir="ltr">
           {unit.reference}

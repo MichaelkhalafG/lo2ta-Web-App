@@ -41,7 +41,7 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
   const [t, words] = await Promise.all([getTranslations("listing.compounds"), cardWords(locale)]);
 
   return (
-    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-14 md:pb-section">
+    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-8 md:pb-section">
       <Crumbs locale={locale} trail={[[t("index"), "/compounds"], [compound.name, `/compounds/${compound.slug}`]]} />
       {compound.units.length > 0 ? <JsonLd data={itemList(compound.units.filter((u) => u.slug).map((u) => `/units/${u.slug}`), locale)} /> : null}
       <div className="mx-auto flex max-w-7xl flex-col gap-10">
@@ -58,12 +58,12 @@ export default async function CompoundPage({ params }: PageProps<"/[locale]/comp
           {compound.intro && !compound.intro_is_placeholder ? <p className="max-w-3xl text-body whitespace-pre-line text-text-2">{compound.intro}</p> : null}
         </header>
         {compound.units.length === 0 ? (
-          <p className="lk-panel rounded-xl px-8 py-16 text-center text-lead text-text-2">{t("empty")}</p>
+          <p className="lk-panel rounded-xl px-8 py-10 text-center text-lead text-text-2">{t("empty")}</p>
         ) : (
           <>
           {/* The cards' own headings are h3: this level keeps the outline in order for screen readers (8.8). */}
           <h2 className="sr-only">{t("count", { count: compound.units.length })}</h2>
-          <div className="grid gap-x-14 gap-y-16 md:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
             {compound.units.map((unit, i) => (
               <UnitCard key={unit.code} unit={unit} words={words} priority={i === 0} />
             ))}

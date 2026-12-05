@@ -1,14 +1,21 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type MenuItem = { href: string; code: string; label: string; hint: string | null };
 
+/** Hover waits this long before opening, so a pointer passing over the header opens nothing. */
+const HOVER_OPEN_MS = 140;
+/** Sent when a menu opens, so the other one closes. */
+const OPEN_EVENT = "lk-nav-menu-open";
+
 /**
- * A header dropdown (board 04): opens on hover and on click, closes on Esc and when focus or the pointer leaves;
- * arrow keys move between items. A disclosure button with a list of links, not an ARIA menu, because every item
- * is a plain navigation link.
+ * A header dropdown (board 04; made reliable in the review round of 2026-12-05, note 13): opens on click, and on hover
+ * after a short delay; a transparent bridge spans the gap under the button, so the pointer can always reach the panel;
+ * it closes only on a click outside, Escape, keyboard focus leaving it, or the other menu opening; never because the
+ * pointer wandered. Arrow keys move between items. A disclosure button with a list of links, not an ARIA menu,
+ * because every item is a plain navigation link.
  */
 export function NavMenu({ label, items }: { label: string; items: MenuItem[] }) {
   const pathname = usePathname();
@@ -28,6 +35,28 @@ export function NavMenu({ label, items }: { label: string; items: MenuItem[] }) 
   const button = useRef<HTMLButtonElement>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const active = items.some((item) => pathname === item.href);
+  const hover = useRef<number | undefined>(undefined);
+  // When hover opened the panel: a click right after it (the pointer arrived, then clicked) keeps it open.
+  const hoverOpenedAt = useRef(0);
+
+  // While open: a click anywhere outside closes it, and another menu opening closes it.
+  useEffect(() => {
+    if (!open) return;
+    window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }));
+    const outside = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node | null)) setOpen(false);
+    };
+    const other = (event: Event) => {
+      if ((event as CustomEvent<string>).detail !== id) setOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    window.addEventListener(OPEN_EVENT, other);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      window.removeEventListener(OPEN_EVENT, other);
+    };
+  }, [open, id, setOpen]);
+  useEffect(() => () => window.clearTimeout(hover.current), []);
 
   const focusItem = useCallback((index: number) => {
     const count = links.current.length;
@@ -60,8 +89,15 @@ export function NavMenu({ label, items }: { label: string; items: MenuItem[] }) 
     <div
       ref={root}
       className="relative flex"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        window.clearTimeout(hover.current);
+        hover.current = window.setTimeout(() => {
+          hoverOpenedAt.current = Date.now();
+          setOpen(true);
+        }, HOVER_OPEN_MS);
+      }}
+      onPointerLeave={() => window.clearTimeout(hover.current)}
       onKeyDown={onKeyDown}
       onBlur={(e) => {
         if (!root.current?.contains(e.relatedTarget as Node | null)) {
@@ -74,7 +110,11 @@ export function NavMenu({ label, items }: { label: string; items: MenuItem[] }) 
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          window.clearTimeout(hover.current);
+          if (open && Date.now() - hoverOpenedAt.current < 900) return;
+          setOpen((v) => !v);
+        }}
         className={`inline-flex h-control-sm items-center gap-2 rounded-sm px-3.5 hover:text-text-1 ${active ? "bg-surface-2 font-medium text-text-1" : open ? "text-text-1" : ""}`}
       >
         {label}
@@ -83,12 +123,9 @@ export function NavMenu({ label, items }: { label: string; items: MenuItem[] }) 
           <path d="M1 1l4 4 4-4" />
         </svg>
       </button>
-      <div
-        id={id}
-        hidden={!open}
-        className="absolute start-0 top-full z-40 mt-2 w-[22rem] rounded-lg bg-surface-2 p-2 shadow-ambient"
-      >
-        <ul>
+      {/* pt-2 is the hover bridge: the panel's own transparent edge spans the gap under the button. */}
+      <div id={id} hidden={!open} className="absolute start-0 top-full z-40 w-[22rem] pt-2">
+        <ul className="rounded-lg bg-surface-2 p-2 shadow-ambient">
           {items.map((item, index) => (
             <li key={item.href}>
               <Link

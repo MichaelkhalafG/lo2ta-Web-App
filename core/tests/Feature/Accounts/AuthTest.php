@@ -190,3 +190,16 @@ it('limits registration attempts per address and per e-mail, the already registe
     $this->postJson('/api/v1/auth/register', registration(['email' => 'fresh@example.test']), $from('41.33.3.1'))->assertCreated();
     expect(User::query()->count())->toBe(2);
 });
+
+it('asks for a password of 8 characters or more with a letter and a number, in the language asked for', function () {
+    // Pairs, not keys: PHP would turn the key '12345678' into a number.
+    foreach ([['abcdefgh', 'number'], ['12345678', 'letter'], ['ab1', '8']] as [$password, $words]) {
+        $message = $this->postJson('/api/v1/auth/register?locale=en', registration(['password' => $password, 'password_confirmation' => $password]), apiHeaders())
+            ->assertStatus(422)->json('errors.password.0');
+        expect($message)->toContain($words === '8' ? '8' : "one {$words}");
+    }
+    $ar = $this->postJson('/api/v1/auth/register?locale=ar', registration(['password' => 'abcdefgh', 'password_confirmation' => 'abcdefgh']), apiHeaders())
+        ->assertStatus(422)->json('errors.password.0');
+    expect($ar)->toContain('رقم واحد على الأقل');
+    $this->postJson('/api/v1/auth/register', registration(['password' => 'abcd1234', 'password_confirmation' => 'abcd1234']), apiHeaders())->assertCreated();
+});

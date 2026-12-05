@@ -57,6 +57,7 @@ Route::prefix('v1')->group(function (): void {
         Route::post('calculator/buyer', [ToolsController::class, 'buyer']);
 
         Route::get('units', [UnitsController::class, 'index']);
+        Route::get('unit-facets', [UnitsController::class, 'facets']);
         Route::get('units/{code}', [UnitsController::class, 'show'])->where('code', '[A-Za-z0-9-]{3,16}');
         // The sitemaps' data (phase 8.4): public slugs, dates and public photo copies only.
         Route::get('sitemap', SitemapController::class);

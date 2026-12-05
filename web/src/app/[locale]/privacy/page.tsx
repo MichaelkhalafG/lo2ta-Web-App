@@ -25,7 +25,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
       titleKey="legal.privacy.title"
       sections={[{body: "legal.privacy.body"}, {body: "legal.privacy.id_retention"}, {body: "legal.privacy.cookies"}]}
     />
-      <section className="px-gutter-mobile pb-16 md:px-gutter md:pb-20">
+      <section className="px-gutter-mobile pb-10 md:px-gutter md:pb-12">
         <div className="mx-auto max-w-3xl border-t border-line pt-10">
           <CompanyFacts locale={locale} variant="page" />
         </div>

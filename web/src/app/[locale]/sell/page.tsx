@@ -33,9 +33,9 @@ export default async function SellPage({ params, searchParams }: PageProps<"/[lo
   const error = (await searchParams).error;
 
   return (
-    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-20 md:pb-section">
+    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-12 md:pb-section">
       <Crumbs locale={locale} trail={[[t("metaTitle"), PATH]]} />
-      <div className="mx-auto flex max-w-4xl flex-col gap-12">
+      <div className="mx-auto flex max-w-4xl flex-col gap-8">
         <header className="flex flex-col gap-4">
           <span className="font-mono text-annotation text-text-3" dir="ltr">
             LK-S0

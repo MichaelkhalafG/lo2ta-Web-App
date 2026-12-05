@@ -25,10 +25,10 @@ export default async function CompoundsPage({ params }: PageProps<"/[locale]/com
   const without = compounds.filter((c) => c.units === 0);
 
   return (
-    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-14 md:pb-section">
+    <section className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-8 md:pb-section">
       <Crumbs locale={locale} trail={[[text(texts, "compounds.title"), PATH]]} />
       {withUnits.length > 0 ? <JsonLd data={itemList(withUnits.map((c) => `/compounds/${c.slug}`), locale)} /> : null}
-      <div className="mx-auto flex max-w-7xl flex-col gap-16">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10">
         <header className="flex flex-col gap-4 md:mt-6">
           <span className="font-mono text-annotation text-text-3" dir="ltr">
             LK-P2

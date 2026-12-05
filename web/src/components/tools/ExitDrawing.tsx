@@ -36,7 +36,7 @@ export function ExitDrawing({
   const summary = rows.map((r) => `${r.label}: ${r.value} ${currency}`).join(". ");
 
   return (
-    <figure className="flex flex-col gap-5" aria-label={summary}>
+    <figure className="flex flex-col gap-4 border-y border-line py-5" aria-label={summary}>
       {rows.map((row) => {
         const solid = share(row.from, scale);
         const band = share(row.to, scale) - solid;
@@ -44,23 +44,20 @@ export function ExitDrawing({
 
         return (
           <div key={row.tone} aria-hidden="true" className="flex flex-col gap-1.5">
-            <div className="flex items-baseline justify-between gap-3 text-small">
-              <span className="text-text-2">{row.label}</span>
-              <span className={`font-semibold tabular ${row.tone === "sell" ? "text-gold" : "text-text-1"}`} dir="ltr">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className={`text-small ${row.tone === "paid" ? "text-text-3" : "font-medium text-text-1"}`}>{row.label}</span>
+              <span className={`text-lead font-medium tabular ${row.tone === "sell" ? "text-gold" : row.tone === "paid" ? "text-text-2" : "text-text-1"}`} dir="ltr">
                 {row.value}
               </span>
             </div>
-            <div className="relative h-4">
-              <span className="absolute inset-x-0 top-1/2 h-px bg-line" />
-              <span className={`absolute start-0 top-1/2 h-[length:var(--stroke-measure)] -translate-y-px ${bar}`} style={{ width: `${solid}%` }} />
+            <div className="relative h-3 rounded-full bg-surface-3">
+              <span className={`absolute inset-y-0 start-0 rounded-full ${row.tone === "paid" ? "bg-text-3" : bar}`} style={{ width: `${solid}%` }} />
               {band > 0 ? (
                 <span
-                  className="absolute top-1/2 h-[7px] -translate-y-[3px] border-y border-text-3 bg-[repeating-linear-gradient(135deg,var(--color-line-strong)_0_2px,transparent_2px_6px)]"
+                  className="absolute inset-y-0 border-y border-text-3 bg-[repeating-linear-gradient(135deg,var(--color-line-strong)_0_2px,transparent_2px_6px)]"
                   style={{ insetInlineStart: `${solid}%`, width: `${band}%` }}
                 />
               ) : null}
-              <span className="absolute start-0 top-0 h-4 w-px bg-text-1" />
-              <span className={`absolute top-0 h-4 w-px ${row.tone === "sell" ? "bg-gold" : "bg-text-1"}`} style={{ insetInlineStart: `calc(${share(row.to, scale)}% - 1px)` }} />
             </div>
           </div>
         );

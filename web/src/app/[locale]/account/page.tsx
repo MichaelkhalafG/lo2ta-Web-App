@@ -51,7 +51,7 @@ export default async function AccountOverviewPage({ params }: PageProps<"/[local
         </Link>
       </div>
 
-      <section className="lk-panel flex max-w-2xl flex-col gap-5 p-6 md:p-8">
+      <section className="lk-panel flex max-w-2xl flex-col gap-5 p-5 md:p-7">
         <h2 className="text-h3">{t("details")}</h2>
         <ProfileForm account={account} />
       </section>

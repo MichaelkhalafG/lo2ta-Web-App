@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Enums\AdminRole as AdminRoleCode;
 use App\Models\AdminRole;
 use App\Models\AdminUser;
+use App\Support\Staff\StaffPasswords;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 
@@ -46,10 +47,10 @@ class AdminCreate extends Command
             return self::FAILURE;
         }
 
-        $password = $this->secret('Password (at least 12 characters)');
+        $password = $this->secret('Password (at least 12 characters, with a letter and a number)');
         $again = $this->secret('Password again');
-        if (! is_string($password) || mb_strlen($password) < 12) {
-            $this->error('STOP - the password needs at least 12 characters');
+        if (! is_string($password) || ! StaffPasswords::strongEnough($password)) {
+            $this->error('STOP - the password needs at least 12 characters, with a letter and a number');
 
             return self::FAILURE;
         }

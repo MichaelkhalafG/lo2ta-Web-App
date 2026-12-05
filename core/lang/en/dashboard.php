@@ -280,6 +280,16 @@ return [
         'wrong_current' => 'The current password is not right.',
         'throttled' => 'Too many wrong tries. Try again in :minutes minutes.',
     ],
+    // Live checks under a new password (review round 2026-12-05, note 17): the rule core applies, and the match.
+    'password_checks' => [
+        'length' => 'At least :min characters',
+        'letter' => 'At least one letter',
+        'number' => 'At least one number',
+        'met' => 'done',
+        'unmet' => 'not yet',
+        'match' => 'The passwords match',
+        'no_match' => 'The passwords do not match',
+    ],
     'password_link' => [
         'title_invite' => 'Set your password',
         'title_reset' => 'Choose a new password',

@@ -8,7 +8,7 @@ return [
     'accepted' => 'لازم توافق على :attribute.',
     'array' => 'قيمة :attribute غير صحيحة.',
     'confirmed' => 'تأكيد :attribute غير مطابق.',
-    'distinct' => 'فيه قيمة مكررة في :attribute.',
+    'distinct' => 'توجد قيمة مكررة في :attribute.',
     'email' => 'اكتب :attribute صحيح.',
     'exists' => 'قيمة :attribute غير موجودة.',
     'in' => 'اختيار :attribute غير صحيح.',
@@ -18,17 +18,22 @@ return [
     'max' => [
         'numeric' => ':attribute لازم يكون :max أو أقل.',
         'string' => ':attribute لازم يكون :max حرف أو أقل.',
-        'array' => 'اختار :max أو أقل في :attribute.',
+        'array' => 'اختر :max أو أقل في :attribute.',
     ],
     'min' => [
         'numeric' => ':attribute لازم يكون :min أو أكثر.',
         'string' => ':attribute لازم يكون :min حروف على الأقل.',
-        'array' => 'اختار :min على الأقل في :attribute.',
+        'array' => 'اختر :min على الأقل في :attribute.',
     ],
-    'prohibited' => 'الحقل ده لازم يفضل فاضي.',
+    // Passwords: at least one letter and one number, as the live rules under the field say (review round 2026-12-05).
+    'password' => [
+        'letters' => 'يجب أن تحتوي :attribute على حرف واحد على الأقل.',
+        'numbers' => 'يجب أن تحتوي :attribute على رقم واحد على الأقل.',
+    ],
+    'prohibited' => 'يجب أن يبقى هذا الحقل فارغًا.',
     'required' => ':attribute مطلوب.',
     'string' => 'قيمة :attribute غير صحيحة.',
-    'unique' => ':attribute ده مسجّل قبل كده.',
+    'unique' => ':attribute مسجّل من قبل.',
 
     'custom' => [
         'phone' => [

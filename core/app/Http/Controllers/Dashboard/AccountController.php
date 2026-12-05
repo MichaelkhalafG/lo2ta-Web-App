@@ -41,7 +41,7 @@ class AccountController extends Controller
         $admin = self::me($request);
         $request->validate([
             'current_password' => ['required', 'string', 'max:255'],
-            'password' => ['required', 'string', 'min:'.StaffPasswords::MIN_LENGTH, 'max:255', 'confirmed', 'different:current_password'],
+            'password' => ['required', 'string', StaffPasswords::rule(), 'max:255', 'confirmed', 'different:current_password'],
         ]);
         $key = 'staff-password-change:'.$admin->id;
         if (RateLimiter::tooManyAttempts($key, self::MAX_WRONG)) {

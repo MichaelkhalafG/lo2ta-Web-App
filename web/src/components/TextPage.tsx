@@ -107,9 +107,9 @@ function FaqSheet({ topic, texts, first }: { topic: FaqTopic; texts: Texts; firs
   const heading = `${topic.id}-title`;
 
   return (
-    <section id={topic.id} aria-labelledby={heading} className={`scroll-mt-24 ${first ? "mt-16 md:mt-28" : "mt-section-m md:mt-section"}`}>
+    <section id={topic.id} aria-labelledby={heading} className={`scroll-mt-24 ${first ? "mt-10 md:mt-14" : "mt-section-m md:mt-section"}`}>
       <SheetRule />
-      <div className="mt-10 grid gap-6 md:mt-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+      <div className="mt-10 grid gap-6 md:mt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-10">
         <div className="lk-sc-up flex flex-row items-baseline gap-4 lg:sticky lg:top-28 lg:flex-col lg:items-start lg:gap-3 lg:self-start">
           <span aria-hidden="true" className="text-[3rem] leading-none font-semibold text-text-1 md:text-[6.5rem]" dir="ltr">
             {topic.letter}

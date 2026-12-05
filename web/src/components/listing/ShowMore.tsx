@@ -36,7 +36,7 @@ export function ShowMore({
   return (
     <>
       {cards.length > 0 ? (
-        <div className={list ? "flex flex-col border-b border-line" : "grid gap-x-14 gap-y-16 md:grid-cols-2"}>
+        <div className={list ? "flex flex-col border-b border-line" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"}>
           {cards.map((unit) => (
             <UnitCard key={unit.code} unit={unit} words={words} list={list} />
           ))}

@@ -67,7 +67,7 @@ return [
     ],
     'OverdueSettlement' => [
         'self' => 'المالك يسدّدها قبل التنازل',
-        'deduct' => 'تُخصم من المبلغ اللي يستلمه المالك',
+        'deduct' => 'تُخصم من المبلغ الذي يستلمه المالك',
     ],
     'InstallmentFrequency' => [
         'monthly' => 'شهري',
@@ -127,14 +127,14 @@ return [
         'client' => 'نص العميل',
     ],
     'Readiness' => [
-        'now' => 'جاهز دلوقتي',
+        'now' => 'جاهز الآن',
         'within_3_months' => 'خلال شهر لـ3 شهور',
-        'looking' => 'بتفرّج بس',
+        'looking' => 'أتصفّح فقط',
     ],
     'RequestState' => [
         'new' => 'جديد',
         'contacted' => 'تم التواصل',
-        'matched' => 'اتفتحت صفقة',
+        'matched' => 'فُتحت صفقة',
         'closed' => 'مقفول',
     ],
     // Part 7.5 (Q16, PLAN 2.4).

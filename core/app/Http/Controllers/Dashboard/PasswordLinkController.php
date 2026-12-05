@@ -40,7 +40,7 @@ class PasswordLinkController extends Controller
     public function update(Request $request, string $token, StaffPasswords $passwords, ActivityLogger $log): RedirectResponse
     {
         $request->validate([
-            'password' => ['required', 'string', 'min:'.StaffPasswords::MIN_LENGTH, 'max:255', 'confirmed'],
+            'password' => ['required', 'string', StaffPasswords::rule(), 'max:255', 'confirmed'],
         ]);
         $link = self::tooMany($request) ? null : $passwords->find($token);
         if ($link === null) {

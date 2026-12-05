@@ -31,7 +31,7 @@ const APPROVED_MONEY_KEYS = [
 ];
 
 const APPROVED_CARD_KEYS = [
-    'code', 'slug', 'title', 'main_type', 'sub_type', 'size_m2', 'facade', 'place', 'delivery', 'total_price',
+    'code', 'slug', 'title', 'main_type', 'sub_type', 'size_m2', 'bedrooms', 'facade', 'place', 'delivery', 'total_price',
     'market_price_estimate', 'paid_amount', 'remaining_amount', 'paid_percent', 'owner_from', 'accepts_less',
     'installments', 'is_verified', 'deal_tag', 'is_reserved', 'cover',
 ];

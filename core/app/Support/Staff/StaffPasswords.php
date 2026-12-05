@@ -10,6 +10,7 @@ use App\Support\Mail\Outbox;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 /**
  * Staff passwords (PLAN 2.7, G13, G14). No one types another person's password: an admin sends a one-use link that
@@ -25,6 +26,18 @@ final class StaffPasswords
     public const MIN_LENGTH = 12;
 
     public const SESSION_KEY = 'admin_auth_mark';
+
+    /** The rule for a new staff password (Q41): at least MIN_LENGTH characters, with a letter and a number. */
+    public static function rule(): Password
+    {
+        return Password::min(self::MIN_LENGTH)->letters()->numbers();
+    }
+
+    /** The same rule for the console, where there is no validator: true when the password may be used. */
+    public static function strongEnough(string $password): bool
+    {
+        return mb_strlen($password) >= self::MIN_LENGTH && preg_match('/\pL/u', $password) === 1 && preg_match('/\pN/u', $password) === 1;
+    }
 
     public function __construct(
         private readonly ActivityLogger $log,

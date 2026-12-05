@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 
 import { FormActions } from '@/Components/form/FormActions';
+import { PasswordChecks } from '@/Components/form/PasswordChecks';
 import { PasswordField } from '@/Components/form/PasswordField';
 import { Card, CardContent, CardHeader, CardTitle } from '@/Components/ui/card';
 import DashboardLayout from '@/Layouts/DashboardLayout';
@@ -80,6 +81,7 @@ export default function AccountIndex({ account, minLength }: Props) {
                                 onChange={(v) => form.setData('password_confirmation', v)}
                                 error={form.errors.password_confirmation ?? null}
                             />
+                            <PasswordChecks password={form.data.password} confirm={form.data.password_confirmation} minLength={minLength} />
                             <FormActions processing={form.processing} dirty={form.isDirty} submitLabel={t('account.save_password')} />
                         </form>
                     </CardContent>

@@ -93,9 +93,9 @@ it('seeds reference data add-only and leaves dashboard edits alone', function ()
         // Eng. Enas's story in the feminine (Michael 2026-11-26).
         ->and(SiteText::query()->where('key', 'about.enas.body')->value('ar'))->toContain('كنت مؤمنة')->not->toContain('مؤمن إن')
         ->and(SiteText::query()->where('key', 'about.enas.role')->value('ar'))->toBe('الشريكة المحامية')
-        ->and(SiteText::query()->where('key', 'home.trust.partner_lawyer')->value('ar'))->toBe('الشريكة المحامية')
-        ->and(SiteText::query()->where('key', 'home.trust.step1_sub')->value('ar'))->toBe('بإشراف الشريكة المحامية')
-        ->and(SiteText::query()->where('key', 'home.trust.body')->value('ar'))->toContain('ومحامية تحوّلت لمستثمرة عقارية')
+        ->and(SiteText::query()->where('key', 'home.trust.body')->value('ar'))->toContain('ومحامية تحوّلت إلى مستثمرة عقارية')
+        // The home's partner captions and sub-labels are gone (review round 2026-12-05): the founders show by name.
+        ->and(SiteText::query()->whereIn('key', ['home.trust.step1_sub', 'home.trust.partner_lawyer', 'home.trust.partner_architect'])->count())->toBe(0)
         // No text refers to Eng. Enas in the masculine (Michael 2026-11-26).
         ->and(SiteText::query()->where('ar', 'like', '%محامٍ%')->orWhere('ar', 'like', '%الشريك المحامي%')->orWhere('ar', 'like', '%المحامي الشريك%')->count())->toBe(0)
         // Only the cookie paragraph awaits legal review (asserted above with the client texts).
@@ -126,17 +126,20 @@ it('refuses to seed sample data outside a scratch or test database', function ()
     expect(fn () => $this->seed(SampleSeeder::class))->toThrow(RuntimeException::class, 'STOP');
 });
 
-it('creates a staff account only with a typed password of 12 or more characters', function () {
+it('creates a staff account only with a typed password of 12 or more characters, with a letter and a number', function () {
     $this->seed(ReferenceSeeder::class);
 
-    $this->artisan('admin:create', ['email' => 'boss@example.test', 'name' => 'Boss', '--role' => 'admin'])
-        ->expectsQuestion('Password (at least 12 characters)', 'short')
-        ->expectsQuestion('Password again', 'short')
-        ->assertFailed();
+    foreach (['short-1', 'a-long-enough-pass', '123456789012'] as $weak) {
+        $this->artisan('admin:create', ['email' => 'boss@example.test', 'name' => 'Boss', '--role' => 'admin'])
+            ->expectsQuestion('Password (at least 12 characters, with a letter and a number)', $weak)
+            ->expectsQuestion('Password again', $weak)
+            ->assertFailed();
+    }
+    expect(AdminUser::query()->where('email', 'boss@example.test')->exists())->toBeFalse();
 
     $this->artisan('admin:create', ['email' => 'boss@example.test', 'name' => 'Boss', '--role' => 'admin'])
-        ->expectsQuestion('Password (at least 12 characters)', 'a-long-enough-pass')
-        ->expectsQuestion('Password again', 'a-long-enough-pass')
+        ->expectsQuestion('Password (at least 12 characters, with a letter and a number)', 'a-long-enough-pass-7')
+        ->expectsQuestion('Password again', 'a-long-enough-pass-7')
         ->assertSuccessful();
 
     expect(AdminUser::query()->where('email', 'boss@example.test')->sole()->isAdmin())->toBeTrue();

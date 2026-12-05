@@ -12,7 +12,7 @@ export default function RootNotFound() {
     <html lang="ar" dir="rtl">
       <body style={{ margin: 0, background: "#090C11", color: "#EDF1F6" }}>
         <main style={{ maxWidth: 560, margin: "15vh auto", padding: "0 20px", fontFamily: "system-ui, sans-serif", lineHeight: 1.7 }}>
-          <h1 style={{ fontSize: 28, margin: "0 0 8px" }}>الصفحة دي مش موجودة</h1>
+          <h1 style={{ fontSize: 28, margin: "0 0 8px" }}>هذه الصفحة غير موجودة</h1>
           <p lang="en" dir="ltr" style={{ color: "#AEB9C8", margin: 0 }}>
             This page does not exist.
           </p>

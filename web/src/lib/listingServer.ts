@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/routing";
 import { coreFind } from "./core";
-import { filterQuery, type CompoundIndexItem, type CompoundPage, type Filters, type ListMeta, type UnitCard, type UnitDetail } from "./listing";
+import { filterQuery, type CompoundIndexItem, type CompoundPage, type Facets, type Filters, type ListMeta, type UnitCard, type UnitDetail } from "./listing";
 
 /*
  * Server reads for the public listing pages. Cached for 60 seconds (PLAN D23): a newly published unit shows within a
@@ -35,4 +35,11 @@ export async function compoundPage(slug: string, locale: Locale): Promise<Compou
   }
 
   return (await coreFind<{ data: CompoundPage }>(`compound-pages/${slug}`, locale, ["places", "units"], LISTING_SECONDS))?.data ?? null;
+}
+
+const NO_FACETS: Facets = { total: 0, verified: 0, deal: 0, types: {}, places: {}, place_count: 0, compounds: [], developers: [], bedrooms: {}, delivery_years: {}, delivery_statuses: {} };
+
+/** The counts behind the home figures and the opportunities filters (review round 2026-12-05). */
+export async function unitFacets(locale: Locale): Promise<Facets> {
+  return (await coreFind<{ data: Facets }>("unit-facets", locale, ["units", "places"], LISTING_SECONDS))?.data ?? NO_FACETS;
 }

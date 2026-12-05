@@ -2,6 +2,7 @@ import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { KeyRound, Loader2 } from 'lucide-react';
 import { useEffect } from 'react';
 
+import { PasswordChecks } from '@/Components/form/PasswordChecks';
 import { PasswordField } from '@/Components/form/PasswordField';
 import { Wordmark } from '@/Components/shell/Wordmark';
 import { Alert } from '@/Components/ui/alert';
@@ -85,6 +86,7 @@ export default function SetPassword({ token, purpose, name, minLength }: Props) 
                                 onChange={(v) => form.setData('password_confirmation', v)}
                                 error={form.errors.password_confirmation ?? null}
                             />
+                            <PasswordChecks password={form.data.password} confirm={form.data.password_confirmation} minLength={minLength} />
                             <Button type="submit" className="w-full gap-2" disabled={form.processing}>
                                 {form.processing ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <KeyRound className="h-4 w-4" aria-hidden="true" />}
                                 {t('password_link.submit')}

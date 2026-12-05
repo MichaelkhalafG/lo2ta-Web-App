@@ -32,7 +32,7 @@ export default async function AccountRequestsPage({ params }: PageProps<"/[local
   return (
     <AccountPage label="LK-U4" title={t("title")} intro={t("intro")}>
       {rows.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 lk-panel p-6 md:p-8">
+        <div className="flex flex-col items-start gap-4 lk-panel p-5 md:p-7">
           <p className="text-body text-text-2">{t("empty")}</p>
           <Link href="/opportunities" className="inline-flex min-h-control-md items-center text-small text-text-1 underline underline-offset-4">
             {t("browse")}

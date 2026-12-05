@@ -24,7 +24,7 @@ export function ContentPage({
   children: ReactNode;
 }) {
   return (
-    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-16 md:pb-section">
+    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-10 md:pb-section">
       <header className="flex max-w-4xl flex-col gap-6 md:mt-6">
         <span className="font-mono text-annotation text-text-3" dir="ltr">
           {label}
@@ -37,10 +37,10 @@ export function ContentPage({
         children
       ) : (
         <>
-          <SheetRule className="mt-14 md:mt-20" />
-          <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          <SheetRule className="mt-8 md:mt-12" />
+          <div className="mt-8 grid gap-10 md:mt-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-10">
             <div aria-hidden="true" className="hidden lg:block" />
-            <div className="lk-content lk-sc-up flex max-w-[46rem] flex-col gap-12 text-lead text-text-2">{children}</div>
+            <div className="lk-content lk-sc-up flex max-w-[46rem] flex-col gap-8 text-lead text-text-2">{children}</div>
           </div>
         </>
       )}

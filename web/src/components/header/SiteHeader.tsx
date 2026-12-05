@@ -35,17 +35,17 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header data-site-chrome className="relative z-30 bg-bg-0">
+    <header data-site-chrome className="relative z-30 border-b border-line bg-bg-0">
       <a
         href="#main"
         className="absolute start-4 top-2 z-50 -translate-y-24 rounded-sm bg-gold px-4 py-2 text-on-gold focus:translate-y-0"
       >
         {t("skip")}
       </a>
-      <div className="flex h-[4.5rem] items-center justify-between gap-6 px-gutter-mobile xl:h-[6.5rem] xl:px-gutter">
+      <div className="flex h-[4.5rem] items-center justify-between gap-6 px-gutter-mobile xl:h-[5.5rem] xl:px-gutter">
         <div className="flex items-center gap-10">
           <Link href="/" aria-label={t("homeLink")} className="flex min-h-11 items-center">
-            <Wordmark alt="" className="h-[3.25rem] xl:h-[4.75rem]" />
+            <Wordmark alt="" className="h-[3.25rem] xl:h-[4.25rem]" />
           </Link>
           <nav aria-label={t("main")} className="hidden items-center gap-1.5 text-[0.875rem] whitespace-nowrap text-text-2 xl:flex">
             {directLinks.map((key) => (

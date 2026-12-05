@@ -63,25 +63,25 @@
   /* size / line-height / weight — phone size in the comment */
   --lk-text-hero: 88px;          --lk-leading-hero: 1.2;          --lk-weight-hero: 300;         /* Home hero. Phone 44px. */
   --lk-text-hero-light: 54px;    --lk-leading-hero-light: 1.45;   --lk-weight-hero-light: 200;   /* The hero's quieter second line. Phone 40px. */
-  --lk-text-display: 76px;       --lk-leading-display: 1.25;      --lk-weight-display: 300;      /* Story page titles. Phone 36px. */
-  --lk-text-section: 56px;       --lk-leading-section: 1.3;       --lk-weight-section: 300;      /* Home and story section titles. Phone 32px. */
-  --lk-text-h1: 54px;            --lk-leading-h1: 1.35;           --lk-weight-h1: 300;           /* Page and unit titles. Phone 30px. */
-  --lk-text-h2: 34px;            --lk-leading-h2: 1.3;            --lk-weight-h2: 300;           /* Section titles inside a page. Phone 26px. */
+  --lk-text-display: 48px;       --lk-leading-display: 1.25;      --lk-weight-display: 300;      /* Story page titles. Phone 30px (REV 6). */
+  --lk-text-section: 36px;       --lk-leading-section: 1.3;       --lk-weight-section: 300;      /* Home and story section titles. Phone 26px (REV 6). */
+  --lk-text-h1: 40px;            --lk-leading-h1: 1.3;            --lk-weight-h1: 300;           /* Page and unit titles. Phone 26px (REV 6). */
+  --lk-text-h2: 28px;            --lk-leading-h2: 1.35;           --lk-weight-h2: 300;           /* Section titles inside a page. Phone 22px (REV 6). */
   --lk-text-h3: 20px;            --lk-leading-h3: 1.55;           --lk-weight-h3: 400;           /* Card and row titles. */
   --lk-text-lead: 17px;          --lk-leading-lead: 1.9;          --lk-weight-lead: 400;
   --lk-text-body: 15px;          --lk-leading-body: 1.85;         --lk-weight-body: 400;
   --lk-text-small: 13px;         --lk-leading-small: 1.7;         --lk-weight-small: 400;
-  --lk-text-price: 52px;         --lk-leading-price: 1.05;        --lk-weight-price: 300;        /* Contract price on the unit page (gold). Phone 40px. */
-  --lk-text-price-card: 34px;    --lk-leading-price-card: 1;      --lk-weight-price-card: 300;   /* Contract price on a card. Phone 28px. */
+  --lk-text-price: 44px;         --lk-leading-price: 1.05;        --lk-weight-price: 300;        /* Contract price on the unit page (gold). Phone 34px (REV 6). */
+  --lk-text-price-card: 28px;    --lk-leading-price-card: 1;      --lk-weight-price-card: 300;   /* Contract price on a card. Phone 24px (REV 6). */
   --lk-text-annotation: 12px;    --lk-leading-annotation: 1.4;    --lk-weight-annotation: 500;   /* Mono. Never below 11px. */
   --lk-tracking-display: -0.01em;
   --lk-tracking-wordmark: 0.24em;
 
   /* ---------- Spacing (4px base) ---------- */
-  --lk-gutter: 64px;             /* Desktop page margin (was 48). */
-  --lk-gutter-mobile: 24px;      /* Phone page margin (was 20). */
-  --lk-section: 160px;           /* Vertical rhythm between home and story sections (was 96). */
-  --lk-section-mobile: 96px;
+  --lk-gutter: 40px;             /* Desktop page margin, growing so the content stays within 1344px (REV 6, was 64). */
+  --lk-gutter-mobile: 20px;      /* Phone page margin (REV 6, was 24). */
+  --lk-section: 88px;            /* Vertical rhythm between sections (REV 6 dense, was 160). */
+  --lk-section-mobile: 56px;     /* (REV 6, was 96) */
   --lk-control-xl: 56px;         /* Primary and secondary buttons on wide screens. */
   --lk-control-lg: 52px;         /* Fields; buttons on phones. */
   --lk-control-md: 44px;         /* Tabs, compact buttons, menu rows. Minimum touch target on phones. */

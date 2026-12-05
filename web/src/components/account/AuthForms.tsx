@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { forgotAction, loginAction, registerAction, resetAction, type FormState } from "@/lib/actions/account";
 import { returnQuery } from "@/lib/intent";
 import { Field, Honeypot, Notice, Submit } from "./Form";
+import { NewPasswordFields, PasswordField } from "./PasswordFields";
 import { useFocusFirstError } from "@/lib/useFocusFirstError";
 
 const initial: FormState = {};
@@ -45,7 +46,7 @@ export function LoginForm({ next, intent, resetDone }: { next: string; intent: s
         defaultValue={state.values?.email ?? ""}
         error={state.errors?.email}
       />
-      <Field label={t("fields.password")} name="password" type="password" dir="ltr" autoComplete="current-password" required error={state.errors?.password} />
+      <PasswordField label={t("fields.password")} name="password" autoComplete="current-password" error={state.errors?.password} />
       <Link href="/forgot-password" className="inline-flex min-h-control-md items-center self-start text-small text-text-2 underline underline-offset-4 hover:text-text-1">
         {t("login.forgot")}
       </Link>
@@ -97,18 +98,7 @@ export function RegisterForm({ next, intent }: { next: string; intent: string | 
         defaultValue={state.values?.phone ?? ""}
         error={e.phone}
       />
-      <Field
-        label={t("fields.password")}
-        name="password"
-        type="password"
-        dir="ltr"
-        autoComplete="new-password"
-        required
-        minLength={8}
-        hint={t("register.passwordHint")}
-        error={e.password}
-      />
-      <Field label={t("fields.passwordConfirm")} name="password_confirmation" type="password" dir="ltr" autoComplete="new-password" required />
+      <NewPasswordFields label={t("fields.password")} confirmLabel={t("fields.passwordConfirm")} error={e.password} confirmError={e.password_confirmation} />
       <div className="flex flex-col gap-2">
         <label className="flex min-h-control-md items-start gap-3 py-1 text-small text-text-2">
           <input type="checkbox" name="terms" required className="mt-0.5 size-5 shrink-0 accent-[var(--color-text-1)]" aria-invalid={e.terms ? true : undefined} />
@@ -184,8 +174,7 @@ export function ResetForm({ token, email }: { token: string; email: string }) {
       <input type="hidden" name="token" value={token} />
       {e.email ? <Notice tone="error">{e.email}</Notice> : null}
       <Field label={t("fields.email")} name="email" type="email" dir="ltr" autoComplete="username" required defaultValue={state.values?.email ?? email} />
-      <Field label={t("fields.newPassword")} name="password" type="password" dir="ltr" autoComplete="new-password" required minLength={8} hint={t("register.passwordHint")} error={e.password} />
-      <Field label={t("fields.passwordConfirm")} name="password_confirmation" type="password" dir="ltr" autoComplete="new-password" required />
+      <NewPasswordFields label={t("fields.newPassword")} confirmLabel={t("fields.passwordConfirm")} error={e.password} confirmError={e.password_confirmation} />
       <Submit pendingLabel={t("pending")}>{t("reset.submit")}</Submit>
     </form>
   );

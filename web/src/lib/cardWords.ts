@@ -5,7 +5,7 @@ import { siteTexts, text } from "@/lib/core";
 
 /** The card's words in one language, read on the server and handed to cards rendered in the browser too. */
 export async function cardWords(locale: Locale): Promise<CardWords> {
-  const [t, texts] = await Promise.all([getTranslations({ locale, namespace: "listing.card" }), siteTexts("listing", locale)]);
+  const [t, u, texts] = await Promise.all([getTranslations({ locale, namespace: "listing.card" }), getTranslations({ locale, namespace: "listing.unit" }), siteTexts("listing", locale)]);
 
   return {
     verified: t("verified"),
@@ -24,5 +24,7 @@ export async function cardWords(locale: Locale): Promise<CardWords> {
     sides: { north: t("sides.north"), east: t("sides.east"), south: t("sides.south"), west: t("sides.west") },
     egp: t("egp"),
     photosReview: text(texts, "listing.photos_review"),
+    bedrooms: t("bedrooms"),
+    size: u("size"),
   };
 }

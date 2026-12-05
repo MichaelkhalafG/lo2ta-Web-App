@@ -43,7 +43,8 @@ const CODE = "LK-NC-0124";
  */
 export function HomeHero({ contract, today, words }: { contract: number; today: number; words: Words }) {
   const find = today - contract;
-  const floors = 7;
+  // Six floors (review round 2026-12-05: the hero one floor shorter, nothing lost).
+  const floors = 6;
   // At least one floor of contract and two of find: each figure then stands on a rule of its own (X16).
   const contractFloors = Math.max(1, Math.min(floors - 2, Math.round((floors * contract) / today)));
   const findFloors = floors - contractFloors;
@@ -132,8 +133,9 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
           {/* The headline, the lead and the actions, at the reading start. */}
           <div className="absolute inset-y-0 start-0 w-[calc(100%-38rem)]">
             {/* The page's one <h1> is the phone façade's (what search engines read first); this is the same heading.
-                Each line stands on a floor of the sheet. */}
-            <div role="heading" aria-level={1} className="lk-h-fade absolute start-0 flex flex-col" style={{ top: contractTop, ...delay(0.2) }}>
+                It starts at the sheet's top rule and reads across the same floors as the figures (Michael, review round
+                2026-12-05): the first line on the floor of today's price, the second on the find's gold floor. */}
+            <div role="heading" aria-level={1} className="lk-h-fade absolute start-0 flex flex-col" style={{ top: contractTop - 2 * FLOOR, ...delay(0.2) }}>
               <span className="flex h-20 items-end">
                 <span className="lk-hero-line lk-on-rule text-hero whitespace-nowrap">
                   {words.title1} {words.title2}
@@ -143,8 +145,9 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
                 <span className="lk-hero-line lk-on-rule text-hero-light whitespace-nowrap text-text-2">{words.title3}</span>
               </span>
             </div>
-            {/* The lead starts on its floor; the actions follow it, so a longer lead can never cover them. */}
-            <div className="lk-h-fade absolute start-0 flex max-w-[34rem] flex-col gap-4" style={{ top: contractTop + 3 * FLOOR, ...delay(0.45) }}>
+            {/* The lead's first line on the contract price's floor (two lines a floor); the actions follow it, so a
+                longer lead can never cover them. */}
+            <div className="lk-h-fade absolute start-0 flex max-w-[34rem] flex-col gap-4" style={{ top: contractTop + FLOOR, ...delay(0.45) }}>
               <p className="lk-hero-lead lk-from-rule text-lead leading-10 text-text-2">{words.lead}</p>
               <div className="flex items-center gap-8">
                 <ArrowButton href={paths.opportunities}>{words.ctaPrimary}</ArrowButton>

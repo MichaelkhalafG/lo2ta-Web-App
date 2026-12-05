@@ -45,7 +45,7 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'min:2', 'max:120', PlainLine::RULE],
             'email' => ['required', 'string', 'email', 'max:190'],
             'phone' => ['required', 'string', 'max:30'],
-            'password' => ['required', 'string', 'confirmed', PasswordRule::min(8)],
+            'password' => ['required', 'string', 'confirmed', PasswordRule::min(8)->letters()->numbers()],
             'terms' => ['accepted'],
             'website' => ['prohibited'],
         ]);
@@ -150,7 +150,7 @@ class AuthController extends Controller
         $request->validate([
             'token' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:190'],
-            'password' => ['required', 'string', 'confirmed', PasswordRule::min(8)],
+            'password' => ['required', 'string', 'confirmed', PasswordRule::min(8)->letters()->numbers()],
         ]);
         $this->limit('reset:'.ClientIp::of($request), 10);
 

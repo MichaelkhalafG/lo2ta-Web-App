@@ -38,6 +38,8 @@ class UnitCardResource extends JsonResource
             'main_type' => self::choice($unit->main_type, $locale),
             'sub_type' => self::choice($unit->sub_type, $locale),
             'size_m2' => $unit->size_m2,
+            // Shown on the unit page already; the card shows it at a glance (review round 2026-12-05).
+            'bedrooms' => $unit->bedrooms,
             'facade' => UnitResource::facadeOf($unit->facade),
             // District and area by name (PLAN 2.5): the most specific level first.
             'place' => $area instanceof Area ? array_values(array_filter([

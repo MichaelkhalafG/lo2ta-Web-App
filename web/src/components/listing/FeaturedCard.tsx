@@ -16,7 +16,7 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
   const facade = unit.facade?.map((s) => words.sides[s] ?? s).join(" ");
 
   return (
-    <article className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-start lg:gap-16">
+    <article className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-start lg:gap-10">
       <Link href={href} className="lk-photo lk-photo-fade block rounded-xl lg:order-2" tabIndex={-1} aria-hidden="true">
         {unit.cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core

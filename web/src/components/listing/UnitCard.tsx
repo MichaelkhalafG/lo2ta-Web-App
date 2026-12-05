@@ -1,5 +1,6 @@
 import { Arrow } from "@/components/Arrow";
 import { DimensionLine } from "@/components/DimensionLine";
+import { AreaIcon, BedIcon, KeyIcon } from "@/components/Icons";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Link } from "@/i18n/navigation";
 import { money, monthYear, type UnitCard as Card } from "@/lib/listing";
@@ -32,6 +33,8 @@ export type CardWords = {
   egp: string;
   /** The photo placeholder's line (site text listing.photos_review). */
   photosReview: string;
+  bedrooms: string;
+  size: string;
 };
 
 export function VerifiedBadge({ label }: { label: string }) {
@@ -56,7 +59,7 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
   const badges = unit.is_verified || unit.deal_tag || unit.is_reserved;
 
   const photo = (
-    <Link href={href} tabIndex={-1} aria-hidden="true" className={`lk-photo block ${list ? "rounded-sm" : ""} ${badges && !list ? "lk-photo-fade" : ""}`}>
+    <Link href={href} tabIndex={-1} aria-hidden="true" className={`lk-photo block rounded-sm ${badges && !list ? "lk-photo-fade" : ""}`}>
       {unit.cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core; next/image would add a second copy
         <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="absolute inset-0 size-full object-cover" />
@@ -77,7 +80,7 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
   const meta = (
     <span className="text-micro text-text-3">
       {unit.main_type?.label}
-      {unit.size_m2 ? (
+      {list && unit.size_m2 ? (
         <>
           {" · "}
           <span dir="ltr" className="[unicode-bidi:isolate]">
@@ -94,8 +97,9 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
     </span>
   );
   const title = (
-    <h3 className={list ? "text-[1.0625rem] leading-[1.55] font-medium" : "text-h3"}>
-      <Link href={href} className="hover:opacity-82">
+    <h3 className={list ? "text-[1.0625rem] leading-[1.55] font-medium" : "line-clamp-2 text-[1.0625rem] leading-[1.55] font-medium"}>
+      {/* The inline padding lifts the tap area to 26 px without moving the line (H13, 24 px minimum). */}
+      <Link href={href} className="py-[3px] hover:opacity-82">
         {unit.title}
       </Link>
     </h3>
@@ -103,7 +107,7 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
   const place = (
     <p className="text-small text-text-2">
       {unit.place.join("، ")}
-      {delivery ? (
+      {list && delivery ? (
         <>
           {` · ${words.delivery} `}
           <span dir="ltr" className="tabular [unicode-bidi:isolate]">
@@ -158,6 +162,30 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
     </div>
   );
 
+  // The facts a buyer scans first (review round 2026-12-05): bedrooms, size and delivery, each with its icon; the
+  // words stay for screen readers.
+  const factList = [
+    unit.bedrooms ? { icon: <BedIcon />, label: words.bedrooms, value: String(unit.bedrooms) } : null,
+    unit.size_m2 ? { icon: <AreaIcon />, label: words.size, value: `${Number(unit.size_m2)} m²` } : null,
+    delivery ? { icon: <KeyIcon />, label: words.delivery, value: delivery } : null,
+  ].filter((f) => f !== null);
+  const facts =
+    factList.length > 0 ? (
+      <dl className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-small text-text-2">
+        {factList.map((f) => (
+          <div key={f.label} className="flex items-center gap-1.5">
+            <dt className="text-text-3">
+              {f.icon}
+              <span className="sr-only">{f.label}</span>
+            </dt>
+            <dd dir="ltr" className="tabular [unicode-bidi:isolate]">
+              {f.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    ) : null;
+
   if (list) {
     return (
       <article className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 gap-y-5 border-t border-line py-6 lg:grid-cols-[148px_minmax(0,1.35fr)_196px_minmax(0,1fr)_184px] lg:items-center lg:gap-x-8">
@@ -184,22 +212,27 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
     );
   }
 
+  // The grid card (review round 2026-12-05): one surface holding the photo and everything under it, the facts row
+  // under the title, the price and its dimension line on a hairline, the installments and the link at the foot.
   return (
-    <article className="flex flex-col">
+    <article className="flex flex-col rounded-lg bg-surface-1 p-2 transition-colors hover:bg-surface-2">
       {photo}
-      <div className="mt-[22px] flex items-baseline justify-between gap-3">
-        {meta}
-        {code}
+      <div className="flex flex-1 flex-col gap-3 px-2.5 pt-3.5 pb-1">
+        <div className="flex items-baseline justify-between gap-3">
+          {meta}
+          {code}
+        </div>
+        <div className="flex flex-col gap-1">
+          {title}
+          {place}
+        </div>
+        {facts}
+        <div className="mt-auto flex flex-col gap-4 border-t border-line pt-3.5">
+          {price}
+          {line}
+        </div>
+        {footer}
       </div>
-      <div className="mt-2.5 flex flex-col gap-1">
-        {title}
-        {place}
-      </div>
-      <div className="lk-panel mt-6 flex flex-col gap-6 px-[22px] pt-[22px] pb-5">
-        {price}
-        {line}
-      </div>
-      <div className="mt-2 px-1">{footer}</div>
     </article>
   );
 }

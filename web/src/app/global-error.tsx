@@ -12,13 +12,13 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
     <html lang="ar" dir="rtl">
       <body style={{ margin: 0, background: "#090C11", color: "#EDF1F6" }}>
         <main style={box}>
-          <h1 style={{ fontSize: 28, margin: "0 0 8px" }}>حصلت مشكلة عندنا</h1>
-          <p style={{ color: "#AEB9C8", margin: 0 }}>الصفحة ما اتحمّلتش. جرّب تاني بعد شوية.</p>
+          <h1 style={{ fontSize: 28, margin: "0 0 8px" }}>حدثت مشكلة لدينا</h1>
+          <p style={{ color: "#AEB9C8", margin: 0 }}>لم تُحمَّل الصفحة. حاول مرة أخرى بعد قليل.</p>
           <p lang="en" dir="ltr" style={{ color: "#AEB9C8", margin: "16px 0 0" }}>
             Something went wrong on our side. Try again in a moment.
           </p>
           <button type="button" onClick={reset} style={button}>
-            جرّب تاني · Try again
+            حاول مرة أخرى · Try again
           </button>
         </main>
       </body>

@@ -27,7 +27,7 @@ export default async function AccountUnitsPage({ params }: PageProps<"/[locale]/
   return (
     <AccountPage label="LK-U2" title={t("title")} intro={t("intro")}>
       {units.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 lk-panel p-6 md:p-8">
+        <div className="flex flex-col items-start gap-4 lk-panel p-5 md:p-7">
           <p className="text-body text-text-2">{t("empty")}</p>
           <Link href="/sell" className="lk-btn lk-btn-gold">
             {t("sell")}

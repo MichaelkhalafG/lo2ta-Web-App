@@ -59,7 +59,7 @@ function Rail({ current }: { current: number }) {
   const leave = useLeave();
 
   return (
-    <nav aria-label={t("label")} className="hidden border-e border-line py-8 lg:flex lg:flex-col">
+    <nav aria-label={t("label")} className="hidden border-e border-line py-6 lg:flex lg:flex-col">
       <ol className="flex flex-col">
         {Array.from({ length: STEPS }, (_, i) => i + 1).map((n) => {
           const state = stepState(n, current, unit.step_reached);
@@ -278,13 +278,13 @@ export function WizardFrame({
 
         <div className={`grid flex-1 ${aside ? "lg:grid-cols-[15rem_minmax(0,1fr)_21rem]" : "lg:grid-cols-[15rem_minmax(0,1fr)]"}`}>
           <Rail current={step} />
-          <section id="step" tabIndex={-1} aria-labelledby="step-title" className="flex min-w-0 flex-col gap-8 px-gutter-mobile pt-6 pb-10 outline-none md:px-gutter lg:max-w-[52rem] lg:py-10">
+          <section id="step" tabIndex={-1} aria-labelledby="step-title" className="flex min-w-0 flex-col gap-6 px-gutter-mobile pt-5 pb-10 outline-none md:px-gutter lg:max-w-[52rem] lg:py-8">
             {/* The text pages' header (redesign 2026-12-05): the sheet number, the title, the intro, the sheet's rule. */}
-            <header className="flex flex-col gap-4">
+            <header className="flex flex-col gap-3">
               <span aria-hidden="true" className="font-mono text-annotation text-text-3" dir="ltr">
                 {String(step).padStart(2, "0")} / {String(STEPS).padStart(2, "0")}
               </span>
-              <h1 id="step-title" className="text-h1-m md:text-[2.75rem] md:leading-[1.2]">{title}</h1>
+              <h1 id="step-title" className="text-h1-m md:text-h1">{title}</h1>
               {intro ? <p className="max-w-2xl text-lead text-text-2">{intro}</p> : null}
             </header>
             <SheetRule />
@@ -292,7 +292,7 @@ export function WizardFrame({
             {children}
           </section>
           {aside ? (
-            <aside className={`flex-col gap-4 px-gutter-mobile pb-10 md:px-gutter lg:border-s lg:border-line lg:px-6 lg:py-10 ${dock ? "hidden lg:flex" : "flex"}`}>
+            <aside className={`flex-col gap-4 px-gutter-mobile pb-10 md:px-gutter lg:border-s lg:border-line lg:px-6 lg:py-8 ${dock ? "hidden lg:flex" : "flex"}`}>
               <div className="flex flex-col gap-4 lg:sticky lg:top-6">{aside}</div>
             </aside>
           ) : null}

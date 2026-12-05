@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FOUNDERS, FounderPortrait } from "@/components/Founders";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Body, SheetRule } from "@/components/ContentPage";
@@ -12,8 +13,6 @@ export const revalidate = 300;
 
 const PATH = "/about";
 const LABEL = "LK-A2";
-
-const FOUNDERS = ["tawfik", "enas"] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const locale = await pageLocale(params);
@@ -40,38 +39,40 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   const sheet = (n: number) => ({ label: unit("code"), n, total });
 
   return (
-    <article className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-16 md:pb-section">
+    <article className="px-gutter-mobile pt-6 pb-section-m lg:px-gutter">
       <Crumbs locale={locale} trail={[[t("title"), PATH]]} />
-      <header className="flex max-w-4xl flex-col gap-6 md:mt-6">
-        <span className="font-mono text-annotation text-text-3" dir="ltr">
-          {LABEL}
-        </span>
-        <h1 className="text-display-m md:text-display">{t("title")}</h1>
-        <p className="max-w-3xl text-[1.1875rem] leading-[1.85] text-text-2 md:text-[1.375rem]">{t("intro")}</p>
+      <header className="grid gap-4 pt-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-12">
+        <div className="flex flex-col gap-3">
+          <span className="font-mono text-annotation text-text-3" dir="ltr">
+            {LABEL}
+          </span>
+          <h1 className="text-display-m md:text-display">{t("title")}</h1>
+        </div>
+        <p className="text-[1.1875rem] leading-[1.8] text-text-1 md:text-[1.375rem]">{t("intro")}</p>
       </header>
 
-      <Chapter id="about-problem" title={t("chapter_problem")} sheet={sheet(1)}>
-        <Story paragraphs={story.slice(0, half)} />
-      </Chapter>
-
-      {story.length > half ? (
-        <Chapter id="about-idea" title={t("chapter_idea")} sheet={sheet(2)}>
-          <Story paragraphs={story.slice(half)} />
+      {/* The platform story's two halves side by side on wide screens: the problem, then the idea. */}
+      <div className="grid gap-x-12 lg:grid-cols-2">
+        <Chapter id="about-problem" title={t("chapter_problem")} sheet={sheet(1)}>
+          <Story paragraphs={story.slice(0, half)} />
         </Chapter>
-      ) : null}
+        {story.length > half ? (
+          <Chapter id="about-idea" title={t("chapter_idea")} sheet={sheet(2)}>
+            <Story paragraphs={story.slice(half)} />
+          </Chapter>
+        ) : null}
+      </div>
 
       <Chapter id="about-how" title={t("how_title")} sheet={sheet(3)} wide>
         {howList && howList.kind === "list" ? (
-          <ol className="flex flex-col">
+          <ol className="grid gap-4 md:grid-cols-3">
             {howList.items.map((item, i) => (
-              <li key={i} className={`grid gap-4 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 ${i > 0 ? "border-t border-line" : ""}`}>
-                <div className="flex flex-col gap-3">
-                  <span className="font-mono text-annotation text-text-3" dir="ltr">
-                    {String(i + 1).padStart(2, "0")} / {String(howList.items.length).padStart(2, "0")}
-                  </span>
-                  {item.lead ? <h3 className="text-h2-m text-text-1 md:text-[1.75rem] md:leading-[1.4]">{item.lead}</h3> : null}
-                </div>
-                <p className="text-body text-text-2 md:pt-8">{item.text}</p>
+              <li key={i} className="flex flex-col gap-3 rounded-lg bg-surface-1 p-5 md:p-6">
+                <span className="font-mono text-annotation text-text-3" dir="ltr">
+                  {String(i + 1).padStart(2, "0")} / {String(howList.items.length).padStart(2, "0")}
+                </span>
+                {item.lead ? <h3 className="text-h3 font-medium text-text-1 md:text-[1.25rem] md:leading-[1.5]">{item.lead}</h3> : null}
+                <p className="text-small text-text-2">{item.text}</p>
               </li>
             ))}
           </ol>
@@ -79,7 +80,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           <Body text={t("how")} headingLevel={3} />
         )}
         {howRest.length > 0 ? (
-          <div className="lk-sc-up mt-10 flex max-w-[46rem] flex-col gap-6 border-t border-line pt-12 text-[1.375rem] leading-[1.75] font-light text-text-1 md:text-[1.75rem]">
+          <div className="lk-sc-up mt-6 grid gap-6 border-t border-line pt-6 text-[1.1875rem] leading-[1.75] font-light text-text-1 md:grid-cols-2 md:gap-12 md:text-[1.375rem]">
             {howRest.map((b, i) => (b.kind === "paragraph" ? <p key={i}>{b.inline.lead ? `${b.inline.lead} ${b.inline.text}` : b.inline.text}</p> : null))}
           </div>
         ) : null}
@@ -92,13 +93,16 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             <span key={c} aria-hidden="true" className={`absolute -m-px size-4 border-text-3 ${c}`} />
           ))}
           {FOUNDERS.map((key, i) => (
-            <section key={key} aria-labelledby={`founder-${key}`} className={`lk-content flex flex-col gap-6 p-6 md:p-10 ${i > 0 ? "border-t border-line md:border-t-0 md:border-s" : ""}`}>
-              <Portrait name={key} alt={`${t(`${key}.name`)}${locale === "ar" ? "، " : ", "}${t(`${key}.role`)}`} />
-              <header className="flex flex-col gap-2">
-                <h3 id={`founder-${key}`} className="text-h2-m text-text-1 md:text-h2">
-                  {t(`${key}.name`)}
-                </h3>
-                <p className="text-small text-text-3">{t(`${key}.role`)}</p>
+            <section key={key} aria-labelledby={`founder-${key}`} className={`lk-content flex flex-col gap-5 p-5 md:p-8 ${i > 0 ? "border-t border-line md:border-t-0 md:border-s" : ""}`}>
+              {/* The portrait beside the name: the same for both founders, side by side and equal. */}
+              <header className="flex items-end gap-5">
+                <FounderPortrait name={key} alt={`${t(`${key}.name`)}${locale === "ar" ? "، " : ", "}${t(`${key}.role`)}`} className="aspect-[4/5] w-28 rounded-md md:w-36" sizes="(min-width: 768px) 144px, 112px" />
+                <span className="flex flex-col gap-1.5 pb-1">
+                  <h3 id={`founder-${key}`} className="text-h2-m text-text-1 md:text-h2">
+                    {t(`${key}.name`)}
+                  </h3>
+                  <span className="text-small text-text-3">{t(`${key}.role`)}</span>
+                </span>
               </header>
               <p className="text-[1.25rem] leading-[1.7] font-light text-text-1">{t(`${key}.title`)}</p>
               <div className="text-body text-text-2">
@@ -115,10 +119,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 /** One chapter of the sheet: the rule, the sheet number, the title at the reading start and the content beside it. */
 function Chapter({ id, title, sheet, wide = false, children }: { id: string; title: string; sheet: { label: string; n: number; total: number }; wide?: boolean; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-section-m md:mt-section">
+    <section aria-labelledby={id} className="mt-section-m">
       <SheetRule />
-      <div className={`mt-12 grid gap-10 md:mt-16 ${wide ? "" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"}`}>
-        <div className="lk-sc-up flex flex-col items-start gap-6">
+      <div className="mt-6 flex flex-col gap-6">
+        <div className={`lk-sc-up flex items-start gap-x-6 gap-y-4 ${wide ? "flex-wrap items-center" : "flex-col"}`}>
           <dl className="grid grid-cols-[auto_auto] items-center rounded-xs border border-frame text-small">
             <dt className="border-e border-line px-3.5 py-2 text-text-3">{sheet.label}</dt>
             <dd className="px-3.5 py-2 font-mono text-annotation text-text-2" dir="ltr">
@@ -138,34 +142,12 @@ function Chapter({ id, title, sheet, wide = false, children }: { id: string; tit
 /** The story's paragraphs: the first in a larger, lighter voice, the rest as reading text. */
 function Story({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <div className="lk-content flex max-w-[46rem] flex-col gap-6">
+    <div className="lk-content flex max-w-[46rem] flex-col gap-4">
       {paragraphs.map((p, i) => (
-        <p key={i} className={i === 0 ? "text-[1.5rem] leading-[1.6] font-light text-text-1 md:text-[1.875rem]" : "text-lead text-text-2"}>
+        <p key={i} className={i === 0 ? "text-[1.25rem] leading-[1.7] font-light text-text-1 md:text-[1.5rem]" : "text-body text-text-2"}>
           {p}
         </p>
       ))}
     </div>
-  );
-}
-
-/**
- * A founder's portrait (the client's photos, 2026-12-04): both cropped, sized, framed and graded the same way, so
- * neither looks more important (faces at the same scale, the eyes on the same line, the same light highlight
- * roll-off and vignette; skin tones untouched). WebP without metadata, 240 and 384 px wide; named by name and role.
- */
-function Portrait({ name, alt }: { name: (typeof FOUNDERS)[number]; alt: string }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- two fixed sizes prepared in advance; next/image would add a third copy
-    <img
-      src={`/about/founder-${name}-240.webp`}
-      srcSet={`/about/founder-${name}-240.webp 240w, /about/founder-${name}-384.webp 384w`}
-      sizes="(min-width: 768px) 192px, 160px"
-      width={240}
-      height={300}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      className="aspect-[4/5] w-40 rounded-md bg-surface-1 object-cover md:w-48"
-    />
   );
 }

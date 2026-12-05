@@ -36,17 +36,19 @@ export default async function CalculatorPage({ params, searchParams }: PageProps
   ] as const;
 
   return (
-    <article className="flex flex-col gap-12 px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-20 md:pb-section">
+    <article className="flex flex-col gap-6 px-gutter-mobile pt-6 pb-section-m lg:px-gutter">
       <Crumbs locale={locale} trail={[[text(texts, "calculator.title"), PATH]]} />
-      <header className="flex max-w-3xl flex-col gap-5">
-        <span className="font-mono text-annotation text-text-3" dir="ltr">
-          LK-T1
-        </span>
-        <h1 className="text-display-m md:text-[4rem] md:leading-[1.3]">{text(texts, "calculator.title")}</h1>
-        <p className="text-lead text-text-2">{text(texts, tab === "buyer" ? "calculator.buyer_intro" : "calculator.intro")}</p>
+      <header className="grid gap-4 pt-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-8">
+        <div className="flex flex-col gap-3">
+          <span className="font-mono text-annotation text-text-3" dir="ltr">
+            LK-T1
+          </span>
+          <h1 className="text-h1-m md:text-h1">{text(texts, "calculator.title")}</h1>
+        </div>
+        <p className="text-body text-text-2 lg:max-w-2xl">{text(texts, tab === "buyer" ? "calculator.buyer_intro" : "calculator.intro")}</p>
       </header>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-5">
         <nav aria-label={t("tabs.label")} className="lk-tabs self-start">
           {tabs.map((item) => {
             const current = item.key === tab;
@@ -67,7 +69,7 @@ export default async function CalculatorPage({ params, searchParams }: PageProps
         {tab === "buyer" ? <BuyerCalculator /> : <SellerCalculator deepLossBp={deepLossBp} ctaHref="/sell" askYears={settings.refund_rule === "mirror"} transferConditions={text(sellerTexts, "seller.transfer_conditions")} />}
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="grid gap-6 border-t border-line pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
         <p className="text-small text-text-3 lg:order-2">{text(texts, "calculator.disclaimer")}</p>
         {tab === "seller" ? (
           <div className="lg:order-1">
