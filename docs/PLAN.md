@@ -1027,7 +1027,7 @@ Questions for Michael (open):
 
 | # | Question | State |
 |---|---|---|
-| Q29 | Keep the invented scratch data of D170 for future screens, or remove it (by the manifest)? | open: kept until Michael decides |
+| Q29 | Keep the invented scratch data of D170 for future screens, or remove it (by the manifest)? | **Closed 2026-12-05**: kept (Michael: the scratch test photos stay for the client's review; the live site starts empty, D224, D225, `launch:check-clean`) |
 | Q30 | When to fix the blank dashboard 404 page of D172: now on its own, or in the security fix batch before launch? | **Now, decided by Michael 2026-11-30** (in the security fix batch, D215) |
 
 Q27 (the `lk_signed_in` cookie, and the privacy policy not listing cookies) and Q28 (gold hover on cards, likely
@@ -1172,11 +1172,12 @@ Open after the run (none of them a money, privacy or legal change):
 
 | # | Question for Michael | Options | Recommended |
 |---|---|---|---|
-| Q37 | The photo floor (D197, D207: long side 1200, short side 900, brightness 18%) decides what is published. Ordinary photos can miss it: the Pexels test photos at 1280 x 854 (a common 3:2 export) fail the 900 px short side by 46 px and would be kept off the site | A. Review it with real seller photos once the client sends some, then decide. B. Lower the short side to 800 now (3:2 photos from 1200 px wide pass; 4:3 phone photos are far above either line). C. Keep 1200 x 900 | **A**, with B as the likely outcome; nothing changed until Michael decides |
+| Q37 | The photo floor (D197, D207: long side 1200, short side 900, brightness 18%) decides what is published. Ordinary photos can miss it: the Pexels test photos at 1280 x 854 (a common 3:2 export) fail the 900 px short side by 46 px and would be kept off the site | A. Review it with real seller photos once the client sends some, then decide. B. Lower the short side to 800 now (3:2 photos from 1200 px wide pass; 4:3 phone photos are far above either line). C. Keep 1200 x 900 | **Closed 2026-12-05**: Michael asked for the best threshold so that decent phone photos and WhatsApp's 1280 x 720 and 1600 x 900 pass: D232 (short side 675) |
 
 The hand-off of 2026-11-30 (`docs/HANDOFF_2026-11-30.md`) lists where things stand, what is open, what the client
 still has to send and the local review setup (the core relay); the redesign of the other areas (accounts, the seller
-wizard, My account, the dashboard, the e-mails, the exit report) follows when Claude Design has their boards.
+wizard, My account, the dashboard, the e-mails, the exit report) was built on 2026-12-05 (X12 to X15); the hand-off of
+2026-12-05 (`docs/HANDOFF_2026-12-05.md`) replaces it.
 
 
 ### 2.12 Client assets, client decisions and the rest of the redesign (run of 2026-12-04/05)
@@ -1234,6 +1235,14 @@ us in the public site's language (Michael 2026-12-05: Claude Design designed onl
 |---|---|---|---|
 | D230 | The e-mails take the site's colours and shapes: the site's ground (#0A0D12) and panel (#10151C), the panel borderless with a 16 px corner (clients that ignore the corner show a square panel: harmless), hairlines in the site's line colour, the text in the site's grey steps, and the buttons in the site's gold with its 10 px corner and padding. Words, links, the logo and the layout's structure are unchanged; the 560 px width stays (phones and desktop clients) | one product | 1 layout, 3 button styles |
 | D231 | The exit report (a printed paper version of the site): the sheet's rule with its end ticks under the title block, as under every page title on the site; the logo's alt text in the report's language (لقطه in Arabic). Figures, words, order and the draft-band logic are unchanged | one product | 1 template |
+
+**Part X16 (open items and the UI and UX pass, commit script `commit-x16-ux.ps1`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D232 | Q37 closed: the photo floor's short side is 675 px (was 900); the long side stays 1200 and the brightness 18%. 675 is a 16:9 photo at the 1200 px long side, so every usual shape (4:3, 3:2, 16:9, square, and each of them upright) passes exactly when its long side reaches 1200: phone photos (4000 x 3000 and up), WhatsApp's compressed photos (1600 x 1200, 1600 x 900, 1280 x 720), 3:2 exports (1280 x 854) and 16:9 portraits (900 x 1600) are published. Under 1200 on the long side stays marked: a card is up to about 600 px wide on a 2x screen and the unit page's gallery wider, so smaller photos show soft. The short side now only catches strips wider than 16:9 (1600 x 600), which the 4:3 frames would crop to a sliver. Upload limits unchanged (the long side at least 800 px, setting `photo_min_px`). Scratch: nothing changes (all 149 test photos are 1349 x 900, resized in X9; checked with the review's own publish call, 112 public copies before and after); the live site starts empty | Michael's brief: decent phone and WhatsApp photos must pass | 1 constant |
+| D233 | The home hero (Michael's brief: the header above the hero's top line, then the text on the floor lines, balance and motion): 40 px of clear space between the header and the sheet on wide screens (the roof came within about 15 px of the header) and 40 px above the façade on phones; every line of text stands on a floor rule (CSS text-box trimming puts the baseline exactly on the rule in Chrome and Safari; other browsers show the same layout a few px off): the two headline lines, the lead's first line (then two lines a floor; the English lead moves from 32 to 40 px lines to keep that rhythm), and the three figures (today's price one floor above the contract floor, the find on the gold contract floor, the contract price one floor below; the gold rule used to run through the find); the find always takes at least two floors so each figure has its own rule; on phones the headline keeps clear of the verified stamp (it covered "not today's" in English at 390 px); the load sequence is shorter (everything has landed by about 1.4 s, was 2.9 s), same single moment, still off under reduced motion. Words, figures, links and the drawing's meaning unchanged. Phone LCP (H14 method, median of 3): 2.08 s Arabic, 1.83 s English (2.27 s at X10) | the brief; the floors were the design's idea, now exact | 1 component, 2 CSS rules |
+| D234 | Opportunities filter bar from 768 to 1535 px: the type tabs take the bar's first row and the filters its second (one row again from 1536 px, where everything fits); labels never wrap. At 1280 the English bar needed about 1,260 px and had about 1,150, so "Any amount" was cut to "Any am", "You pay the owner" wrapped and Sort fell to a lone second row. Same layout in both languages; the loading skeleton matches the two rows | the open item; one layout for both languages | 2 files (classes only) |
 
 ---
 
@@ -1839,7 +1848,7 @@ The table as it stood for the review:
 | S1-S4 | Michael's decisions on the phase 8 open items | 2.9 |
 | U1-U21 | Design and user-experience principles with sources | `docs/design/UX_RESEARCH_2026-11-29.md` |
 
-Each run's narrative is in `docs/PROGRESS_<date>.md`; the latest hand-off is `docs/HANDOFF_2026-11-30.md` (it replaces `docs/HANDOFF_2026-11-29.md`).
+Each run's narrative is in `docs/PROGRESS_<date>.md`; the latest hand-off is `docs/HANDOFF_2026-12-05.md` (it replaces `docs/HANDOFF_2026-11-30.md`, which replaced `docs/HANDOFF_2026-11-29.md`).
 
 ---
 

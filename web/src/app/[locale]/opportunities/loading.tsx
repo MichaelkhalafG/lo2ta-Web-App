@@ -15,7 +15,7 @@ export default function Loading() {
     <div role="status" aria-live="polite" className="px-gutter-mobile pt-8 pb-section-m md:px-gutter md:pt-14">
       <span className="sr-only">{t("loading")}</span>
       <div aria-hidden="true" className="mx-auto flex max-w-7xl flex-col gap-14">
-        <div className="h-16 rounded-lg bg-surface-1" />
+        <div className="h-16 rounded-lg bg-surface-1 md:h-[7.5rem] 2xl:h-16" />
         <div className="grid gap-x-14 gap-y-16 md:grid-cols-2">
           {[0, 1].map((i) => (
             <div key={i} className={`flex flex-col ${i === 1 ? "max-md:hidden" : ""}`}>

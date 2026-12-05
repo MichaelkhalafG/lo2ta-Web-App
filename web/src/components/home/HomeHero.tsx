@@ -44,33 +44,38 @@ const CODE = "LK-NC-0124";
 export function HomeHero({ contract, today, words }: { contract: number; today: number; words: Words }) {
   const find = today - contract;
   const floors = 7;
-  const contractFloors = Math.max(1, Math.min(floors - 1, Math.round((floors * contract) / today)));
+  // At least one floor of contract and two of find: each figure then stands on a rule of its own (X16).
+  const contractFloors = Math.max(1, Math.min(floors - 2, Math.round((floors * contract) / today)));
   const findFloors = floors - contractFloors;
   const height = ROOF + floors * FLOOR;
   const contractTop = ROOF + findFloors * FLOOR;
   const share = Math.round((contract / today) * 1000) / 10;
-  const delay = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
+  const delay = (s: number): CSSProperties => ({ animationDelay: `${Math.round(s * 55) / 100}s` });
 
+  // Each figure's number stands on a floor rule (its box ends at the rule; lk-on-rule trims the line box to the
+  // baseline): today's price one floor above the contract floor, the find on the gold contract floor, the contract
+  // price one floor below it. The label sits above its number.
+  const onRule = (y: number): CSSProperties => ({ top: 0, height: y });
   const figures = (
     <dl className="contents">
-      <div className="flex flex-col gap-1.5">
+      <div className="absolute inset-x-0 flex flex-col justify-end gap-2.5" style={onRule(contractTop - FLOOR)}>
         <dt className="text-small text-text-2">{words.today}</dt>
         <dd className="flex items-baseline gap-2">
-          <span dir="ltr" className="lk-h-outline text-[2.5rem] leading-none font-extralight tabular">
+          <span dir="ltr" className="lk-h-outline lk-on-rule text-[2.5rem] leading-none font-extralight tabular">
             {money(today)}
           </span>
-          <span className="text-small text-text-3">{words.currency}</span>
+          <span className="lk-on-rule text-small text-text-3">{words.currency}</span>
         </dd>
       </div>
-      <div className="flex flex-col gap-1.5">
+      <div className="absolute inset-x-0 flex flex-col justify-end gap-2.5" style={onRule(contractTop)}>
         <dt className="text-small font-medium text-gold">{words.find}</dt>
-        <dd dir="ltr" className="text-[2.5rem] leading-none font-light text-gold tabular">
+        <dd dir="ltr" className="lk-on-rule text-[2.5rem] leading-none font-light text-gold tabular">
           {money(find)}
         </dd>
       </div>
-      <div className="flex flex-col gap-1.5">
+      <div className="absolute inset-x-0 flex flex-col justify-end gap-2.5" style={onRule(contractTop + FLOOR)}>
         <dt className="text-small text-text-2">{words.contract}</dt>
-        <dd dir="ltr" className="text-[2.5rem] leading-none font-light text-text-1 tabular">
+        <dd dir="ltr" className="lk-on-rule text-[2.5rem] leading-none font-light text-text-1 tabular">
           {money(contract)}
         </dd>
       </div>
@@ -92,7 +97,7 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
   return (
     <section className="overflow-hidden">
       {/* ---------- Wide screens: the ruled sheet ---------- */}
-      <div className="hidden xl:block">
+      <div className="hidden pt-10 xl:block">
         <div className="relative mx-gutter" style={{ height }}>
           {Array.from({ length: floors }, (_, i) => ROOF + i * FLOOR).map((top, i) => (
             <span
@@ -129,14 +134,18 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
             {/* The page's one <h1> is the phone façade's (what search engines read first); this is the same heading.
                 Each line stands on a floor of the sheet. */}
             <div role="heading" aria-level={1} className="lk-h-fade absolute start-0 flex flex-col" style={{ top: contractTop, ...delay(0.2) }}>
-              <span className="lk-hero-line block h-20 translate-y-[7px] text-hero whitespace-nowrap">
-                {words.title1} {words.title2}
+              <span className="flex h-20 items-end">
+                <span className="lk-hero-line lk-on-rule text-hero whitespace-nowrap">
+                  {words.title1} {words.title2}
+                </span>
               </span>
-              <span className="lk-hero-line block h-20 translate-y-[7px] text-hero-light whitespace-nowrap text-text-2">{words.title3}</span>
+              <span className="flex h-20 items-end">
+                <span className="lk-hero-line lk-on-rule text-hero-light whitespace-nowrap text-text-2">{words.title3}</span>
+              </span>
             </div>
             {/* The lead starts on its floor; the actions follow it, so a longer lead can never cover them. */}
-            <div className="lk-h-fade absolute start-0 flex max-w-[34rem] flex-col gap-3" style={{ top: contractTop + 2 * FLOOR + 40, ...delay(0.45) }}>
-              <p className="lk-hero-lead text-lead leading-10 text-text-2">{words.lead}</p>
+            <div className="lk-h-fade absolute start-0 flex max-w-[34rem] flex-col gap-4" style={{ top: contractTop + 3 * FLOOR, ...delay(0.45) }}>
+              <p className="lk-hero-lead lk-from-rule text-lead leading-10 text-text-2">{words.lead}</p>
               <div className="flex items-center gap-8">
                 <ArrowButton href={paths.opportunities}>{words.ctaPrimary}</ArrowButton>
                 <Link href={paths.sell} className="lk-link text-body whitespace-nowrap">
@@ -148,7 +157,7 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
 
           {/* The figures, the dimensions and the building, at the reading end. */}
           <div className="absolute inset-y-0 end-0 flex w-[37rem] gap-6">
-            <div className="lk-h-fade flex w-[15rem] flex-col justify-start gap-[2.25rem] pt-[3.75rem]" style={delay(1.2)}>
+            <div className="lk-h-fade relative w-[15rem]" style={delay(1.2)}>
               {figures}
             </div>
             <div aria-hidden="true" className="relative w-10 shrink-0">
@@ -173,7 +182,7 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
       </div>
 
       {/* ---------- Phones and tablets: the façade ---------- */}
-      <div className="mx-auto flex max-w-xl flex-col gap-7 px-gutter-mobile pt-6 pb-4 xl:hidden">
+      <div className="mx-auto flex max-w-xl flex-col gap-7 px-gutter-mobile pt-10 pb-4 xl:hidden">
         <div className="relative pt-9">
           <span className="lk-tag lk-h-fade absolute top-0 z-10" style={{ insetInlineEnd: `calc(${100 - share}% - 2.25rem)`, ...delay(1.4) }}>
             {words.deal}
@@ -185,7 +194,7 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
               </span>
               <span className="text-hero-light-m text-text-2">{words.title3}</span>
             </h1>
-            <div className="lk-h-fade mt-auto flex flex-col gap-1 ps-24 pe-5 pb-12" style={delay(0.9)}>
+            <div className="lk-h-fade mt-auto flex flex-col gap-1 ps-24 pe-5 pt-12 pb-12" style={delay(0.9)}>
               <span className="text-small text-text-2">{words.today}</span>
               <span className="flex items-baseline gap-2">
                 <span dir="ltr" className="lk-h-outline text-[1.6875rem] leading-none font-extralight tabular">

@@ -340,7 +340,13 @@
     [dir="rtl"] .lk-sc-line { transform-origin: right; }
   }
 }
-:lang(en) .lk-hero-lead { line-height: 2rem; }
+/* Text standing on a floor rule (the home hero, X16): the line box ends at the alphabetic baseline, so a box whose
+   bottom is a rule puts the baseline on it; lk-from-rule starts a paragraph's first baseline at its box's top.
+   Without text-box support nothing is trimmed: the text sits a few px off the rule. */
+@supports (text-box: trim-both cap alphabetic) {
+  .lk-on-rule { text-box: trim-both cap alphabetic; }
+  .lk-from-rule { text-box: trim-start cap alphabetic; margin-top: -1cap; }
+}
 /* Today's price for a similar unit: light and outlined, still a solid colour that passes AA. */
 .lk-h-outline { color: var(--color-text-3); -webkit-text-stroke: 0.6px rgb(169 180 195 / 0.75); }
 

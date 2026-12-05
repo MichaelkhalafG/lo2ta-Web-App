@@ -56,8 +56,9 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
     return q ? `${PATH}?${q}` : PATH;
   };
   // One cell of the filter bar (REV 5 boards): on phones a labelled field in the open panel, on wide screens a cell
-  // of the one bar, its label small above the value, hairlines between cells.
-  const cell = "flex flex-col gap-2 text-small text-text-2 md:shrink-0 md:justify-center md:gap-0.5 md:border-s md:border-line md:px-5 md:py-2";
+  // of the one bar, its label small above the value, hairlines between cells. Below 1536 px the type tabs take the
+  // bar's first row and the filters its second (the English labels and "Any amount" were cut at 1280: X16).
+  const cell = "flex flex-col gap-2 text-small text-text-2 md:shrink-0 md:justify-center md:gap-0.5 md:border-s md:border-line md:px-5 md:py-2 md:whitespace-nowrap";
   const select = "lk-field w-full px-4 text-body font-medium md:min-h-9 md:border-0 md:bg-transparent md:px-0 md:text-[0.9375rem]";
 
   return (
@@ -78,12 +79,12 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
           className="group flex flex-col rounded-lg bg-surface-1 p-1.5 md:flex-row md:flex-wrap md:items-stretch"
         >
           {listView ? <input type="hidden" name="view" value="list" /> : null}
-          <fieldset className="relative flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none] md:order-1">
+          <fieldset className="relative flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none] md:order-1 md:basis-full md:border-b md:border-line md:pb-1.5 2xl:basis-auto 2xl:border-b-0 2xl:pb-0">
             <legend className="sr-only">{t("types")}</legend>
             {[undefined, ...TYPES].map((type) => (
               <label
                 key={type ?? "all"}
-                className="lk-tab min-h-control-lg shrink-0 px-4 text-body md:min-h-full md:px-5"
+                className="lk-tab min-h-control-lg shrink-0 px-4 text-body md:min-h-11 md:px-5 2xl:min-h-full"
               >
                 <input type="radio" name="type" value={type ?? ""} defaultChecked={filters.type === type} className="sr-only" />
                 {t(`type.${type ?? "all"}`)}
@@ -120,7 +121,7 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
           </div>
 
           <div id="filters-panel" data-panel className="hidden flex-col gap-5 border-t border-line px-3.5 pt-6 pb-3.5 peer-checked/filters:flex md:contents">
-            <label className={`${cell} md:order-2 md:min-w-0 md:basis-36 md:flex-1`}>
+            <label className={`${cell} md:order-2 md:min-w-0 md:basis-36 md:flex-1 md:border-s-0 2xl:border-s`}>
               <span className="md:text-micro md:text-text-3">{t("area")}</span>
               <select name="area" defaultValue={filters.area ?? ""} className={select}>
                 <option value="">{t("anyArea")}</option>

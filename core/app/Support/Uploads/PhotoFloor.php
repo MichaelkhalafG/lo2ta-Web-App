@@ -8,8 +8,12 @@ use GdImage;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * The photo floor of the redesign (PLAN 2.11, boards of 2026-11-29): a listing photo should be at least 1200 x 900
+ * The photo floor of the redesign (PLAN 2.11, boards of 2026-11-29): a listing photo should be at least 1200 x 675
  * (long side x short side, so a portrait photo counts the same) and not too dark (mean brightness at least 18%).
+ * The short side is a 16:9 photo at the 1200 px long side (Q37 closed 2026-12-05, D232; it was 900): every usual
+ * shape (4:3, 3:2, 16:9, square, portrait) passes exactly when its long side reaches 1200, so phone photos and photos
+ * sent through WhatsApp (1280 x 720, 1600 x 900, 1600 x 1200) are published, and only strips wider than 16:9 are
+ * caught by the short side.
  * Below the floor a photo is still accepted, and marked for the seller on the photo step and for the team in review
  * ("دقّة ضعيفة", "إضاءة ضعيفة"), but it is not published (Michael, 2026-11-30, Q33): the publisher makes no public copy
  * of it and the public relations (Unit::visiblePhotos, Unit::coverPhoto) leave it out, so the unit shows its other
@@ -20,7 +24,7 @@ final class PhotoFloor
 {
     public const MIN_LONG = 1200;
 
-    public const MIN_SHORT = 900;
+    public const MIN_SHORT = 675;
 
     public const LIGHT_MIN = 18;
 

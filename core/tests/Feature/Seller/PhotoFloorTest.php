@@ -10,7 +10,7 @@ use App\Support\Uploads\UploadService;
 use Illuminate\Support\Facades\Storage;
 
 /*
-| The photo floor of the redesign (PLAN 2.11): at least 1200 x 900 and a mean brightness of at least 18%. Below it a
+| The photo floor of the redesign (PLAN 2.11, D232): at least 1200 x 675 and a mean brightness of at least 18%. Below it a
 | photo is accepted and marked for the seller and the team, but not published (Q33, Michael 2026-11-30): the unit shows
 | its other photos, or the drawn plate when none is left.
 */
@@ -45,6 +45,19 @@ it('measures the brightness at upload and marks a small or too dark photo for th
 
     // The seller's own answer carries the marks (a bright photo is not marked); the order is the upload order.
     expect(collect($answer->json('data.photos'))->pluck('floor')->all())->toBe([[], ['light'], ['resolution'], []]);
+});
+
+it('publishes the usual phone and WhatsApp sizes and marks only small photos and strips wider than 16:9', function () {
+    $photo = fn (int $w, int $h): UnitPhoto => new UnitPhoto(['kind' => PhotoKind::Photo, 'width' => $w, 'height' => $h, 'light_pct' => 50]);
+
+    // WhatsApp's compressed sizes (16:9 and 4:3), a 3:2 export, a 16:9 portrait and the exact corner all pass.
+    foreach ([[1280, 720], [1600, 900], [1600, 1200], [1280, 854], [900, 1600], [1200, 675]] as [$w, $h]) {
+        expect(PhotoFloor::flags($photo($w, $h)))->toBe([], "{$w} x {$h}");
+    }
+    // Under 1200 on the long side, or a strip wider than 16:9, is marked.
+    foreach ([[1100, 825], [1024, 768], [1600, 600], [674, 1200]] as [$w, $h]) {
+        expect(PhotoFloor::flags($photo($w, $h)))->toBe(['resolution'], "{$w} x {$h}");
+    }
 });
 
 it('never marks a floor plan, and a portrait photo meets the floor by its long and short sides', function () {

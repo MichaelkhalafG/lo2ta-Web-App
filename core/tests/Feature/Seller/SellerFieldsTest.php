@@ -63,7 +63,7 @@ it('shows the arrears paid to the developer only when they are deducted', functi
 
 it('never shows a photo the admin hid, nor one without a public copy', function () {
     $unit = Unit::factory()->published()->create();
-    // Above the photo floor (1200 x 900), so only the hidden flag and the public copy decide here.
+    // Above the photo floor (1200 x 675), so only the hidden flag and the public copy decide here.
     $photo = ['unit_id' => $unit->id, 'width' => 1600, 'height' => 1200, 'bytes' => 1];
     UnitPhoto::query()->create([...$photo, 'path' => 'photos/a.webp', 'public_path' => 'units/a.webp', 'sort' => 0]);
     UnitPhoto::query()->create([...$photo, 'path' => 'photos/b.webp', 'public_path' => 'units/b.webp', 'sort' => 1, 'is_hidden' => true]);

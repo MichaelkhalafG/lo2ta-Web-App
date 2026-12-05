@@ -46,7 +46,7 @@ export type SellerPhoto = {
   is_hidden: boolean;
   width: number;
   height: number;
-  /** The photo floor (PLAN 2.11): below 1200 x 900, or too dark or too bright. A mark only; the photo is kept. */
+  /** The photo floor (PLAN 2.11, D232): below 1200 x 675, or too dark or too bright. A mark only; the photo is kept. */
   floor?: ("resolution" | "light")[];
 };
 
