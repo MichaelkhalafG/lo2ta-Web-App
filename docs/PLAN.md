@@ -1228,6 +1228,13 @@ us in the public site's language (Michael 2026-12-05: Claude Design designed onl
 |---|---|---|---|
 | D229 | The dashboard follows the public site's language at the kit level, so every screen and both roles change together and no screen's content, order or behaviour moves: cards are borderless panels (surface-1, 16 px, no shadow; a soft hairline under a card's header); alerts are tinted notices without a border; the outlined button is the site's inset line; badges take the chip's 6 px corner; dialogs are the site's dialog (surface-2, 20 px, the ambient shadow); menus round to 16 px; the sidebar's current item is marked in gold (as the wizard's rail) on a rounded row; each page title is larger with the sheet's rule under it. The dashboard keeps its density (a work tool: the site's 56 px buttons and display titles would cost rows on every screen), and the review sheet's revision block keeps its drawing-style top rule | one product; every screen at once | 9 kit files |
 
+**Part X15 (the e-mails and the exit report, commit script `commit-x15-mail-pdf.ps1`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D230 | The e-mails take the site's colours and shapes: the site's ground (#0A0D12) and panel (#10151C), the panel borderless with a 16 px corner (clients that ignore the corner show a square panel: harmless), hairlines in the site's line colour, the text in the site's grey steps, and the buttons in the site's gold with its 10 px corner and padding. Words, links, the logo and the layout's structure are unchanged; the 560 px width stays (phones and desktop clients) | one product | 1 layout, 3 button styles |
+| D231 | The exit report (a printed paper version of the site): the sheet's rule with its end ticks under the title block, as under every page title on the site; the logo's alt text in the report's language (لقطه in Arabic). Figures, words, order and the draft-band logic are unchanged | one product | 1 template |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)

@@ -13,7 +13,7 @@
     @endif
     @if ($link !== null)
         <p style="margin:20px 0 0;">
-            <a href="{{ $link }}" style="display:inline-block;padding:14px 22px;background:#D6AC55;color:#0D1118;text-decoration:none;font-weight:600;border-radius:2px;">{{ __('mail.deal.button.'.($kind === 'unit_sold' ? 'browse' : $role)) }}</a>
+            <a href="{{ $link }}" style="display:inline-block;padding:15px 28px;background:#D4B06A;color:#11151C;text-decoration:none;font-weight:600;border-radius:10px;">{{ __('mail.deal.button.'.($kind === 'unit_sold' ? 'browse' : $role)) }}</a>
         </p>
     @endif
 @endsection

@@ -22,16 +22,18 @@
     .net td { font-weight: bold; border-bottom: 0.4mm solid #141820; }
     .gold { color: #7A5818; }
     .small { font-size: 8.5pt; color: #4A5262; }
+    .rule { height: 2.4mm; margin: 4mm 0 1mm; border-bottom: 0.2mm solid #8C8578; border-left: 0.2mm solid #8C8578; border-right: 0.2mm solid #8C8578; }
 </style>
 </head>
 <body>
-    <div style="text-align: {{ $dir === 'rtl' ? 'right' : 'left' }}; margin-bottom: 5mm;"><img src="{{ $logo }}" style="height: 20mm; width: auto;" alt="Lokta"></div>
+    <div style="text-align: {{ $dir === 'rtl' ? 'right' : 'left' }}; margin-bottom: 5mm;"><img src="{{ $logo }}" style="height: 20mm; width: auto;" alt="{{ $locale === 'en' ? 'Lokta' : 'لقطه' }}"></div>
     <h1>{{ $label('title') }}</h1>
     <div class="meta">
         {{ $label('reference') }}: {{ $reference }}
         &nbsp;·&nbsp; {{ $label('date') }}: {{ $date }}
         &nbsp;·&nbsp; {{ $label('version.'.$kind) }}
     </div>
+    <div class="rule"></div>
 
     <h2>{{ $label('summary') }}</h2>
     <table>
