@@ -1,17 +1,22 @@
+import { useLocale } from "next-intl";
+
+/** Intrinsic sizes of the logo files (their viewBoxes), so the browser reserves the space before they load. */
+const FULL = { width: 1056, height: 664 };
+const ICON = { width: 768, height: 359 };
+
 /**
- * The wordmark fallback from the board (LK-ID-00): "لقطة", a gold hairline, "LOKTA" tracked in gold.
- * Used until the final logo file replaces it.
+ * The client's logo (sent 2026-12-04, traced to SVG: `public/brand`), in its version for dark backgrounds, which is
+ * the site's. `full`: the house, the word and "Real Estate", the Arabic logo on Arabic pages and the English one
+ * ("Lokta") on English pages. `icon`: the house mark alone, where space is small. The name in text stays "لقطة" /
+ * "Lokta": the image is named by it, or by nothing when the link around it carries the name (`alt=""`).
  */
-export function Wordmark({ size = "md" }: { size?: "md" | "sm" }) {
+export function Wordmark({ variant = "full", className = "", alt }: { variant?: "full" | "icon"; className?: string; alt?: string }) {
+  const locale = useLocale();
+  const size = variant === "icon" ? ICON : FULL;
+  const src = variant === "icon" ? "/brand/lokta-icon-dark.svg" : `/brand/lokta-logo-${locale === "en" ? "en" : "ar"}-dark.svg`;
+
   return (
-    <span className={`inline-flex items-center whitespace-nowrap ${size === "md" ? "gap-[11px]" : "gap-[9px]"}`} lang="ar">
-      <span className={size === "md" ? "text-[1.875rem] leading-none font-extrabold" : "text-[1.625rem] leading-none font-extrabold"}>
-        لقطة
-      </span>
-      <span aria-hidden="true" className={`w-px bg-gold ${size === "md" ? "h-[22px]" : "h-[19px]"}`} />
-      <span lang="en" className="text-[0.6875rem] leading-none font-semibold tracking-wordmark text-gold">
-        LOKTA
-      </span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element -- a static SVG: next/image adds nothing for vectors
+    <img src={src} alt={alt ?? (locale === "en" ? "Lokta" : "لقطة")} width={size.width} height={size.height} decoding="async" className={`block w-auto ${className}`} />
   );
 }

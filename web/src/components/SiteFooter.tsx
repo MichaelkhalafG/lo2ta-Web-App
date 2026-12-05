@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { siteTexts, text } from "@/lib/core";
 import { footerColumns, paths } from "@/lib/nav";
+import { CompanyFacts } from "./CompanyFacts";
 import { LanguageLink } from "./LanguageLink";
 import { Wordmark } from "./Wordmark";
 
@@ -19,7 +20,7 @@ export async function SiteFooter() {
     <footer data-site-chrome className="bg-bg-0">
       <div className="grid grid-cols-2 gap-x-8 gap-y-12 px-gutter-mobile pt-14 pb-12 md:grid-cols-[minmax(0,4fr)_repeat(4,minmax(0,2fr))] md:px-gutter md:pt-16">
         <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-1">
-          <Wordmark />
+          <Wordmark className="h-24 md:h-28" />
           <p className="max-w-[340px] text-[0.875rem] leading-[1.85] text-text-2">{text(texts, "footer.about")}</p>
           <span className="flex flex-col gap-1.5 font-mono text-[0.8125rem]" dir="ltr">
             <span className="text-text-1">loktaeg.com</span>
@@ -27,6 +28,7 @@ export async function SiteFooter() {
               {email}
             </a>
           </span>
+          <CompanyFacts locale={locale} variant="footer" />
         </div>
         {footerColumns.map((column) => (
           <div key={column.title} className="flex flex-col gap-2">

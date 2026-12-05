@@ -54,7 +54,7 @@ export function MobileMenu({
       >
         <div className="flex min-h-full flex-col px-gutter-mobile pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           <div className="flex h-[4.5rem] shrink-0 items-center justify-between">
-            <Wordmark size="sm" />
+            <Wordmark className="h-[3.25rem]" />
             <button
               type="button"
               onClick={() => dialog.current?.close()}

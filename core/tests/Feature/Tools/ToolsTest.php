@@ -243,10 +243,14 @@ it('prints the month each value was checked in the exit report, and marks a deve
 });
 
 it('keeps the "texts not final" band while an exit report text awaits legal review (K7)', function () {
-    // As seeded: every text is ours except the disclaimer, which awaits legal review.
-    expect(SiteText::query()->where('group', 'exit_report')->where('source', TextSource::LegalReview->value)->pluck('key')->all())->toBe(['exit_report.disclaimer_text'])
-        ->and(ExitReportPdf::textsNotFinal())->toBeTrue();
+    // As seeded: after Eng. Enas's review (2026-12-04) the disclaimer is a client text, so no band for the texts.
+    expect(SiteText::query()->where('group', 'exit_report')->where('source', TextSource::LegalReview->value)->count())->toBe(0)
+        ->and(SiteText::query()->where('key', 'exit_report.disclaimer_text')->value('source'))->toBe(TextSource::Client)
+        ->and(ExitReportPdf::textsNotFinal())->toBeFalse();
 
+    // A text sent back for legal review brings the band back.
+    SiteText::query()->where('key', 'exit_report.disclaimer_text')->firstOrFail()->update(['source' => TextSource::LegalReview]);
+    expect(ExitReportPdf::textsNotFinal())->toBeTrue();
     SiteText::query()->where('key', 'exit_report.disclaimer_text')->firstOrFail()->update(['source' => TextSource::Client]);
     expect(ExitReportPdf::textsNotFinal())->toBeFalse();
 

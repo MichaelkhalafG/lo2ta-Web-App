@@ -13,6 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { siteTexts, text } from "@/lib/core";
 import { paths } from "@/lib/nav";
 import { organization, website } from "@/lib/jsonLd";
+import { company } from "@/lib/company";
 import { describe, pageLocale } from "@/lib/page";
 import { alternates, social } from "@/lib/seo";
 
@@ -39,12 +40,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const common = await getTranslations("common");
   const tx = (key: string) => text(texts, `home.${key}`);
   // "لقطات الأسبوع": the units the team tagged; the newest three when none is tagged (PLAN D28).
-  const [tagged, words, all, unit] = await Promise.all([unitList({ deal: true }, locale, 3), cardWords(locale), unitList({}, locale, 1), getTranslations("listing.unit")]);
+  const [tagged, words, all, unit, facts] = await Promise.all([unitList({ deal: true }, locale, 3), cardWords(locale), unitList({}, locale, 1), getTranslations("listing.unit"), company(locale)]);
   const picks = tagged.data.length > 0 ? { cards: tagged.data, recent: false } : { cards: (await unitList({ sort: "newest" }, locale, 3)).data, recent: true };
 
   return (
     <>
-      <JsonLd data={[organization(locale), website(locale)]} />
+      <JsonLd data={[organization(locale, facts), website(locale)]} />
       <HomeHero
         contract={EXAMPLE.contract}
         today={EXAMPLE.today}

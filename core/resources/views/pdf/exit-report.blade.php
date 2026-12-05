@@ -6,6 +6,8 @@
     $dir = $locale === 'en' ? 'ltr' : 'rtl';
     $egp = $locale === 'en' ? 'EGP' : 'ج.م';
     $span = fn (int $a, int $b): string => $a === $b ? $n($a) : $n($a).' – '.$n($b);
+    // The client's logo (2026-12-04), the version for light backgrounds, in the report's language.
+    $logo = resource_path('brand/pdf-logo-'.($locale === 'en' ? 'en' : 'ar').'.png');
 @endphp
 <html dir="{{ $dir }}">
 <head>
@@ -23,6 +25,7 @@
 </style>
 </head>
 <body>
+    <div style="text-align: {{ $dir === 'rtl' ? 'right' : 'left' }}; margin-bottom: 5mm;"><img src="{{ $logo }}" style="height: 20mm; width: auto;" alt="Lokta"></div>
     <h1>{{ $label('title') }}</h1>
     <div class="meta">
         {{ $label('reference') }}: {{ $reference }}

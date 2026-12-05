@@ -1178,6 +1178,24 @@ The hand-off of 2026-11-30 (`docs/HANDOFF_2026-11-30.md`) lists where things sta
 still has to send and the local review setup (the core relay); the redesign of the other areas (accounts, the seller
 wizard, My account, the dashboard, the e-mails, the exit report) follows when Claude Design has their boards.
 
+
+### 2.12 Client assets, client decisions and the rest of the redesign (run of 2026-12-04/05)
+
+Michael's briefs of 2026-12-04: the client's assets (logo, the founders' photos, the company facts, the legal review),
+then an unattended run: the client's decisions, the redesign of the remaining areas, the open items and a UI and UX
+pass. Narrative: `docs/PROGRESS_2026-12-05.md`. Client files are worked on outside the repository
+(`D:\coding\lokta-client-assets-2026-12-04`); the SIM photo never enters it (only its two numbers are used).
+
+**Part X10 (client assets, commit script `commit-x10-assets.ps1`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D218 | The logo set, redrawn as clean vector from the client's PNG (no source file exists; Michael 2026-12-05). Every edge is measured from the original at sub-pixel precision, then drawn as geometry: the roof one shape whose outer and inner edges are straight least-squares lines (apexes at their intersections), the chimney a true rectangle on the right slope, the walls two parallelograms of equal width with tops parallel to the roof's inner edges, the window four equal gold squares on a 10 px grid, the swooshes each isolated and smoothed before tracing; the wordmark "لقطه" keeps the client's letterforms, retraced from a smoothed mask so its strokes are even; "Real Estate" in Tinos (OFL, a Times-style serif like the original), each letter centred on the original's; the gold rules exact and equal on both sides. Checked against the original: the house within 0.7% of its ink, the wordmark within 0.4%. Six SVGs (icon, full Arabic, full English with "Lokta" in Alexandria 700, the site's font), each for light backgrounds (ink #14120E, gold #B58F51) and dark ones (the ink becomes the logo's cream #F9F0E6). Tools and the preview page: `D:\coding\lokta-client-assets-2026-12-04` (`tools\redraw.py`, `logo-set-v2`, `preview\index.html`); a first, traced set (`logo-set`) was replaced by this one before any commit | Michael 2026-12-04, 2026-12-05 | the files |
+| D219 | Where the logo goes: the full logo in the header (52 px on phones, 76 px from 1280), the phone menu and the footer, the Arabic logo on Arabic pages and the English one on English pages (the image is named "لقطه"/"Lokta", or left unnamed inside a link that carries the name); the house mark alone in the wizard's bar, on small photo placeholders and in the collapsed dashboard sidebar; the full logo on the dashboard's sidebar, sign-in, set-password and error pages. Favicon: an SVG whose ink follows the browser's colour scheme, plus .ico (16, 32, 48) and the Apple and manifest icons (the house on the site's dark ground; the mark fills 94% at 48 px and below, 78% above). Open Graph images redrawn with the logo; the Organization logo is the full Arabic logo for light backgrounds. E-mails carry the logo as an embedded image (cid:), so it shows without "load images"; the exit report prints it at the top | Michael 2026-12-04 | the components |
+| D220 | The founders' portraits: one geometry for both (a 4:5 frame where the detected face box is half the width and the eyes sit at 29% of the height; Enas's photo, with little room above the head, sets these numbers), one grade (CIELAB lightness only, so skin tones keep their hue: highlights above L 62 rolled off, a 10% vignette), WebP q82 at 240 and 384 px with no metadata, named by name and role from the site texts in each language. They sit below the first view, so they load lazily | Michael 2026-12-04: equal treatment | the image files |
+| D221 | The company facts as site texts (group `company`, editable in the dashboard): legal name, address, two numbers, founding year. Shown under the footer's line, and as a block under the text of the contact, privacy and terms pages (the approved legal texts have no slot for a name or address, so they are not rewritten); each number has a call link (`tel:+20…`) and a WhatsApp link (`wa.me/20…`). Four new labels, "العنوان / Address", "التليفون / Phone", "اتصال / Call", "واتساب / WhatsApp", from Michael's request for call and WhatsApp links. The Organization structured data carries legalName, address (country EG), telephone, contactPoint per number and foundingDate | Michael 2026-12-04 | site texts, 1 component |
+| D222 | Legal review: the 15 texts that awaited it are client texts with the note "legal review: approved by Eng. Enas, 2026-12-04" (seed data and scratch). The exit report's "Draft: texts not final" band therefore no longer shows (no text is a placeholder, and no rate a unit's figures use is provisional). The cookie paragraph (Q27) is a new text, `legal.privacy.cookies`, after the ID paragraph of the privacy policy, and the only one awaiting legal review | Michael 2026-12-04 | seed data |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
@@ -1507,27 +1525,27 @@ page works; **F** = a fact we must not invent (left visibly empty until supplied
 | 2 | Home: hero, value proposition, seller and buyer sections, steps, CTAs | ✓ | ✓ | ours (board copy; the review paragraph is the client's) |
 | 3 | About page | ✓ | ✓ | client (founders' stories and platform story as written, typos fixed only; Eng. Enas's story in the feminine; EN our draft translation for the client, Michael 2026-11-26) |
 | 4 | How it works: seller journey, buyer journey, fees | ✓ | ✓ | ours |
-| 5 | FAQ questions and answers | ✓ | ✓ | ours (10 pairs); pair 10 uses the K2 legal notes: legal review |
-| 6 | Privacy policy | ✓ | ✓ | legal review (Eng. Enas) |
-| 7 | Terms and conditions | ✓ | ✓ | legal review (Eng. Enas) |
-| 8 | Seller notices and declarations: owner-only notice, no-over modal, owner-not-broker, data matches documents (2.2.1, 2.2.2) | ✓ | ✓ | legal review (Eng. Enas) |
-| 8a | Privacy policy paragraph on national ID copies and their retention: 90 days after sold, withdrawn or rejected; 180 days for abandoned drafts (2.2.8, option A) | ✓ | ✓ | legal review (Eng. Enas) |
+| 5 | FAQ questions and answers | ✓ | ✓ | ours (10 pairs); pair 10 uses the K2 legal notes: client (legal review approved 2026-12-04) |
+| 6 | Privacy policy | ✓ | ✓ | client (legal review: approved by Eng. Enas, 2026-12-04, D222) |
+| 7 | Terms and conditions | ✓ | ✓ | client (legal review: approved by Eng. Enas, 2026-12-04, D222) |
+| 8 | Seller notices and declarations: owner-only notice, no-over modal, owner-not-broker, data matches documents (2.2.1, 2.2.2) | ✓ | ✓ | client (legal review: approved by Eng. Enas, 2026-12-04, D222) |
+| 8a | Privacy policy paragraph on national ID copies and their retention: 90 days after sold, withdrawn or rejected; 180 days for abandoned drafts (2.2.8, option A) | ✓ | ✓ | client (legal review: approved by Eng. Enas, 2026-12-04, D222) |
 | 8c | Transfer fee note: "the developer's transfer fee (paid by you to the developer, not to Lokta)" on step 3, the review step, the calculator and the exit report | ✓ | ✓ | ours |
 | 8b | Seller e-mails (8, 2.2.7) and the "48 hours" promise | ✓ | ✓ | P → C |
-| 9 | Buyer fee consent wording | ✓ | ✓ | legal review (Eng. Enas) |
-| 10 | Calculator and exit report disclaimers | ✓ | ✓ | legal review (Eng. Enas) |
+| 9 | Buyer fee consent wording | ✓ | ✓ | client (legal review: approved by Eng. Enas, 2026-12-04, D222) |
+| 10 | Calculator and exit report disclaimers | ✓ | ✓ | client (legal review: approved by Eng. Enas, 2026-12-04, D222) |
 | 11 | Exit report PDF wording (headings, explanations) | ✓ | ✓ | ours |
 | 12 | Developers page intro and partnership points | ✓ | ✓ | ours |
 | 13 | Reports page intro and methodology | ✓ | ✓ | ours |
 | 14 | Initial indicators for the reports page (with sources) | ✓ | ✓ | F |
-| 15 | Contact facts: phone, e-mail, address, working hours, social profiles | | | F |
-| 16 | Company facts for markup and footer: legal name, founding year | | | F |
+| 15 | Contact facts: phone, e-mail, address, working hours, social profiles | | | client (2026-12-04): address and two numbers for calls and WhatsApp (D221); team e-mail, working hours and social profiles still to come (Phase 9) |
+| 16 | Company facts for markup and footer: legal name, founding year | | | client (2026-12-04): legal name and founding year (D221) |
 | 17 | Compound intros (per compound) | ✓ | ✓ | none written: the data has only the invented sample compounds (K7: only compounds in the data); the index intro is ours |
 | 18 | E-mail templates (about 20, listed in 2.x). Written so far as placeholders (`core/lang/{ar,en}/mail.php`): confirm your e-mail, reset your password, new budget (to the team) | ✓ | ✓ | P → C |
 | 19 | Form labels, hints, validation and error messages (account pages: `web/messages/*.json` `account`; core validation and account messages: `core/lang/{ar,en}/validation.php`, `accounts.php`) | ✓ | ✓ | P (we write; client reviews) |
 | 20 | Unit state and deal stage labels shown to users | ✓ | ✓ | P |
 | 21 | Meta titles and descriptions per page | ✓ | ✓ | P → C |
-| 22 | Logo files (have: navy and transparent PNG), favicon, social image | | | have / need SVG |
+| 22 | Logo files (have: navy and transparent PNG), favicon, social image | | | have the logo as a PNG (2026-12-04); our redrawn vector set (D218); favicon and social images made from it; a vector source file from the client is still welcome |
 | 23 | Seller wizard texts: the web pages (`web/messages/*.json` `sell`, `account.units`), step checks, duplicate notice, upload refusals; e-mails "received", "withdrawn" and the team notices (`core/lang/{ar,en}/seller.php`, `uploads.php`, `mail.php` `unit_received`, `unit_team`, `unit_notice`). The exit report labels are site texts (group `exit_report`, rows 10 and 11) | ✓ | ✓ | P → C |
 | 24 | Listing and request texts: card and unit page labels, filters, the request form, the forms, My requests (`web/messages/*.json` `listing`, `forms`, `account.requests`; `core/lang/{ar,en}/listing.php`, `requests.php`, `mail.php` `request_received`, `team_facts`); the fee consent and request note are site texts (`buyer.*`, row 9) | ✓ | ✓ | P → C |
 

@@ -257,3 +257,10 @@ Security fix batch of 2026-11-30: two new settings, `rl_register_ip` (10) and `r
 site text, `listing.photos_review` (the photo placeholder's line); the add-only `ReferenceSeeder` adds them. Core's
 vendor folder must come from the updated `composer.lock` (Symfony 7.4.24/25; `composer audit` clean). The site's
 error and file headers changed (L3, L4): rebuild the site.
+
+Client assets of 2026-12-04 (PLAN 2.12, X10): new site texts `company.legal_name`, `company.address`,
+`company.phone_1`, `company.phone_2`, `company.founded` and `legal.privacy.cookies` (the add-only `ReferenceSeeder` adds
+them); the 15 texts Eng. Enas approved are seeded as client texts (a database seeded before 2026-12-04 keeps them as
+"awaiting legal review" until changed in the dashboard). Brand files ship with the code: `web/public/brand`,
+`web/public/icons`, `web/public/about` (the founders' portraits), `core/public/brand`, `core/resources/brand` (the e-mail
+and exit report logos). Launch check: the e-mail header shows the logo (an embedded image) in Gmail and Outlook.

@@ -2,12 +2,12 @@ import { Wordmark } from "./Wordmark";
 
 /**
  * The photo placeholder (Michael 2026-11-30, replacing the drawn plate): what a unit without a good photo shows in
- * its 4:3 photo frame, on cards (grid and list), the unit page, compound pages and the home finds. The wordmark sits
- * centred and calm on a quiet zone; behind it a fine architectural elevation in the Blueprint language (hairlines
+ * its 4:3 photo frame, on cards (grid and list), the unit page, compound pages and the home finds. The client's logo
+ * (2026-12-04) sits centred and calm on a quiet zone; behind it a fine architectural elevation in the Blueprint language (hairlines
  * that stay 1 px at any size, the dimension lines with their 45° ticks, the paid segment in a soft gold); under it one
  * line, "صور الوحدة قيد المراجعة" / "Unit photos under review" (site text listing.photos_review). Static SVG, no
  * motion. The drawing mirrors in Arabic so its dimension line sits at the reading end. On small frames (list
- * thumbnails) the line is left out and the wordmark scales down.
+ * thumbnails) the line is left out and the house mark stands in for the full logo.
  *
  * Decorative on cards (the card names the unit, its photo link is hidden from screen readers). With `labelled` (the
  * unit page, where it stands for the gallery) it is an image named by its line.
@@ -23,10 +23,9 @@ export function PhotoPlaceholder({ line, labelled = false, className = "" }: { l
       <Elevation />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(closest-side,var(--color-surface-1)_35%,transparent)] [background-size:78%_62%] bg-center bg-no-repeat" />
       <div aria-hidden={labelled ? true : undefined} className="relative flex size-full flex-col items-center justify-center gap-3 px-4 text-center">
-        <span className="origin-center scale-[0.72] text-text-1 @[15rem]:scale-90 @[24rem]:scale-100">
-          <Wordmark size="sm" />
-        </span>
-        <span aria-hidden="true" className="hidden h-px w-10 bg-line-measure @[15rem]:block" />
+        {/* The client's logo (2026-12-04): the house mark alone on small frames, the full logo from 15rem. */}
+        <Wordmark variant="icon" alt="" className="h-8 @[15rem]:hidden" />
+        <Wordmark alt="" className="hidden h-20 @[15rem]:block @[24rem]:h-24" />
         <span className="hidden text-[0.8125rem] leading-snug text-text-2 @[15rem]:block @[24rem]:text-[0.875rem]">{line}</span>
       </div>
     </div>

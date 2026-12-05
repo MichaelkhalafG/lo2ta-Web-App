@@ -243,7 +243,7 @@ export function WizardFrame({
           </a>
           <div className="flex min-w-0 items-center gap-4 md:gap-5">
             <Link href="/" aria-label={t("home")} className="inline-flex min-h-control-md items-center">
-              <Wordmark size="sm" />
+              <Wordmark variant="icon" alt="" className="h-6 md:h-7" />
             </Link>
             <span aria-hidden="true" className="hidden h-6 w-px bg-line md:block" />
             <span className="hidden truncate font-semibold sm:inline">{t("title")}</span>

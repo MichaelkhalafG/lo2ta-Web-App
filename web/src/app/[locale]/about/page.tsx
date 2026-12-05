@@ -93,7 +93,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           ))}
           {FOUNDERS.map((key, i) => (
             <section key={key} aria-labelledby={`founder-${key}`} className={`lk-content flex flex-col gap-6 p-6 md:p-10 ${i > 0 ? "border-t border-line md:border-t-0 md:border-s" : ""}`}>
-              <Portrait n={i + 1} />
+              <Portrait name={key} alt={`${t(`${key}.name`)}${locale === "ar" ? "، " : ", "}${t(`${key}.role`)}`} />
               <header className="flex flex-col gap-2">
                 <h3 id={`founder-${key}`} className="text-h2-m text-text-1 md:text-h2">
                   {t(`${key}.name`)}
@@ -148,19 +148,24 @@ function Story({ paragraphs }: { paragraphs: string[] }) {
   );
 }
 
-/** A drawn portrait plate (no photos yet): the same for both founders, as on the board. */
-function Portrait({ n }: { n: number }) {
+/**
+ * A founder's portrait (the client's photos, 2026-12-04): both cropped, sized, framed and graded the same way, so
+ * neither looks more important (faces at the same scale, the eyes on the same line, the same light highlight
+ * roll-off and vignette; skin tones untouched). WebP without metadata, 240 and 384 px wide; named by name and role.
+ */
+function Portrait({ name, alt }: { name: (typeof FOUNDERS)[number]; alt: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className="relative grid aspect-[4/5] w-40 place-items-center overflow-hidden rounded-md bg-surface-1 md:w-48"
-      style={{ backgroundImage: "repeating-linear-gradient(to left, transparent 0 23px, rgb(169 180 195 / 0.06) 23px 24px), repeating-linear-gradient(to top, transparent 0 23px, rgb(169 180 195 / 0.06) 23px 24px)" }}
-    >
-      <span className="absolute top-[22%] size-16 rounded-full border border-text-3/60" />
-      <span className="absolute -bottom-10 h-24 w-36 rounded-t-full border border-text-3/60" />
-      <span className="absolute inset-x-3 bottom-2 font-mono text-[0.6875rem] text-text-3" dir="ltr">
-        {LABEL} · PORTRAIT {String(n).padStart(2, "0")}
-      </span>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element -- two fixed sizes prepared in advance; next/image would add a third copy
+    <img
+      src={`/about/founder-${name}-240.webp`}
+      srcSet={`/about/founder-${name}-240.webp 240w, /about/founder-${name}-384.webp 384w`}
+      sizes="(min-width: 768px) 192px, 160px"
+      width={240}
+      height={300}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className="aspect-[4/5] w-40 rounded-md bg-surface-1 object-cover md:w-48"
+    />
   );
 }

@@ -1,18 +1,17 @@
+import { usePage } from '@inertiajs/react';
+
 import { cn } from '@/lib/utils';
 
-/** The board's wordmark fallback (LK-ID-00): "لقطة", a gold hairline, "LOKTA" tracked in gold. */
+/**
+ * The client's logo (2026-12-04, traced to SVG: public/brand), the version for dark backgrounds: the full logo in
+ * the dashboard's language (the Arabic logo, or the English "Lokta" one), or the house mark alone when the sidebar
+ * is collapsed. The name in text stays the site name.
+ */
 export function Wordmark({ compact = false, className }: { compact?: boolean; className?: string }) {
-    return (
-        <span className={cn('inline-flex items-center gap-2.5 whitespace-nowrap', className)} lang="ar">
-            <span className={cn('leading-none font-extrabold', compact ? 'text-lg' : 'text-2xl')}>لقطة</span>
-            {compact ? null : (
-                <>
-                    <span aria-hidden="true" className="h-5 w-px bg-gold" />
-                    <span lang="en" className="text-[11px] leading-none font-semibold tracking-[0.24em] text-gold">
-                        LOKTA
-                    </span>
-                </>
-            )}
-        </span>
-    );
+    const { locale, siteName } = usePage().props as { locale?: string; siteName?: string };
+    const en = locale === 'en';
+    const src = compact ? '/brand/lokta-icon-dark.svg' : `/brand/lokta-logo-${en ? 'en' : 'ar'}-dark.svg`;
+    const size = compact ? { width: 768, height: 359 } : { width: 1056, height: 664 };
+
+    return <img src={src} alt={siteName ?? (en ? 'Lokta' : 'لقطة')} width={size.width} height={size.height} className={cn('block w-auto', compact ? 'h-5' : 'h-11', className)} />;
 }

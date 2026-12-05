@@ -125,8 +125,8 @@ it('shows the site texts by state and lists those awaiting legal review on the o
             ->where('texts', fn ($rows) => collect($rows)->firstWhere('source', 'placeholder')['count'] === 0
                 && collect($rows)->firstWhere('source', 'legal_review')['count'] === SiteText::query()->where('source', 'legal_review')->count()
                 && collect($rows)->firstWhere('source', 'ours')['count'] > 0)
-            ->where('legalReview', fn ($rows) => collect($rows)->pluck('key')->contains('legal.terms.body')
-                && ! collect($rows)->pluck('key')->contains('home.hero.lead')));
+            // After Eng. Enas's review (2026-12-04) only the cookie paragraph of the privacy policy awaits it.
+            ->where('legalReview', fn ($rows) => collect($rows)->pluck('key')->all() === ['legal.privacy.cookies']));
 });
 
 it('names the provisional settings on the overview instead of showing their keys (audit D12)', function () {

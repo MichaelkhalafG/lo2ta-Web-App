@@ -16,7 +16,7 @@ export default function Error({ status }: { status: number }) {
     return (
         <div dir={dir} className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
             <Head title={`${t(`errors.${known}.title`)} | ${siteName}`} />
-            <Wordmark />
+            <Wordmark className="h-24" />
             <p className="font-mono text-sm text-muted-foreground" dir="ltr">
                 {known}
             </p>

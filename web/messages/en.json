@@ -922,5 +922,11 @@
       }
     },
     "methodTitle": "How we check the values"
+  },
+  "company": {
+    "address": "Address",
+    "phone": "Phone",
+    "call": "Call",
+    "whatsapp": "WhatsApp"
   }
 }

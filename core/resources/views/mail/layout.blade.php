@@ -2,6 +2,11 @@
     $locale = app()->getLocale();
     $dir = config('locales.supported.'.$locale.'.dir', 'rtl');
     $site = config('locales.supported.'.$locale.'.site_name', 'Lokta');
+    // The client's logo (2026-12-04), the version for dark backgrounds, in the reader's language. A sent mail carries
+    // it as an embedded image (cid:, shown without "load images"); a page rendered outside a send (a preview) gets it
+    // inline.
+    $logoFile = resource_path('brand/mail-logo-'.($locale === 'en' ? 'en' : 'ar').'.png');
+    $logoSrc = isset($message) ? $message->embed($logoFile) : 'data:image/png;base64,'.base64_encode((string) file_get_contents($logoFile));
 @endphp
 <!doctype html>
 <html lang="{{ $locale }}" dir="{{ $dir }}">
@@ -17,8 +22,8 @@
             <td align="center" style="padding:32px 16px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#131922;border:1px solid #263142;" dir="{{ $dir }}">
                     <tr>
-                        <td style="padding:24px 28px;border-bottom:1px solid #263142;font-size:22px;font-weight:800;text-align:start;">
-                            {{ $site }} <span style="font-size:11px;font-weight:600;letter-spacing:.24em;color:#D6AC55;">LOKTA</span>
+                        <td style="padding:20px 28px;border-bottom:1px solid #263142;text-align:start;">
+                            <img src="{{ $logoSrc }}" width="132" height="83" alt="{{ $site }}" style="display:inline-block;border:0;outline:none;text-decoration:none;width:132px;height:83px;color:#EDF1F6;font-size:20px;font-weight:800;">
                         </td>
                     </tr>
                     <tr>

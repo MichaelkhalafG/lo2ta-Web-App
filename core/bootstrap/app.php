@@ -71,6 +71,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $locale = app()->getLocale();
                 $page = Inertia::render('Error', [
                     'status' => $status,
+                    'locale' => $locale,
                     't' => ['errors' => trans('dashboard.errors')],
                     'dir' => config("locales.supported.$locale.dir", 'rtl'),
                     'siteName' => config("locales.supported.$locale.site_name"),

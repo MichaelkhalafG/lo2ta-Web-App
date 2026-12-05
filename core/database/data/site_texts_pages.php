@@ -284,6 +284,30 @@ return [
         ),
         'For buyers body (PLAN 2.3)'],
 
+    // The company (sent by the client 2026-12-04). The English legal name is our translation, for the client to
+    // confirm, so that row stays 'ours' until they do. Phones: both for calls and WhatsApp.
+    ['company.legal_name', 'company', 'لقطه للتسويق العقاري', 'Lokta Real Estate Marketing', 'Legal name: the Arabic is the client\'s (2026-12-04); the English is our translation, for the client to confirm'],
+    ['company.address', 'company', 'D1.S1 كمبوند الدبلوماسيين، التجمع الخامس', 'D1.S1, Diplomats Compound, Fifth Settlement, New Cairo', 'Company address (client, 2026-12-04): footer, contact, privacy, terms, structured data', 'client'],
+    ['company.phone_1', 'company', '01043144431', '01043144431', 'Phone for calls and WhatsApp (client, 2026-12-04)', 'client'],
+    ['company.phone_2', 'company', '01031693738', '01031693738', 'Phone for calls and WhatsApp (client, 2026-12-04)', 'client'],
+    ['company.founded', 'company', '2026', '2026', 'Founding year (client, 2026-12-04): structured data', 'client'],
+
+    // The cookie paragraph of the privacy policy (Q27), awaiting Eng. Enas's review (drafted 2026-12-04).
+    ['legal.privacy.cookies', 'legal',
+        $join(
+            '## ملفات تعريف الارتباط',
+            'لا نستخدم ملفات تعريف الارتباط (الكوكيز) للإعلانات أو لتتبّعك على مواقع أخرى، ولا نضعها إلا عند تسجيل الدخول. نضع عندها ملفين فقط:',
+            "- «lk_session»: يحفظ مفتاح الدخول إلى حسابك حتى لا تحتاج إلى تسجيل الدخول في كل زيارة. لا تستطيع صفحات الموقع قراءته، ويُرسل إلى خوادمنا فقط.\n- «lk_signed_in»: يحمل القيمة 1 فقط، ليعرف الموقع أنك مسجّل الدخول فيعرض «حسابي» بدل «دخول». لا يحتوي على اسمك ولا على أي بيانات أخرى.",
+            'يُحذف الملفان عند تسجيل الخروج، أو تلقائيًا بعد 30 يومًا. ويمكنك حذفهما من إعدادات المتصفح في أي وقت، وستحتاج بعدها إلى تسجيل الدخول من جديد.',
+        ),
+        $join(
+            '## Cookies',
+            'We do not use cookies for advertising or to follow you on other sites, and we set cookies only when you sign in. Then we set two:',
+            "- \"lk_session\": keeps your account's sign-in key, so you do not have to sign in on every visit. The site's pages cannot read it; it is sent only to our servers.\n- \"lk_signed_in\": holds only the value 1, so the site knows you are signed in and shows \"My account\" instead of \"Sign in\". It contains no name and no other data.",
+            'Both are deleted when you sign out, or automatically after 30 days. You can delete them in your browser\'s settings at any time; you will then need to sign in again.',
+        ),
+        'Privacy policy: the cookie paragraph (Q27), after the ID paragraph; drafted 2026-12-04, awaiting legal review', 'legal'],
+
     // Listings: the photo placeholder's line, on every card, unit page and compound page without a good photo
     // (approved by Michael 2026-11-30).
     ['listing.photos_review', 'listing', 'صور الوحدة قيد المراجعة', 'Unit photos under review', 'Photo placeholder line: a unit with no photo above the photo floor'],
@@ -323,11 +347,11 @@ return [
         'تقرير بيقارن بين إنك تلغي عقدك مع المطوّر وإنك تبيعه من خلال لقطة، بأرقامك وبقيم السوق اللي بنستخدمها. الأرقام تقديرية، والتقرير بيتجهز لما تعرض وحدتك.',
         'A report that compares cancelling your contract with the developer against selling it through Lokta, using your figures and the market values we use. The figures are estimates; the report is prepared when you list your unit.',
         'FAQ 9'],
-    ['faq.q10', 'faq', 'لو ألغيت العقد مع المطوّر، هخسر قد إيه؟', 'If I cancel my contract with the developer, how much do I lose?', 'FAQ 10 (legal notes, K2)', 'legal'],
+    ['faq.q10', 'faq', 'لو ألغيت العقد مع المطوّر، هخسر قد إيه؟', 'If I cancel my contract with the developer, how much do I lose?', 'FAQ 10 (legal notes, K2) (legal review: approved by Eng. Enas, 2026-12-04)', 'client'],
     ['faq.a10', 'faq',
         'غالبًا المطوّر بيخصم نسبة من الثمن، وفي حاسبة الخروج هتلاقي النسبة اللي بنستخدمها. لكن لو العقد اتفسخ بسبب تقصير من المطوّر، من حقك تسترد كل اللي دفعته من غير خصم. ولو كنت دافع أكتر من 75% من الثمن، العقد مش بيتفسخ تلقائيًا. راجع عقدك قبل ما تاخد قرارك.',
         'The developer usually deducts a share of the price; the exit calculator shows the share we use. But if the contract is cancelled because the developer was at fault, you are entitled to everything you paid back, with no deduction. And if you have paid more than 75% of the price, the contract is not cancelled automatically. Read your contract before you decide.',
-        'FAQ 10: uses the legal notes approved in K2 (research S10, S11)', 'legal'],
+        'FAQ 10: uses the legal notes approved in K2 (research S10, S11) (legal review: approved by Eng. Enas, 2026-12-04)', 'client'],
 
     // Contact (the contact facts themselves wait for the client: PLAN 6 row 15)
     ['contact.title', 'contact', 'تواصل معنا', 'Contact us', 'Contact page title'],
@@ -363,7 +387,7 @@ return [
     ['calculator.disclaimer', 'calculator',
         'الأرقام في هذه الحاسبة تقديرية، مبنية على ما تدخله وعلى قيم السوق المعروضة في هذه الصفحة. الأرقام الفعلية يحددها عقدك وشروط المطوّر، وقد تختلف. الحاسبة لا تحفظ ما تدخله، ولا تُعد استشارة قانونية أو مالية.',
         "The figures in this calculator are estimates, based on what you enter and on the market values shown on this page. The actual figures are set by your contract and the developer's terms, and may differ. The calculator does not keep what you enter, and it is not legal or financial advice.",
-        'Calculator disclaimer (PLAN 6 row 10)', 'legal'],
+        'Calculator disclaimer (PLAN 6 row 10) (legal review: approved by Eng. Enas, 2026-12-04)', 'client'],
 
     // Reports
     ['reports.title', 'reports', 'التقارير والمؤشرات', 'Reports & indicators', 'Reports page title'],
@@ -416,7 +440,7 @@ return [
             '## How long we keep data',
             'We keep the contract, installment schedule, payment receipts and statement because they back the record of the deal and the commission. National ID copies are deleted as follows:',
         ),
-        'Privacy policy (PLAN 6 row 6); the ID paragraph that follows is legal.privacy.id_retention', 'legal'],
+        'Privacy policy (PLAN 6 row 6); the ID paragraph that follows is legal.privacy.id_retention (legal review: approved by Eng. Enas, 2026-12-04)', 'client'],
     ['legal.terms.title', 'legal', 'الشروط والأحكام', 'Terms and conditions', 'Terms page title'],
     ['legal.terms.body', 'legal',
         $join(
@@ -455,5 +479,5 @@ return [
             '## Changes to these terms',
             'We may change these terms; a change applies to what is submitted after it is published.',
         ),
-        'Terms and conditions (PLAN 6 row 7)', 'legal'],
+        'Terms and conditions (PLAN 6 row 7) (legal review: approved by Eng. Enas, 2026-12-04)', 'client'],
 ];

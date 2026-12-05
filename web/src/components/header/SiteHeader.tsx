@@ -45,7 +45,7 @@ export async function SiteHeader() {
       <div className="flex h-[4.5rem] items-center justify-between gap-6 px-gutter-mobile xl:h-[6.5rem] xl:px-gutter">
         <div className="flex items-center gap-10">
           <Link href="/" aria-label={t("homeLink")} className="flex min-h-11 items-center">
-            <Wordmark />
+            <Wordmark alt="" className="h-[3.25rem] xl:h-[4.75rem]" />
           </Link>
           <nav aria-label={t("main")} className="hidden items-center gap-1.5 text-[0.875rem] whitespace-nowrap text-text-2 xl:flex">
             {directLinks.map((key) => (

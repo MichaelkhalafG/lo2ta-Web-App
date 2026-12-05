@@ -37,7 +37,7 @@ export default function SetPassword({ token, purpose, name, minLength }: Props) 
 
             <div className="flex items-center justify-center border-b bg-muted px-6 py-16 lg:border-e lg:border-b-0 lg:py-24">
                 <div className="flex flex-col items-center gap-6 text-center">
-                    <Wordmark className="scale-150" />
+                    <Wordmark className="h-28" />
                     <p className="mt-4 text-sm text-muted-foreground">{t('title')}</p>
                 </div>
             </div>

@@ -1,6 +1,9 @@
 import { hreflang, type Locale } from "../i18n/routing.ts";
 import { localizedPath, siteUrl } from "./seo.ts";
 
+/** The company facts the Organization carries (lib/company.ts), passed in so this stays a plain function. */
+export type OrgFacts = { legalName: string; address: string; phones: { e164: string }[]; founded: string };
+
 /*
  * Structured data (PLAN 5.2 point 5, phase 8.4): Organization and WebSite on the home page (H4: the names, the site
  * address and the logo; phone, postal address, legal name and founding year when the client supplies them),
@@ -17,7 +20,7 @@ const NAMES: Record<Locale, { name: string; alternateName: string }> = {
 
 const url = (path: string, locale: Locale) => siteUrl() + localizedPath(path, locale);
 
-export function organization(locale: Locale): Node {
+export function organization(locale: Locale, facts?: OrgFacts): Node {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -25,6 +28,15 @@ export function organization(locale: Locale): Node {
     ...NAMES[locale],
     url: url("/", locale),
     logo: `${siteUrl()}/logo.png`,
+    ...(facts
+      ? {
+          legalName: facts.legalName,
+          foundingDate: facts.founded,
+          address: { "@type": "PostalAddress", streetAddress: facts.address, addressCountry: "EG" },
+          ...(facts.phones[0] ? { telephone: facts.phones[0].e164 } : {}),
+          contactPoint: facts.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.e164, contactType: "customer service", areaServed: "EG", availableLanguage: ["ar", "en"] })),
+        }
+      : {}),
   };
 }
 
