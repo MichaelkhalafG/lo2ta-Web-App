@@ -56,7 +56,7 @@ export function defaultImage(locale: Locale): SocialImage {
   return { url: `${siteUrl()}/og/lokta-${locale}.png`, width: 1200, height: 630 };
 }
 
-const SITE_NAME: Record<Locale, string> = { ar: "لقطة", en: "Lokta" };
+const SITE_NAME: Record<Locale, string> = { ar: "لقطه", en: "Lokta" };
 const OG_LOCALE: Record<Locale, string> = { ar: "ar_EG", en: "en_US" };
 
 /** Open Graph and the large Twitter card for a page; a unit or compound page passes its own photo (H3). */

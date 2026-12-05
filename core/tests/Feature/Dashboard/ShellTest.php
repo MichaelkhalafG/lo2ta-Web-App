@@ -25,7 +25,8 @@ it('shares a sidebar built for the role: the reviewer never sees admin screens',
 });
 
 it('marks the current page active and lists only screens that exist', function () {
-    $admin = AdminUser::factory()->admin()->create();
+    // A fixed name: the factory's random names can hold a double space, which made the expected initials flaky.
+    $admin = AdminUser::factory()->admin()->create(['name' => 'Mona Adel']);
 
     $this->actingAs($admin, 'admin')->get('/dashboard')->assertInertia(fn (Assert $page) => $page
         ->where('nav.0.items.0.key', 'overview')
@@ -36,7 +37,7 @@ it('marks the current page active and lists only screens that exist', function (
         ->where('nav.1.items.1.key', 'pending_changes')
         ->where('nav.1.items.1.href', '/dashboard/changes')
         ->where('abilities.view-activity', true)
-        ->where('admin.initials', mb_strtoupper(mb_substr($admin->name, 0, 1)).mb_strtoupper(mb_substr(explode(' ', $admin->name)[1] ?? '', 0, 1))));
+        ->where('admin.initials', 'MA'));
 
     // Screens not built yet stay out of the sidebar (Michael 2026-11-29): every item links somewhere.
     $items = collect($this->get('/dashboard')->viewData('page')['props']['nav'])->flatMap(fn (array $g) => $g['items']);

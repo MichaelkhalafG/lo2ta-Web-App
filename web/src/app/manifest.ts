@@ -6,7 +6,7 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "لقطة · Lokta",
+    name: "لقطه · Lokta",
     short_name: "Lokta",
     start_url: "/",
     display: "browser",

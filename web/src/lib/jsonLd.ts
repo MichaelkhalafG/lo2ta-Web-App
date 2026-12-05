@@ -14,8 +14,8 @@ export type OrgFacts = { legalName: string; address: string; phones: { e164: str
 type Node = Record<string, unknown>;
 
 const NAMES: Record<Locale, { name: string; alternateName: string }> = {
-  ar: { name: "لقطة", alternateName: "Lokta" },
-  en: { name: "Lokta", alternateName: "لقطة" },
+  ar: { name: "لقطه", alternateName: "Lokta" },
+  en: { name: "Lokta", alternateName: "لقطه" },
 };
 
 const url = (path: string, locale: Locale) => siteUrl() + localizedPath(path, locale);

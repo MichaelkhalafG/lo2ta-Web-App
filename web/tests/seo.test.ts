@@ -47,7 +47,7 @@ test("Open Graph carries the page and the language's own image unless one is giv
 
 test("structured data: names, breadcrumbs, FAQ in plain text, item lists, and no way to close the script tag", () => {
   const org = organization("ar");
-  assert.equal(org.name, "لقطة");
+  assert.equal(org.name, "لقطه");
   assert.equal(org.alternateName, "Lokta");
   assert.match(String(org.logo), /\/logo\.png$/);
   const crumbs = breadcrumbs([["Home", "/"], ["FAQ", "/faq"]], "en") as { itemListElement: { position: number; item: string }[] };

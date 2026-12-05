@@ -77,13 +77,13 @@ it('seeds reference data add-only and leaves dashboard edits alone', function ()
         // K7: no placeholder left. The legal texts (PLAN 6 rows 6, 7, 8, 8a, 9, 10) and the FAQ pair that uses the
         // legal notes were approved by Eng. Enas (2026-12-04), so they are client texts now, like the About page
         // (Michael 2026-11-26) and the company facts the client sent; only the cookie paragraph awaits legal review;
-        // every other text (and the English legal name, our translation) awaits the client's review.
+        // every other text awaits the client's review.
         ->and(SiteText::query()->where('is_placeholder', true)->count())->toBe(0)
         ->and(SiteText::query()->where('source', TextSource::Placeholder->value)->count())->toBe(0)
         ->and(SiteText::query()->where('source', TextSource::Client->value)->orderBy('key')->pluck('key')->all())->toBe([
             'about.enas.body', 'about.enas.name', 'about.enas.role', 'about.enas.title', 'about.how', 'about.how_title',
             'about.intro', 'about.story', 'about.tawfik.body', 'about.tawfik.name', 'about.tawfik.role', 'about.tawfik.title',
-            'buyer.fee_consent', 'calculator.disclaimer', 'company.address', 'company.founded', 'company.phone_1',
+            'buyer.fee_consent', 'calculator.disclaimer', 'company.address', 'company.founded', 'company.legal_name', 'company.phone_1',
             'company.phone_2', 'exit_report.disclaimer_text', 'faq.a10', 'faq.q10', 'legal.privacy.body',
             'legal.privacy.id_retention', 'legal.terms.body', 'seller.declaration.data_matches',
             'seller.declaration.owner_not_broker', 'seller.declaration.terms_privacy', 'seller.no_over.body',
@@ -114,7 +114,8 @@ it('stores the site name and the Arabic seed texts with the right code points', 
 
     $label = SiteText::query()->where('key', 'seller.photos.project_image_label')->value('ar');
     expect($label)->toBe("\u{0635}\u{0648}\u{0631}\u{0629} \u{0645}\u{0646} \u{0627}\u{0644}\u{0645}\u{0634}\u{0631}\u{0648}\u{0639}")
-        ->and(config('locales.supported.ar.site_name'))->toBe("\u{0644}\u{0642}\u{0637}\u{0629}");
+        // The brand is spelled with ه, not ة (the client's decision, 2026-12-05).
+        ->and(config('locales.supported.ar.site_name'))->toBe("\u{0644}\u{0642}\u{0637}\u{0647}");
 });
 
 it('refuses to seed sample data outside a scratch or test database', function () {

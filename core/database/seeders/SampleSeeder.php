@@ -26,16 +26,25 @@ use RuntimeException;
 
 /**
  * Sample developers and compounds for local work. SCRATCH ONLY: refuses to run unless the database name ends in
- * _scratch or _test. Names are invented ("Sample developer 1") so nothing here can be mistaken for real data.
+ * _scratch or _test AND the application is not in production (both, so neither a wrong database name nor a wrong
+ * APP_ENV alone can let it run on the live site). Names are invented ("Sample developer 1") so nothing here can be
+ * mistaken for real data.
  */
 class SampleSeeder extends Seeder
 {
-    public function run(): void
+    /** Whether sample data may be written here: a *_scratch or *_test database, outside production. */
+    public static function allowed(): bool
     {
         $connection = config('database.default');
         $database = is_string($connection) ? config("database.connections.{$connection}.database") : null;
-        if (! is_string($database) || preg_match('/_(scratch|test)$/', $database) !== 1) {
-            throw new RuntimeException('STOP - SampleSeeder runs only on a *_scratch or *_test database.');
+
+        return is_string($database) && preg_match('/_(scratch|test)$/', $database) === 1 && ! app()->environment('production');
+    }
+
+    public function run(): void
+    {
+        if (! self::allowed()) {
+            throw new RuntimeException('STOP - SampleSeeder runs only on a *_scratch or *_test database, never in production.');
         }
 
         $areas = Area::query()->whereNotNull('parent_id')->orderBy('id')->limit(4)->get();

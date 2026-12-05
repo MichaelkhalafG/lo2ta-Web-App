@@ -16,7 +16,7 @@ it('sends a guest to the login page, in Arabic and right to left', function () {
         ->assertSee('dir="rtl"', false)
         ->assertInertia(fn (Assert $page) => $page->component('Auth/Login')
             ->where('locale', 'ar')
-            ->where('siteName', 'لقطة')
+            ->where('siteName', 'لقطه')
             ->where('t.login.title', 'تسجيل الدخول')
             ->where('admin', null));
 });

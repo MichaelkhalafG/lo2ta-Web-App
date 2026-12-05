@@ -264,3 +264,18 @@ them); the 15 texts Eng. Enas approved are seeded as client texts (a database se
 "awaiting legal review" until changed in the dashboard). Brand files ship with the code: `web/public/brand`,
 `web/public/icons`, `web/public/about` (the founders' portraits), `core/public/brand`, `core/resources/brand` (the e-mail
 and exit report logos). Launch check: the e-mail header shows the logo (an embedded image) in Gmail and Outlook.
+
+**The live site starts empty (Michael 2026-12-05, PLAN 2.12 D225).** No test data, test photos or review logins may
+reach production:
+- `php artisan db:seed` now writes only the reference data outside a local `*_scratch` / `*_test` database, and never in
+  production; the sample data cannot run there (`SampleSeeder::allowed`). `db:seed --class=ReferenceSeeder` stays the
+  documented launch step.
+- Never copy a local `core/storage` folder or a local database to the host; uploads start empty there. The tools that
+  make test data (`D:\coding\lokta-screens-tools`, `D:\coding\lokta-tools-r30`: the invented seed, the scratch photos,
+  the review logins) live outside the repository and are never deployed.
+- **Launch check, before opening the site:** `php artisan launch:check-clean` (read-only) must print 0 on every line and
+  "Clean"; it fails on any invented account (the example domains), the sample developers and compounds, any unit,
+  photo, document, request, budget or message, or any stored upload file.
+
+The brand is spelled "لقطه" (D223): a database seeded before 2026-12-05 keeps the old spelling in its stored texts
+until they are edited in the dashboard; a first deploy seeds the new one.

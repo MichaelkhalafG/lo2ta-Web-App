@@ -1196,6 +1196,18 @@ pass. Narrative: `docs/PROGRESS_2026-12-05.md`. Client files are worked on outsi
 | D221 | The company facts as site texts (group `company`, editable in the dashboard): legal name, address, two numbers, founding year. Shown under the footer's line, and as a block under the text of the contact, privacy and terms pages (the approved legal texts have no slot for a name or address, so they are not rewritten); each number has a call link (`tel:+20…`) and a WhatsApp link (`wa.me/20…`). Four new labels, "العنوان / Address", "التليفون / Phone", "اتصال / Call", "واتساب / WhatsApp", from Michael's request for call and WhatsApp links. The Organization structured data carries legalName, address (country EG), telephone, contactPoint per number and foundingDate | Michael 2026-12-04 | site texts, 1 component |
 | D222 | Legal review: the 15 texts that awaited it are client texts with the note "legal review: approved by Eng. Enas, 2026-12-04" (seed data and scratch). The exit report's "Draft: texts not final" band therefore no longer shows (no text is a placeholder, and no rate a unit's figures use is provisional). The cookie paragraph (Q27) is a new text, `legal.privacy.cookies`, after the ID paragraph of the privacy policy, and the only one awaiting legal review | Michael 2026-12-04 | seed data |
 
+**Part X11 (client decisions of 2026-12-05, commit script `commit-x11-client.ps1`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D223 | The brand is spelled "لقطه" wherever the platform's name appears: the site name (config, page titles, meta descriptions, the structured data, the manifest, the logo images' names), the navigation, footer and home link, every "فريق / عمولة / منصة / على / عن / من خلال لقطة", "للقطة" and «لقطة» in the site texts (the legal texts included: the name is the client's), the e-mails and the exit report's labels: 96 lines in 13 files, each listed in `D:\coding\lokta-tools-r30\brand-spelling-log.tsv`, and 24 stored texts on scratch. Rule: "لقطة" becomes "لقطه" unless it follows "ال". Not changed: the common noun "a bargain": "لقطات الأسبوع", "اللقطة" and "الفرص اللقطة" in the client's story, and the deal tag (Q38) | Michael 2026-12-05 (the client's decision) | seed data, messages, config |
+| D224 | The English legal name "Lokta Real Estate Marketing" is confirmed: `company.legal_name` is a client text | Michael 2026-12-05 | 1 site text |
+| D225 | The live site starts empty: the sample data runs only on a local `*_scratch` / `*_test` database AND outside production (either alone used to suffice); `db:seed` skips it elsewhere instead of stopping; `php artisan launch:check-clean` (read-only) fails on any invented account, sample developer or compound, any unit, photo, document, request, budget or message, or any stored upload file; DEPLOY_NOTES gives the rule and the check. The test tools stay outside the repository | Michael 2026-12-05 | 1 command, 2 seeders |
+
+| # | Question for Michael | Options | Recommended |
+|---|---|---|---|
+| Q38 | The deal tag on cards and the home's "لقطة الأسبوع": is "لقطة" there the brand or the common noun "a bargain"? Its English is "Lokta deal" / "Deal of the week" | A. The noun: keep "لقطة" (like "لقطات الأسبوع"), as the brief says for the common noun. B. The brand: "لقطه" there too | **A, taken (reversible: 6 strings).** In Arabic the tag reads "a bargain"; the brand's "ه" spelling would turn it into the name |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
