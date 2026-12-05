@@ -12,9 +12,9 @@ import { Field, Notice, Submit } from "./Form";
 const initial: FormState = {};
 
 /**
- * My account sub-navigation: overview, units, requests, budget, favorites, sign out. On phones the five links stay
- * on one line and scroll sideways (the cut-off item shows there is more), with sign out kept at the end (design
- * pass 2026-11-29: they used to wrap onto two rows with sign out in between).
+ * My account sub-navigation: overview, units, requests, budget, favorites, sign out, as the site's tab strip (redesign
+ * 2026-12-05). On phones the five tabs stay on one line and scroll sideways (the cut-off tab shows there is more),
+ * with sign out kept at the end (design pass 2026-11-29).
  */
 export function AccountNav() {
   const t = useTranslations("account.nav");
@@ -35,23 +35,23 @@ export function AccountNav() {
   }, [pathname]);
 
   return (
-    <nav aria-label={t("label")} className="flex items-center gap-1 border-b border-line">
-      <div ref={strip} className="flex min-w-0 flex-1 gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] max-md:ltr:[mask-image:linear-gradient(to_left,transparent,black_2rem)] max-md:rtl:[mask-image:linear-gradient(to_right,transparent,black_2rem)]">
-        {items.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined}
-            className={`relative px-3 py-3 text-body transition-colors duration-150 hover:text-text-1 ${pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`)) ? "text-text-1" : "text-text-2"}`}
-          >
-            {item.label}
-            {pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`)) ? <span aria-hidden="true" className="absolute start-3 end-3 bottom-0 h-0.5 bg-text-1" /> : null}
-          </Link>
-        ))}
+    <nav aria-label={t("label")} className="flex items-center gap-3">
+      <div
+        ref={strip}
+        className="lk-tabs min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] max-md:ltr:[mask-image:linear-gradient(to_left,transparent,black_2rem)] max-md:rtl:[mask-image:linear-gradient(to_right,transparent,black_2rem)] md:flex-none"
+      >
+        {items.map((item) => {
+          const current = pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`));
+          return (
+            <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined} className="lk-tab min-h-11 text-body">
+              {item.label}
+            </Link>
+          );
+        })}
       </div>
       <form action={logoutAction} className="ms-auto shrink-0">
         <input type="hidden" name="locale" value={locale} />
-        <button type="submit" className="min-h-11 px-3 py-3 text-small whitespace-nowrap text-text-3 hover:text-text-1">
+        <button type="submit" className="lk-link min-h-11 px-2 text-small whitespace-nowrap text-text-3 hover:text-text-1">
           {t("logout")}
         </button>
       </form>
@@ -244,7 +244,7 @@ export function BudgetForm({
             }
 
             return (
-              <div key={gov.slug} className="rounded-sm border border-line p-4">
+              <div key={gov.slug} className="rounded-md bg-bg-1 p-4">
                 <p className="mb-2 text-small text-text-3">{gov.name}</p>
                 {shown.map((area) => (
                   <div key={area.slug}>

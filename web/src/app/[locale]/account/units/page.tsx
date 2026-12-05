@@ -27,7 +27,7 @@ export default async function AccountUnitsPage({ params }: PageProps<"/[locale]/
   return (
     <AccountPage label="LK-U2" title={t("title")} intro={t("intro")}>
       {units.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 rounded-sm border border-line bg-surface-1 p-6">
+        <div className="flex flex-col items-start gap-4 lk-panel p-6 md:p-8">
           <p className="text-body text-text-2">{t("empty")}</p>
           <Link href="/sell" className="lk-btn lk-btn-gold">
             {t("sell")}
@@ -36,13 +36,13 @@ export default async function AccountUnitsPage({ params }: PageProps<"/[locale]/
       ) : (
         <ul className="flex flex-col gap-3">
           {units.map((unit) => (
-            <li key={unit.id} className="flex flex-col rounded-sm border border-line bg-surface-1">
+            <li key={unit.id} className="lk-panel flex flex-col">
               <Link href={nextHref(unit)} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 hover:bg-surface-2">
                 <span className="font-mono text-annotation text-text-3" dir="ltr">
                   {unit.code ?? unit.reference ?? "—"}
                 </span>
                 <span className="text-body">{[unit.sub_type, unit.compound].filter(Boolean).join(" · ") || t("untitled")}</span>
-                <span className="rounded-sm border border-line px-2 py-0.5 text-small text-text-2">{unit.state.label}</span>
+                <span className="lk-chip">{unit.state.label}</span>
                 <span className="ms-auto text-small text-text-1">{t(`next.${unit.state.code}`)}</span>
               </Link>
               {draftDeletable(unit) ? (

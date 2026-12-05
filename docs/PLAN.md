@@ -1208,6 +1208,14 @@ pass. Narrative: `docs/PROGRESS_2026-12-05.md`. Client files are worked on outsi
 |---|---|---|---|
 | Q38 | The deal tag on cards and the home's "لقطة الأسبوع": is "لقطة" there the brand or the common noun "a bargain"? Its English is "Lokta deal" / "Deal of the week" | A. The noun: keep "لقطة" (like "لقطات الأسبوع"), as the brief says for the common noun. B. The brand: "لقطه" there too | **A, taken (reversible: 6 strings).** In Arabic the tag reads "a bargain"; the brand's "ه" spelling would turn it into the name |
 
+**Part X12 (accounts and My account, commit script `commit-x12-accounts.ps1`):** the remaining areas were designed by
+us in the public site's language (Michael 2026-12-05: Claude Design designed only the public site).
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D226 | The sign-in pages (sign in, register, forgot and reset password, e-mail confirmation, the locked state) share one frame: the label, the title and intro at the reading start, the sheet's rule, the form on a panel; from 1024 px a drawing sheet beside it (the photo placeholder's elevation on the sheet grid, corner ticks, the label and a scale; decorative and still), so each reads as one of the site's sheets. The forms keep their fields, words, order and behaviour | one product; the forms unchanged | 1 component |
+| D227 | My account: the text pages' header (label, the title at 56 px, the intro, the sheet's rule), the account navigation as the site's tab strip (still one sideways-scrolling line on phones, sign out at the end), and the site's borderless panels for every box (overview figures, details form, units, requests, the unit page's blocks); outlined tags become the shared chips. The red outlined withdraw action stays outlined (a destructive action stands apart) | one product | 2 frames, 5 pages (classes only) |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)

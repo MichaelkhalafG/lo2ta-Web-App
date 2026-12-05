@@ -32,8 +32,12 @@ export function PhotoPlaceholder({ line, labelled = false, className = "" }: { l
   );
 }
 
-/** The elevation behind the wordmark: a street of three buildings on a ground line, dimensioned like a sheet. */
-function Elevation() {
+/**
+ * The elevation drawing: a street of three buildings on a ground line, dimensioned like a sheet. Behind the logo on the
+ * photo placeholder (`slice`, filling the 4:3 frame) and on the account pages' drawing sheet (`meet`, standing on the
+ * sheet's foot).
+ */
+export function Elevation({ fit = "slice" }: { fit?: "slice" | "meet" }) {
   const line = { vectorEffect: "non-scaling-stroke" as const, strokeWidth: 1 };
   const floors = (x1: number, x2: number, from: number, to: number, step: number) =>
     Array.from({ length: Math.floor((to - from) / step) - 1 }, (_, i) => from + step * (i + 1)).map((y) => <path key={`${x1}-${y}`} d={`M${x1} ${y}H${x2}`} {...line} />);
@@ -42,7 +46,7 @@ function Elevation() {
   const tick = (x: number, y: number) => <path d={`M${x - 4} ${y + 4}L${x + 4} ${y - 4}`} {...line} />;
 
   return (
-    <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" className="absolute inset-0 size-full text-text-3 rtl:-scale-x-100">
+    <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio={fit === "slice" ? "xMidYMid slice" : "xMidYMax meet"} fill="none" stroke="currentColor" className="absolute inset-0 size-full text-text-3 rtl:-scale-x-100">
       {/* the street */}
       <g opacity="0.34">
         <path d="M60 150H150V250H60Z" {...line} />

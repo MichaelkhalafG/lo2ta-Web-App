@@ -24,10 +24,13 @@ export default async function VerifyEmailPage({ params, searchParams }: PageProp
 
   return (
     <AuthFrame label="LK-U5" title={t("title")}>
-      {result.ok ? <Notice tone="success">{t("ok")}</Notice> : <Notice tone="error">{t("failed")}</Notice>}
-      <Link href="/account" className="text-body text-text-1 underline underline-offset-4">
-        {t("toAccount")}
-      </Link>
+      <div className="flex flex-col gap-6">
+        {result.ok ? <Notice tone="success">{t("ok")}</Notice> : <Notice tone="error">{t("failed")}</Notice>}
+        {/* The page's one action, as a button (it was a 19 px link: under the 24 px target, sweep of 2026-12-05). */}
+        <Link href="/account" className="lk-btn lk-btn-gold self-start">
+          {t("toAccount")}
+        </Link>
+      </div>
     </AuthFrame>
   );
 }

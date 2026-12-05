@@ -32,7 +32,7 @@ export default async function AccountRequestsPage({ params }: PageProps<"/[local
   return (
     <AccountPage label="LK-U4" title={t("title")} intro={t("intro")}>
       {rows.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 rounded-sm border border-line bg-surface-1 p-6">
+        <div className="flex flex-col items-start gap-4 lk-panel p-6 md:p-8">
           <p className="text-body text-text-2">{t("empty")}</p>
           <Link href="/opportunities" className="inline-flex min-h-control-md items-center text-small text-text-1 underline underline-offset-4">
             {t("browse")}
@@ -41,7 +41,7 @@ export default async function AccountRequestsPage({ params }: PageProps<"/[local
       ) : (
         <ul className="flex flex-col gap-3">
           {rows.map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-sm border border-line bg-surface-1 px-5 py-4">
+            <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 lk-panel px-6 py-5">
               <span className="font-mono text-annotation text-text-3" dir="ltr">
                 {r.reference}
               </span>
@@ -52,7 +52,7 @@ export default async function AccountRequestsPage({ params }: PageProps<"/[local
               ) : (
                 <span className="text-body text-text-3">{t("unitGone")}</span>
               )}
-              <span className="rounded-sm border border-line px-2 py-0.5 text-small text-text-2">{r.state.label}</span>
+              <span className="lk-chip">{r.state.label}</span>
               <span className="ms-auto text-small text-text-3">
                 {t("fee")} <span dir="ltr">{money(r.fee_amount)}</span>
               </span>
