@@ -1755,7 +1755,8 @@ first payment and all client texts) is a contract matter for Michael.
 - [x] Sitemaps, robots, structured data, titles, canonical/hreflang checks (crawler, PASS/FAIL) (8.4, 8.8)
 - [x] Page weight, images, accessibility pass (8.3, 8.5, 8.6); Content Security Policy (8.7); closing pass (8.8, D151-D153)
 
-**Phase 9: Delivery**
+**Phase 9: Delivery** (not started; everything before it is built and pushed up to `d3995a4`, 2026-12-05; start from
+`docs/HANDOFF_2026-12-05.md`)
 - [ ] Re-measure 4G TBT on the real host against H14 (it was over the 200 ms target under shared load locally, D151;
       Michael 2026-11-29, S1; again 181 to 297 ms with the fixed script on 2026-11-30, framework start-up on every
       page, Q36: Michael 2026-11-30, keep it for the host)
@@ -1768,8 +1769,14 @@ first payment and all client texts) is a contract matter for Michael.
       dot; L4 core's sandbox policy kept on private files through the site; the blank dashboard 404 page (D172, Q30).
       Done 2026-11-30 (D212 to D215), each with its test, rechecked against the local servers (13 checks, 0 unexpected)
 - [ ] Launch settings per DEPLOY_NOTES: migrations, then `db:seed --class=ReferenceSeeder` (add-only);
-      `photos:card-copies` (dry run first); `SITE_INDEXABLE=true` at launch only; the host adds no
-      Content-Security-Policy header of its own
+      `photos:measure-light` and `photos:card-copies` (dry runs first); `SITE_INDEXABLE=true` at launch only; the
+      host adds no Content-Security-Policy header of its own
+- [ ] The live site starts empty (D225): no sample data and no scratch test photos in production. The test photos
+      stay on scratch until the client's review is done (Michael 2026-12-05)
+- [ ] Open questions before launch: Q27/Q39 the cookie sentence (Eng. Enas), Q22 hosting and mail, Q38 the deal tag
+      spelling (A taken, reversible)
+- [ ] From the client: real photos, the team e-mail and the staff list, working hours and social profiles, their
+      review of the texts marked `ours`, the open calculator items of phase 6
 - [ ] Placeholder report from the dashboard: every text still waiting for the client
 - [ ] Deploy scripts per handover 3 (numbered steps, STOP, backups, rehearsal on a scratch copy), live checks
 - [ ] Host `.htaccess` API allow-list names every `/api/v1` route (handover 2.4), kept in the repository with a test
