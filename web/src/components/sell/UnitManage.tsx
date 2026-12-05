@@ -32,7 +32,7 @@ export function UnitManage() {
   return (
     <div className="flex flex-col gap-10">
       {unit.pending_change ? <PendingNotice /> : null}
-      {unit.withdraw_requested ? <p className="rounded-sm border border-warning/40 bg-warning-tint px-4 py-3 text-small text-warning">{t("withdrawRequested")}</p> : null}
+      {unit.withdraw_requested ? <p className="rounded-md bg-warning-tint px-4 py-3 text-small text-warning">{t("withdrawRequested")}</p> : null}
 
       {unit.can_edit_live ? <LiveEditForm /> : null}
 
@@ -60,7 +60,7 @@ function PendingNotice() {
   const { unit } = useWizard();
 
   return (
-    <div className="flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-5 text-small">
+    <div className="lk-panel flex flex-col gap-2 p-6 text-small">
       <h2 className="text-body font-semibold">{t("pendingTitle")}</h2>
       <p className="text-text-2">{t("pendingNote")}</p>
       <ul className="list-inside list-disc text-text-2">

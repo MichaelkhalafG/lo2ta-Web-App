@@ -16,7 +16,7 @@ export function ExitPanel({ compact = false }: { compact?: boolean }) {
 
   if (!report) {
     return (
-      <div className="rounded-sm border border-line bg-surface-1 p-5 text-small text-text-3">
+      <div className="lk-panel p-6 text-small text-text-3">
         <p className="mb-2 font-mono text-annotation" dir="ltr">
           {t("label")}
         </p>
@@ -30,7 +30,7 @@ export function ExitPanel({ compact = false }: { compact?: boolean }) {
   const money = (n: number) => <span className="font-medium tabular" dir="ltr">{formatMoney(n)}</span>;
 
   return (
-    <div className="flex flex-col gap-5 rounded-sm border border-line bg-surface-1 p-5">
+    <div className="lk-panel flex flex-col gap-5 p-6">
       <header className="flex items-center justify-between gap-3">
         <h2 className="text-body font-semibold">{t("title")}</h2>
         <span className="font-mono text-micro text-text-3" dir="ltr">

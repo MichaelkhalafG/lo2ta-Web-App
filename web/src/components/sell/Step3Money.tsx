@@ -38,7 +38,7 @@ export function Step3Money() {
   return (
     <WizardFrame step={3} title={t("title")} intro={t("intro")} aside={<ExitPanel />} dock={<ExitDock />}>
       {/* Wide screens show this rule in the rail's 0% box. */}
-      <div className="rounded-sm border border-line bg-surface-1 px-4 py-3 text-small text-text-2 lg:hidden">{t("noOver")}</div>
+      <div className="lk-panel px-5 py-4 text-small text-text-2 lg:hidden">{t("noOver")}</div>
 
       <Section number="3.1" title={t("contract")}>
         <div className="grid gap-5 md:grid-cols-2">

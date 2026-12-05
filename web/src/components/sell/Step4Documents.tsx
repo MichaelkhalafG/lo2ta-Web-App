@@ -139,7 +139,7 @@ export function DocumentsPrivacy() {
   const maxMb = typeof reference.settings.upload_max_mb === "number" ? reference.settings.upload_max_mb : 10;
 
   return (
-    <div className="flex flex-col gap-4 rounded-sm border border-line bg-surface-1 p-5 text-small">
+    <div className="lk-panel flex flex-col gap-4 p-6 text-small">
       <div className="flex items-center justify-between">
         <h2 className="text-body font-semibold">{t("whoTitle")}</h2>
         <span className="font-mono text-micro text-text-3" dir="ltr">
@@ -222,7 +222,7 @@ function Slot({
   const id = useId();
 
   return (
-    <li className="flex flex-col gap-3 rounded-sm border border-line bg-surface-1 p-5">
+    <li className="lk-panel flex flex-col gap-3 p-6">
       <div className="flex flex-wrap items-baseline gap-3">
         <span className="font-mono text-annotation text-text-3" dir="ltr">
           {number}
@@ -268,7 +268,7 @@ function Slot({
       {canAdd || replace ? (
         <label
           htmlFor={id}
-          className="flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-dashed border-line-strong px-4 py-4 text-small text-text-2 hover:border-text-1 hover:text-text-1"
+          className="flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-dashed border-line-strong px-4 py-4 text-small text-text-2 hover:border-text-1 hover:text-text-1"
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();

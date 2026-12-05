@@ -125,7 +125,7 @@ export function PhotoManager({
                 }
                 setDragging(null);
               }}
-              className="flex flex-col gap-2 rounded-sm border border-line bg-surface-1 p-2"
+              className="lk-panel flex flex-col gap-2 p-2"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- a private, signed-in image; next/image would cache it */}
               <img src={`/api/seller/${unit.id}/photos/${p.id}`} alt={t("photoAlt", { n: i + 1 })} width={p.width} height={p.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" />
@@ -165,7 +165,7 @@ export function PhotoManager({
             </li>
           ))}
           {pending.map((u) => (
-            <li key={u.key} className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-sm border border-line bg-surface-1 p-3 text-small">
+            <li key={u.key} className="lk-panel flex aspect-[4/3] flex-col items-center justify-center gap-2 p-3 text-small">
               <progress max={100} value={u.percent} className="h-1 w-full" aria-label={u.name} />
               <span className="font-mono tabular" dir="ltr">
                 {u.percent}%
@@ -174,7 +174,7 @@ export function PhotoManager({
           ))}
         </ol>
         {photos.length + pending.length < maxPhotos ? (
-          <label htmlFor={inputId} className="flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-dashed border-line-strong px-4 py-5 text-small text-text-2 hover:border-text-1 hover:text-text-1">
+          <label htmlFor={inputId} className="flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-dashed border-line-strong px-4 py-5 text-small text-text-2 hover:border-text-1 hover:text-text-1">
             {t("add")}
             <input
               id={inputId}
@@ -208,7 +208,7 @@ export function PhotoManager({
             </button>
           </div>
         ) : (
-          <label htmlFor={planId} className="flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-dashed border-line-strong px-4 py-4 text-small text-text-2 hover:text-text-1">
+          <label htmlFor={planId} className="flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-dashed border-line-strong px-4 py-4 text-small text-text-2 hover:text-text-1">
             {t("addPlan")}
             <input
               id={planId}
@@ -239,7 +239,7 @@ export function Step5Photos() {
 
   return (
     <WizardFrame step={5} title={t("title")} intro={t("intro")}>
-      <p className="rounded-sm border border-warning/40 bg-warning-tint px-4 py-3 text-small text-warning">{reference.texts["seller.photos.warning"] ?? ""}</p>
+      <p className="rounded-md bg-warning-tint px-4 py-3 text-small text-warning">{reference.texts["seller.photos.warning"] ?? ""}</p>
 
       <PhotoManager pending={pending} setPending={setPending} error={errors.photos} />
 

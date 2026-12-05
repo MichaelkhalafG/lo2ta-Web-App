@@ -53,7 +53,7 @@ export function Step6Review() {
 
   return (
     <WizardFrame step={6} title={t("title")} intro={t("intro")} aside={<ExitPanel compact />}>
-      <ol className="flex flex-col divide-y divide-line rounded-sm border border-line bg-surface-1">
+      <ol className="lk-panel flex flex-col divide-y divide-line">
         {rows.map((row) => {
           const open = Object.keys(problemsOf(unit, row.step)).length > 0;
 
@@ -84,7 +84,7 @@ export function Step6Review() {
       </fieldset>
 
       {message || Object.keys(problems).length > 0 ? (
-        <div role="alert" className="flex flex-col gap-2 rounded-sm border border-error/40 bg-error-tint px-4 py-3 text-small text-error">
+        <div role="alert" className="flex flex-col gap-2 rounded-md bg-error-tint px-4 py-3 text-small text-error">
           {message ? <p>{message}</p> : null}
           <ul className="list-inside list-disc">
             {Object.entries(problems).map(([field, text]) => {

@@ -7,8 +7,8 @@ import { useId, type ReactNode } from "react";
  * error tied to the field). Numbers are typed with Latin or Arabic digits and separators; the value is a number.
  */
 
-const control =
-  "h-control-lg w-full rounded-sm border border-line-strong bg-bg-1 px-4 text-text-1 outline-none transition-shadow duration-150 placeholder:text-text-3 focus:border-text-1 focus:shadow-[0_0_0_4px_var(--color-gold-tint)] aria-[invalid=true]:border-error";
+/** The site's shared field (lk-field: the same border, ground, focus ring and error state as every other form). */
+const control = "lk-field h-control-lg w-full";
 
 const ARABIC_DIGITS: Record<string, string> = {
   "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",

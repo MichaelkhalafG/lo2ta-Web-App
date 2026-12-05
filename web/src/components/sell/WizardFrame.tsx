@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { createContext, useContext, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { stepOfField, stepProgress, stepState, STEPS, type SellerReview } from "@/lib/sell";
+import { SheetRule } from "../ContentPage";
 import { Wordmark } from "../Wordmark";
 import { useWizard } from "./WizardContext";
 
@@ -95,7 +96,7 @@ function Rail({ current }: { current: number }) {
                   {body}
                 </a>
               ) : state === "current" ? (
-                <span aria-current="step" className={`${row} bg-surface-1 font-semibold text-text-1 shadow-[inset_-2px_0_0_var(--color-text-1)] ltr:shadow-[inset_2px_0_0_var(--color-text-1)]`}>
+                <span aria-current="step" className={`${row} bg-surface-1 font-semibold text-text-1 shadow-[inset_-2px_0_0_var(--color-gold)] ltr:shadow-[inset_2px_0_0_var(--color-gold)]`}>
                   {body}
                 </span>
               ) : (
@@ -105,7 +106,7 @@ function Rail({ current }: { current: number }) {
           );
         })}
       </ol>
-      <div className="mx-5 mt-auto flex flex-col gap-2 border border-line-strong p-4">
+      <div className="lk-panel mx-4 mt-auto flex flex-col gap-2 p-5">
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-small">{f("commission")}</span>
           <span className="text-h3 tabular" dir="ltr">
@@ -181,7 +182,7 @@ export function ReviewNotice({
   };
 
   return (
-    <div role="status" className="flex flex-col gap-3 rounded-sm border border-warning/60 bg-surface-1 p-5">
+    <div role="status" className="flex flex-col gap-3 rounded-lg bg-warning-tint p-6">
       <p className="font-semibold text-text-1">{review.outcome === "rejected" ? t("reviewRejected") : t("reviewTitle")}</p>
       {review.reason ? <p className="whitespace-pre-line text-body text-text-2">{review.reason}</p> : null}
       {review.fields.length > 0 ? (
@@ -278,16 +279,15 @@ export function WizardFrame({
         <div className={`grid flex-1 ${aside ? "lg:grid-cols-[15rem_minmax(0,1fr)_21rem]" : "lg:grid-cols-[15rem_minmax(0,1fr)]"}`}>
           <Rail current={step} />
           <section id="step" tabIndex={-1} aria-labelledby="step-title" className="flex min-w-0 flex-col gap-8 px-gutter-mobile pt-6 pb-10 outline-none md:px-gutter lg:max-w-[52rem] lg:py-10">
-            <header className="flex flex-col gap-3">
-              <div className="flex items-center gap-4">
-                <span aria-hidden="true" className="grid size-12 shrink-0 grid-rows-2 rounded-full border border-line-strong font-mono text-annotation" dir="ltr">
-                  <span className="grid place-items-end justify-center border-b border-line-strong pb-0.5">{String(step).padStart(2, "0")}</span>
-                  <span className="grid place-items-start justify-center pt-0.5 text-text-3">{String(STEPS).padStart(2, "0")}</span>
-                </span>
-                <h1 id="step-title" className="text-h1-m md:text-h1">{title}</h1>
-              </div>
-              {intro ? <p className="max-w-2xl text-body text-text-2">{intro}</p> : null}
+            {/* The text pages' header (redesign 2026-12-05): the sheet number, the title, the intro, the sheet's rule. */}
+            <header className="flex flex-col gap-4">
+              <span aria-hidden="true" className="font-mono text-annotation text-text-3" dir="ltr">
+                {String(step).padStart(2, "0")} / {String(STEPS).padStart(2, "0")}
+              </span>
+              <h1 id="step-title" className="text-h1-m md:text-[2.75rem] md:leading-[1.2]">{title}</h1>
+              {intro ? <p className="max-w-2xl text-lead text-text-2">{intro}</p> : null}
             </header>
+            <SheetRule />
             {unit.review ? <ReviewNotice review={unit.review} go={{ unitId: unit.id, current: step, leave }} /> : null}
             {children}
           </section>

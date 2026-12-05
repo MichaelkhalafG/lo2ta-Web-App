@@ -30,9 +30,9 @@ export function StartSelling({ title, body, confirm }: { title: string; body: st
       <dialog
         ref={dialog}
         aria-labelledby="no-over-title"
-        className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-sm border border-line-strong bg-bg-1 p-0 text-text-1 backdrop:bg-black/70"
+        className="lk-dialog p-0"
       >
-        <form action={createDraftAction} className="flex flex-col gap-5 p-6">
+        <form action={createDraftAction} className="flex flex-col gap-5 p-6 md:p-8">
           <input type="hidden" name="locale" value={locale} />
           <span className="font-mono text-annotation text-text-3" dir="ltr">
             {t("rule")}
@@ -49,7 +49,7 @@ export function StartSelling({ title, body, confirm }: { title: string; body: st
             <div className={agreed ? "" : "pointer-events-none opacity-50"} aria-disabled={!agreed}>
               <Submit pendingLabel={t("opening")}>{t("go")}</Submit>
             </div>
-            <button type="button" onClick={() => dialog.current?.close()} className="text-small text-text-2 hover:text-text-1">
+            <button type="button" onClick={() => dialog.current?.close()} className="lk-link min-h-11 self-start px-1 text-small text-text-2 hover:text-text-1">
               {t("cancel")}
             </button>
           </div>

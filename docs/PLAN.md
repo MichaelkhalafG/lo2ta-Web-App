@@ -1216,6 +1216,12 @@ us in the public site's language (Michael 2026-12-05: Claude Design designed onl
 | D226 | The sign-in pages (sign in, register, forgot and reset password, e-mail confirmation, the locked state) share one frame: the label, the title and intro at the reading start, the sheet's rule, the form on a panel; from 1024 px a drawing sheet beside it (the photo placeholder's elevation on the sheet grid, corner ticks, the label and a scale; decorative and still), so each reads as one of the site's sheets. The forms keep their fields, words, order and behaviour | one product; the forms unchanged | 1 component |
 | D227 | My account: the text pages' header (label, the title at 56 px, the intro, the sheet's rule), the account navigation as the site's tab strip (still one sideways-scrolling line on phones, sign out at the end), and the site's borderless panels for every box (overview figures, details form, units, requests, the unit page's blocks); outlined tags become the shared chips. The red outlined withdraw action stays outlined (a destructive action stands apart) | one product | 2 frames, 5 pages (classes only) |
 
+**Part X13 (the seller wizard, commit script `commit-x13-wizard.ps1`):**
+
+| # | Choice | Why | Reversing |
+|---|---|---|---|
+| D228 | The seller wizard in the public site's language, its flow untouched: each step opens with the text pages' header (the sheet number "03 / 06", the title at 44 px, the intro at reading size, the sheet's rule; the round number badge is gone); the rail marks the current step with a gold tick and carries the commission note on a panel; every bordered box is a borderless panel or a tinted notice (22 places); the fields are the site's shared field (the same focus ring as every other form, instead of the wizard's own); the no-over modal is the site's dialog (a bottom sheet on phones) and its cancel is a 44 px target (it was bare text under 24 px). The dashed upload zones keep their dashes: they say "drop here" | one product; touch targets | 8 files (classes and the step header) |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
