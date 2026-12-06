@@ -29,4 +29,14 @@ class DuplicateAttempt extends Model
     {
         return $this->belongsTo(Unit::class, 'matched_unit_id');
     }
+
+    /**
+     * The unit whose attempt this was (null for an attempt before a draft existed).
+     *
+     * @return BelongsTo<Unit, $this>
+     */
+    public function unit(): BelongsTo
+    {
+        return $this->belongsTo(Unit::class, 'unit_id');
+    }
 }

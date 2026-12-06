@@ -14,10 +14,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/account/
 /** Register or edit the buyer budget (PLAN 2.3). */
 export default async function BudgetPage({ params }: PageProps<"/[locale]/account/budget">) {
   const locale = await pageLocale(params);
-  await requireAccount(locale, "/account/budget");
-  const t = await getTranslations("account.budget");
-
-  const [budget, areas, compounds, options, settings] = await Promise.all([
+  // The sign-in check and the page's own read run side by side (speed pass of 2026-12-06): a missing session still
+  // sends the visitor to sign-in, and a signed-in visitor no longer waits for two core calls in a row.
+  const [, t, budget, areas, compounds, options, settings] = await Promise.all([
+    requireAccount(locale, "/account/budget"),
+    getTranslations("account.budget"),
     core<{ data: Budget | null }>("GET", "me/budget", locale, { auth: true }),
     areaTree(locale),
     compoundList(locale),

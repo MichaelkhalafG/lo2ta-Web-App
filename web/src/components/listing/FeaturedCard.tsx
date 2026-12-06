@@ -1,7 +1,7 @@
 import { Arrow } from "@/components/Arrow";
 import { DimensionLine } from "@/components/DimensionLine";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { Link } from "@/i18n/navigation";
+import { IntentLink } from "@/components/IntentLink";
 import { money, monthYear, type UnitCard as Card } from "@/lib/listing";
 import { VerifiedBadge, type CardWords } from "./UnitCard";
 
@@ -17,7 +17,7 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
 
   return (
     <article className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-start lg:gap-10">
-      <Link href={href} className="lk-photo lk-photo-fade block rounded-xl lg:order-2" tabIndex={-1} aria-hidden="true">
+      <IntentLink href={href} className="lk-photo lk-photo-fade block rounded-xl lg:order-2" tabIndex={-1} aria-hidden="true">
         {unit.cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core
           <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} className="absolute inset-0 size-full object-cover" />
@@ -31,7 +31,7 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
           </span>
         ) : null}
         {unit.cover?.is_project_image ? <span className="lk-chip absolute end-5 bottom-5 z-10 text-text-2">{words.projectImage}</span> : null}
-      </Link>
+      </IntentLink>
 
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-text-3">
@@ -48,9 +48,9 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
         </div>
         <div className="flex flex-col gap-1">
           <h2 className="text-h2-m md:text-h2">
-            <Link href={href} className="hover:opacity-82">
+            <IntentLink href={href} className="hover:opacity-82">
               {unit.title}
-            </Link>
+            </IntentLink>
           </h2>
           <p className="text-small text-text-2">
             {unit.place.join("، ")}
@@ -93,10 +93,10 @@ export function FeaturedCard({ unit, words, label }: { unit: Card; words: CardWo
         </div>
 
         <div className="pt-2">
-          <Link href={href} className="lk-btn lk-btn-gold max-md:w-full">
+          <IntentLink href={href} className="lk-btn lk-btn-gold max-md:w-full">
             {words.open}
             <Arrow />
-          </Link>
+          </IntentLink>
         </div>
       </div>
     </article>

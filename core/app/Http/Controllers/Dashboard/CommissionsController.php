@@ -65,9 +65,11 @@ class CommissionsController extends Controller
             ];
         };
         $totals = [];
+        // One grouped query for every status's total (speed pass of 2026-12-06; it was one query per status).
+        $sums = Commission::query()->toBase()->selectRaw('status, sum(amount) as total')->groupBy('status')->pluck('total', 'status');
         foreach (CommissionStatus::cases() as $status) {
-            $sum = Commission::query()->where('status', $status->value)->sum('amount');
-            $totals[] = ['status' => $status->value, 'label' => $status->label(), 'amount' => number_format((int) $sum)];
+            $sum = $sums->get($status->value, 0);
+            $totals[] = ['status' => $status->value, 'label' => $status->label(), 'amount' => number_format(is_numeric($sum) ? (int) $sum : 0)];
         }
 
         return Inertia::render('Commissions/Index', [

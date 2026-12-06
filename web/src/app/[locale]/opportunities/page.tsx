@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Crumbs, JsonLd } from "@/components/JsonLd";
 import { FeaturedCard } from "@/components/listing/FeaturedCard";
 import { FilterPanel, type Option, type PlaceNode } from "@/components/listing/FilterPanel";
+import { FilterPendingProvider, PendingResults } from "@/components/listing/FilterPending";
 import { ShowMore } from "@/components/listing/ShowMore";
 import { SortForm } from "@/components/listing/SortForm";
 import { UnitCard } from "@/components/listing/UnitCard";
@@ -118,131 +119,133 @@ export default async function OpportunitiesPage({ params, searchParams }: PagePr
         </p>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:items-start lg:gap-8">
-        <FilterPanel
-          path={PATH}
-          action={action}
-          filters={filters}
-          total={list.meta.total}
-          locale={locale}
-          types={types}
-          places={places}
-          compounds={named(facets.compounds)}
-          developers={named(facets.developers)}
-          delivery={delivery}
-          words={{
-            filters: t("filters"),
-            close: t("close"),
-            types: t("types"),
-            area: t("area"),
-            compound: t("compound"),
-            developer: t("developer"),
-            bedrooms: t("bedrooms"),
-            delivery: t("delivery"),
-            ownerRange: t("ownerRange"),
-            installmentRange: t("installmentRange"),
-            totalRange: t("totalRange"),
-            min: t("min"),
-            max: t("max"),
-            noMatch: t("noMatch"),
-            clearAll: t("clearAll"),
-            verifiedOnly: t("verifiedOnly"),
-            showResults: t("showResults"),
-            updating: t("updating"),
-            currency: common("currency"),
-            search: t.raw("search") as string,
-          }}
-        />
+      <FilterPendingProvider>
+        <div className="grid gap-5 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+          <FilterPanel
+            path={PATH}
+            action={action}
+            filters={filters}
+            total={list.meta.total}
+            locale={locale}
+            types={types}
+            places={places}
+            compounds={named(facets.compounds)}
+            developers={named(facets.developers)}
+            delivery={delivery}
+            words={{
+              filters: t("filters"),
+              close: t("close"),
+              types: t("types"),
+              area: t("area"),
+              compound: t("compound"),
+              developer: t("developer"),
+              bedrooms: t("bedrooms"),
+              delivery: t("delivery"),
+              ownerRange: t("ownerRange"),
+              installmentRange: t("installmentRange"),
+              totalRange: t("totalRange"),
+              min: t("min"),
+              max: t("max"),
+              noMatch: t("noMatch"),
+              clearAll: t("clearAll"),
+              verifiedOnly: t("verifiedOnly"),
+              showResults: t("showResults"),
+              updating: t("updating"),
+              currency: common("currency"),
+              search: t.raw("search") as string,
+            }}
+          />
 
-        <div data-sheet-inert className="flex min-w-0 flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <p className="text-body text-text-1" aria-live="polite">
-              <strong className="font-medium">{t("units", { count: list.meta.total })}</strong>
-              {list.meta.last_page > 1 ? <span className="ms-3 text-small text-text-3">{t("pageOf", { page: list.meta.page, last: list.meta.last_page })}</span> : null}
-            </p>
-            <div className="flex items-center gap-3">
-              <SortForm path={PATH} action={action} filters={filters} sorts={SORTS.map((s) => ({ value: s, label: t(`sorts.${s}`) }))} label={t("sort")} apply={t("apply")} />
-              <nav aria-label={t("view")} className="lk-tabs hidden p-1 md:inline-flex">
-                {(["grid", "list"] as const).map((v) => (
-                  <Link key={v} href={viewHref(v)} aria-current={(listView ? "list" : "grid") === v ? "true" : undefined} className="lk-tab min-h-9 px-3.5 text-small">
-                    {t(`views.${v}`)}
+          <PendingResults className="min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <p className="text-body text-text-1" aria-live="polite">
+                <strong className="font-medium">{t("units", { count: list.meta.total })}</strong>
+                {list.meta.last_page > 1 ? <span className="ms-3 text-small text-text-3">{t("pageOf", { page: list.meta.page, last: list.meta.last_page })}</span> : null}
+              </p>
+              <div className="flex items-center gap-3">
+                <SortForm path={PATH} action={action} filters={filters} sorts={SORTS.map((s) => ({ value: s, label: t(`sorts.${s}`) }))} label={t("sort")} apply={t("apply")} />
+                <nav aria-label={t("view")} className="lk-tabs hidden p-1 md:inline-flex">
+                  {(["grid", "list"] as const).map((v) => (
+                    <Link key={v} href={viewHref(v)} aria-current={(listView ? "list" : "grid") === v ? "true" : undefined} className="lk-tab min-h-9 px-3.5 text-small">
+                      {t(`views.${v}`)}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            </div>
+
+            {chips.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="sr-only">{t("active")}</span>
+                {chips.map((chip) => (
+                  <Link
+                    key={chip.href + chip.label}
+                    href={chip.href}
+                    aria-label={t("remove", { name: chip.label })}
+                    className="inline-flex min-h-8 items-center gap-2 rounded-full border border-line-strong bg-surface-1 ps-3 pe-2 text-small text-text-1 hover:border-text-3 hover:bg-surface-2"
+                  >
+                    {chip.label}
+                    <svg aria-hidden="true" viewBox="0 0 10 10" className="size-2.5 fill-none stroke-text-2" strokeWidth="1.5">
+                      <path d="M1 1l8 8M9 1L1 9" />
+                    </svg>
+                  </Link>
+                ))}
+                <Link href={at({ sort: filters.sort, view: filters.view })} className="lk-link ms-1 text-small">
+                  {t("clearAll")}
+                </Link>
+              </div>
+            ) : null}
+
+            {featured ? <FeaturedCard unit={featured} words={words} label={t("weekDeal")} /> : null}
+
+            {list.data.length === 0 ? (
+              <div className="lk-panel flex flex-col items-center gap-5 rounded-xl px-8 py-10 text-center">
+                <p className="text-lead text-text-2">{t("empty")}</p>
+                {/* An empty result leads somewhere (UX register U10): back to every unit; the screen's one gold action. */}
+                {isFiltered(filters) ? (
+                  <Link href={PATH} className="lk-btn lk-btn-gold lk-btn-sm">
+                    {t("clear")}
+                  </Link>
+                ) : null}
+              </div>
+            ) : (
+              <div className={listView ? "flex flex-col border-b border-line" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"}>
+                {cards.map((unit, i) => (
+                  <UnitCard key={unit.code} unit={unit} words={words} list={listView} priority={i === 0} />
+                ))}
+              </div>
+            )}
+
+            {list.meta.page < list.meta.last_page ? (
+              <ShowMore
+                key={`${query}-${list.meta.page}`}
+                query={query}
+                startPage={list.meta.page}
+                lastPage={list.meta.last_page}
+                words={words}
+                list={listView}
+                label={t("showMore")}
+                loading={t("loading")}
+              />
+            ) : null}
+
+            {list.meta.last_page > 1 ? (
+              <nav aria-label={t("pages")} className="flex flex-wrap items-center justify-center gap-1 border-t border-line pt-5">
+                {Array.from({ length: list.meta.last_page }, (_, i) => i + 1).map((n) => (
+                  <Link
+                    key={n}
+                    href={at({ ...filters, page: n })}
+                    aria-current={n === list.meta.page ? "page" : undefined}
+                    className={`grid size-11 place-items-center rounded-sm font-mono text-small ${n === list.meta.page ? "bg-surface-3 text-text-1" : "text-text-2 hover:bg-surface-2"}`}
+                  >
+                    {n}
                   </Link>
                 ))}
               </nav>
-            </div>
-          </div>
-
-          {chips.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="sr-only">{t("active")}</span>
-              {chips.map((chip) => (
-                <Link
-                  key={chip.href + chip.label}
-                  href={chip.href}
-                  aria-label={t("remove", { name: chip.label })}
-                  className="inline-flex min-h-8 items-center gap-2 rounded-full border border-line-strong bg-surface-1 ps-3 pe-2 text-small text-text-1 hover:border-text-3 hover:bg-surface-2"
-                >
-                  {chip.label}
-                  <svg aria-hidden="true" viewBox="0 0 10 10" className="size-2.5 fill-none stroke-text-2" strokeWidth="1.5">
-                    <path d="M1 1l8 8M9 1L1 9" />
-                  </svg>
-                </Link>
-              ))}
-              <Link href={at({ sort: filters.sort, view: filters.view })} className="lk-link ms-1 text-small">
-                {t("clearAll")}
-              </Link>
-            </div>
-          ) : null}
-
-          {featured ? <FeaturedCard unit={featured} words={words} label={t("weekDeal")} /> : null}
-
-          {list.data.length === 0 ? (
-            <div className="lk-panel flex flex-col items-center gap-5 rounded-xl px-8 py-10 text-center">
-              <p className="text-lead text-text-2">{t("empty")}</p>
-              {/* An empty result leads somewhere (UX register U10): back to every unit; the screen's one gold action. */}
-              {isFiltered(filters) ? (
-                <Link href={PATH} className="lk-btn lk-btn-gold lk-btn-sm">
-                  {t("clear")}
-                </Link>
-              ) : null}
-            </div>
-          ) : (
-            <div className={listView ? "flex flex-col border-b border-line" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"}>
-              {cards.map((unit, i) => (
-                <UnitCard key={unit.code} unit={unit} words={words} list={listView} priority={i === 0} />
-              ))}
-            </div>
-          )}
-
-          {list.meta.page < list.meta.last_page ? (
-            <ShowMore
-              key={`${query}-${list.meta.page}`}
-              query={query}
-              startPage={list.meta.page}
-              lastPage={list.meta.last_page}
-              words={words}
-              list={listView}
-              label={t("showMore")}
-              loading={t("loading")}
-            />
-          ) : null}
-
-          {list.meta.last_page > 1 ? (
-            <nav aria-label={t("pages")} className="flex flex-wrap items-center justify-center gap-1 border-t border-line pt-5">
-              {Array.from({ length: list.meta.last_page }, (_, i) => i + 1).map((n) => (
-                <Link
-                  key={n}
-                  href={at({ ...filters, page: n })}
-                  aria-current={n === list.meta.page ? "page" : undefined}
-                  className={`grid size-11 place-items-center rounded-sm font-mono text-small ${n === list.meta.page ? "bg-surface-3 text-text-1" : "text-text-2 hover:bg-surface-2"}`}
-                >
-                  {n}
-                </Link>
-              ))}
-            </nav>
-          ) : null}
+            ) : null}
+          </PendingResults>
         </div>
-      </div>
+      </FilterPendingProvider>
     </section>
   );
 }

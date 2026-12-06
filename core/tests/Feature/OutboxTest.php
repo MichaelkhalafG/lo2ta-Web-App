@@ -6,7 +6,9 @@ use App\Models\MailOutbox;
 use App\Support\Mail\Outbox;
 use App\Support\Mail\OutboxTemplate;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Http\Request;
 use Illuminate\Mail\Mailable;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Mail;
 
 /** A template that always throws, to prove the retry path. */
@@ -27,6 +29,27 @@ it('writes the row first, then sends in the request', function () {
         ->and($row->attempts)->toBe(1)
         ->and($row->sent_at)->not->toBeNull();
     Mail::assertSent(SystemTestMail::class, fn (SystemTestMail $m) => $m->hasTo('buyer@example.test') && $m->locale === 'en');
+});
+
+it('in a request, sends once the answer is out, from the row as it stands then (speed pass 2026-12-06)', function () {
+    Mail::fake();
+    // A routed request is being answered: the send waits for the app's terminating callbacks.
+    $request = Request::create('/api/v1/health');
+    $request->setRouteResolver(fn () => new Route('GET', 'api/v1/health', fn () => null));
+    app()->instance('request', $request);
+
+    $kept = app(Outbox::class)->send('buyer@example.test', 'Buyer', 'en', 'system.test', ['sent_at' => '2026-12-06 16:30']);
+    $gone = app(Outbox::class)->send('other@example.test', null, 'en', 'system.test', ['sent_at' => '2026-12-06 16:30']);
+    expect($kept->refresh()->state)->toBe(MailState::Pending);
+    Mail::assertNothingSent();
+
+    // A row that no longer exists (its transaction rolled back) is never sent.
+    $gone->delete();
+    app()->terminate();
+
+    expect($kept->refresh()->state)->toBe(MailState::Sent)->and($kept->attempts)->toBe(1);
+    Mail::assertSent(SystemTestMail::class, 1);
+    Mail::assertSent(SystemTestMail::class, fn (SystemTestMail $m) => $m->hasTo('buyer@example.test'));
 });
 
 it('keeps a failed mail, backs off, retries from the scheduler and gives up after six tries', function () {

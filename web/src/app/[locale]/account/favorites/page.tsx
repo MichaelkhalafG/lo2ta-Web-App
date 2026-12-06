@@ -18,9 +18,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/account/
 /** My favorites (PLAN 2.3): units still on the market link to their page; units that left are marked. */
 export default async function FavoritesPage({ params }: PageProps<"/[locale]/account/favorites">) {
   const locale = await pageLocale(params);
-  await requireAccount(locale, "/account/favorites");
-  const t = await getTranslations("account.favorites");
-  const result = await core<{ data: FavoriteRow[] }>("GET", "me/favorites", locale, { auth: true });
+  // The sign-in check and the page's own read run side by side (speed pass of 2026-12-06): a missing session still
+  // sends the visitor to sign-in, and a signed-in visitor no longer waits for two core calls in a row.
+  const [, t, result] = await Promise.all([
+    requireAccount(locale, "/account/favorites"),
+    getTranslations("account.favorites"),
+    core<{ data: FavoriteRow[] }>("GET", "me/favorites", locale, { auth: true }),
+  ]);
   const rows = result.ok ? result.data.data : [];
 
   return (

@@ -361,6 +361,16 @@
 .lk-rule { animation: lk-rule 1.4s ease-in-out infinite; }
 [dir="rtl"] .lk-rule { animation-name: lk-rule-rtl; }
 
+/* A region waiting for new results (Opportunities filters, speed pass of 2026-12-06): a thin gold rule along its top
+   edge with a short segment travelling across it; still under reduced motion. */
+.lk-busy-bar { position: absolute; inset-inline: 0; top: -0.625rem; z-index: 1; height: 2px; overflow: hidden; border-radius: 1px; background: rgb(212 176 106 / 0.2); }
+.lk-busy-bar::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 33%; background: var(--color-gold); animation: lk-rule 1.1s ease-in-out infinite; }
+[dir="rtl"] .lk-busy-bar::after { animation-name: lk-rule-rtl; }
+
+/* A link whose page is on its way (LinkPending): a short gold rule under the link, shown after 120 ms. */
+.lk-link-pending { position: absolute; inset-inline: 30%; bottom: 4px; height: 2px; border-radius: 1px; background: var(--color-gold); opacity: 0; transition: opacity 150ms ease 0ms; pointer-events: none; }
+.lk-link-pending.is-pending { opacity: 1; transition-delay: 120ms; }
+
 /* The seller form has its own quiet header (WizardFrame): the site header and footer step aside. */
 body:has([data-wizard]) [data-site-chrome] { display: none; }
 
@@ -371,7 +381,7 @@ body:has([data-wizard]) [data-site-chrome] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-draw, .animate-fade, .lk-rule, .lk-dialog[open], .lk-h-fade, .lk-h-rise, .lk-h-grow, .lk-h-growx, .lk-h-stamp { animation: none; }
+  .animate-draw, .animate-fade, .lk-rule, .lk-busy-bar::after, .lk-dialog[open], .lk-h-fade, .lk-h-rise, .lk-h-grow, .lk-h-growx, .lk-h-stamp { animation: none; }
   article:hover .lk-photo img, figure:hover .lk-photo img { transform: none; }
 }
 

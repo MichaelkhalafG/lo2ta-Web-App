@@ -21,8 +21,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/account/
 export default async function AccountUnitPage({ params }: PageProps<"/[locale]/account/units/[unit]">) {
   const locale = await pageLocale(params);
   const { unit: id } = await params;
-  await requireAccount(locale, `/account/units/${id}`);
-  const unit = await sellerUnit(locale, id);
+  // The sign-in check and the page's own read run side by side (speed pass of 2026-12-06): a missing session still
+  // sends the visitor to sign-in, and a signed-in visitor no longer waits for two core calls in a row.
+  const [, unit] = await Promise.all([requireAccount(locale, `/account/units/${id}`), sellerUnit(locale, id)]);
   if (!unit) {
     notFound();
   }

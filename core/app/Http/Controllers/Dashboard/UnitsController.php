@@ -175,13 +175,14 @@ class UnitsController extends Controller
         ])->values()->all();
 
         $duplicates = DuplicateAttempt::query()->where(fn ($q) => $q->where('unit_id', $unit->id)->orWhere('matched_unit_id', $unit->id))
-            ->with(['matchedUnit:id,serial,code'])->latest('id')->limit(20)->get()
+            // Both sides loaded with the rows (speed pass of 2026-12-06: the other unit was read once per row).
+            ->with(['matchedUnit:id,serial,code', 'unit:id,serial,code'])->latest('id')->limit(20)->get()
             ->map(static fn (DuplicateAttempt $a): array => [
                 'at' => $a->created_at->timezone(self::TZ)->format('Y-m-d H:i'),
                 'kind' => $a->key_kind,
                 'stage' => $a->stage,
                 'blocked' => (bool) $a->blocked,
-                'other' => $a->unit_id === $unit->id ? self::ref($a->matchedUnit) : ($a->unit_id !== null ? self::ref(Unit::query()->find($a->unit_id, ['id', 'serial', 'code'])) : null),
+                'other' => $a->unit_id === $unit->id ? self::ref($a->matchedUnit) : ($a->unit_id !== null ? self::ref($a->unit) : null),
                 'other_id' => $a->unit_id === $unit->id ? $a->matched_unit_id : $a->unit_id,
             ])->values()->all();
 

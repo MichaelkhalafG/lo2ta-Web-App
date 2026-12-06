@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { favoriteAction, favoriteStateAction } from "@/lib/actions/account";
@@ -16,6 +16,9 @@ import { favoriteSaved, firstAsk, setFavoriteSaved, subscribeFavorites } from ".
  * My favorites passes `saved` and does not ask.
  * Every heart for the same unit shares one state (favoriteStore), so a click shows on all of them. Its own dark
  * ground keeps it readable where it sits on a photo (the phone gallery).
+ * The heart turns at once (speed pass of 2026-12-06): while core saves, it shows the state asked for; the answer
+ * then decides (it turns back if core refuses). The form keeps the server action itself, so it still posts without
+ * JavaScript.
  */
 export function FavoriteButton({ code, saved: initial }: { code: string; saved: boolean }) {
   const t = useTranslations("account.favorite");
@@ -37,7 +40,8 @@ export function FavoriteButton({ code, saved: initial }: { code: string; saved: 
     );
   }, [code, initial]);
 
-  useEffect(() => {
+  // Before paint, so the heart never shows the old state for a frame between the answer and the shared store.
+  useLayoutEffect(() => {
     if (toggled !== null) {
       setFavoriteSaved(code, toggled);
     }
@@ -49,6 +53,7 @@ export function FavoriteButton({ code, saved: initial }: { code: string; saved: 
     () => undefined,
   );
   const saved = shared ?? toggled ?? initial;
+  const shown = pending ? !saved : saved;
 
   return (
     <form action={formAction}>
@@ -58,17 +63,17 @@ export function FavoriteButton({ code, saved: initial }: { code: string; saved: 
       <input type="hidden" name="saved" value={saved ? "1" : "0"} />
       <button
         type="submit"
-        aria-pressed={saved}
+        aria-pressed={shown}
         aria-busy={pending || undefined}
         disabled={pending}
-        aria-label={saved ? t("remove", { code }) : t("save", { code })}
-        data-saved={saved ? "1" : "0"}
+        aria-label={shown ? t("remove", { code }) : t("save", { code })}
+        data-saved={shown ? "1" : "0"}
         className="lk-btn lk-btn-line lk-btn-sm gap-2 bg-bg-0/90 text-small"
       >
-        <span aria-hidden="true" className={saved ? "text-text-1" : "text-text-2"}>
-          {saved ? "♥" : "♡"}
+        <span aria-hidden="true" className={shown ? "text-text-1" : "text-text-2"}>
+          {shown ? "♥" : "♡"}
         </span>
-        {saved ? t("saved") : t("label")}
+        {shown ? t("saved") : t("label")}
       </button>
     </form>
   );

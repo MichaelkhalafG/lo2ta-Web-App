@@ -114,6 +114,8 @@ function Item({ item, collapsed }: { item: NavItem; collapsed: boolean }) {
         <li>
             <Link
                 href={item.href ?? '#'}
+                prefetch="hover"
+                cacheFor="10s"
                 className={shared}
                 aria-current={item.active ? 'page' : undefined}
                 title={collapsed ? item.label : undefined}

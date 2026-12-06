@@ -25,13 +25,23 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/sell/[un
 export default async function SellStepPage({ params }: PageProps<"/[locale]/sell/[unit]/[step]">) {
   const locale = await pageLocale(params);
   const { unit: id, step: stepParam } = await params;
-  await requireAccount(locale, `/sell/${id}/${stepParam}`);
-
   const step = Number(stepParam);
+  // The sign-in check, the unit and the reference lists all at once (speed pass of 2026-12-06): each step used to
+  // wait for the sign-in check, then the unit, then the lists. A missing session still goes to sign-in first.
+  const [, unit, developers, compounds, areas, features, choices, settings, texts] = await Promise.all([
+    requireAccount(locale, `/sell/${id}/${stepParam}`),
+    Number.isInteger(step) && step >= 1 && step <= 6 ? sellerUnit(locale, id) : Promise.resolve(null),
+    developerList(locale),
+    compoundList(locale),
+    areaTree(locale),
+    featureList(locale),
+    sellChoices(locale),
+    publicSettings(locale),
+    siteTexts("seller", locale),
+  ]);
   if (!Number.isInteger(step) || step < 1 || step > 6) {
     notFound();
   }
-  const unit = await sellerUnit(locale, id);
   if (!unit) {
     notFound();
   }
@@ -42,15 +52,6 @@ export default async function SellStepPage({ params }: PageProps<"/[locale]/sell
     return redirect({ href: `/sell/${unit.id}/${Math.min(unit.step_reached, 6)}`, locale });
   }
 
-  const [developers, compounds, areas, features, choices, settings, texts] = await Promise.all([
-    developerList(locale),
-    compoundList(locale),
-    areaTree(locale),
-    featureList(locale),
-    sellChoices(locale),
-    publicSettings(locale),
-    siteTexts("seller", locale),
-  ]);
   const reference = { developers, compounds, areas, features, choices, settings, texts };
   const Step = [Step1Contract, Step2Unit, Step3Money, Step4Documents, Step5Photos, Step6Review][step - 1]!;
 

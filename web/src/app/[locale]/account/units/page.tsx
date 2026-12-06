@@ -20,9 +20,9 @@ function nextHref(unit: SellerUnitSummary): string {
 /** My units (PLAN 2.2.7): every unit of the seller with its state and the next step. */
 export default async function AccountUnitsPage({ params }: PageProps<"/[locale]/account/units">) {
   const locale = await pageLocale(params);
-  await requireAccount(locale, "/account/units");
-  const t = await getTranslations("account.units");
-  const units = await sellerUnits(locale);
+  // The sign-in check and the page's own read run side by side (speed pass of 2026-12-06): a missing session still
+  // sends the visitor to sign-in, and a signed-in visitor no longer waits for two core calls in a row.
+  const [, t, units] = await Promise.all([requireAccount(locale, "/account/units"), getTranslations("account.units"), sellerUnits(locale)]);
 
   return (
     <AccountPage label="LK-U2" title={t("title")} intro={t("intro")}>

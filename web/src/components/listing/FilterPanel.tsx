@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useFilterTransition } from "./FilterPending";
 import { useRouter } from "@/i18n/navigation";
 import { countUnitsAction } from "@/lib/actions/listing";
 import { useHydrated } from "@/lib/useHydrated";
@@ -93,7 +94,7 @@ export function FilterPanel({
   words: PanelWords;
 }) {
   const router = useRouter();
-  const [pending, startTransition] = useTransition();
+  const [pending, startTransition] = useFilterTransition();
   const applied = filterQuery({ ...filters, page: undefined, view: undefined, sort: undefined });
   const [state, setState] = useState(() => stateOf(filters));
   const [seen, setSeen] = useState(applied);

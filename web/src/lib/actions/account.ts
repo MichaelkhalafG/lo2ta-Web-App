@@ -202,7 +202,12 @@ export async function favoriteAction(_prev: boolean | null, formData: FormData):
   if (!result.ok) {
     return saved;
   }
-  revalidatePath("/[locale]/account/favorites", "page");
+  // Only My favorites needs a fresh render (an unsaved unit leaves the list). Anywhere else the heart already shows
+  // the new state, and revalidating made Next render the whole current page again in the answer (speed pass of
+  // 2026-12-06). My favorites is never cached, so the next visit reads the list fresh.
+  if (next === "/account/favorites") {
+    revalidatePath("/[locale]/account/favorites", "page");
+  }
 
   return !saved;
 }

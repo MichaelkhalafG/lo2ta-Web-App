@@ -9,8 +9,12 @@ use InvalidArgumentException;
 use Throwable;
 
 /**
- * Handover 2.5: the outbox row is written first, then the mail is sent in the request (queues run sync on shared
- * hosting). A failure leaves the row "failed" with a back-off; `outbox:send` (every minute) retries due rows.
+ * Handover 2.5: the outbox row is written first, then the mail is sent (queues run sync on shared hosting). In a web
+ * request the send runs once the answer has gone out (speed pass of 2026-12-06: the visitor no longer waits for the
+ * mail server; PHP-FPM and LiteSpeed finish the response before the app's terminating callbacks), reading the row
+ * again first, so a row whose transaction was rolled back is never sent; outside a request (commands, the scheduler)
+ * it runs at once.
+ * A failure leaves the row "failed" with a back-off; `outbox:send` (every minute) retries due rows.
  * A row is never lost and never sent twice by design: the scheduler only takes rows whose available_at passed,
  * and a fresh row is first available to it RETRY_GRACE_MINUTES after creation.
  */
@@ -41,9 +45,24 @@ final class Outbox
             'available_at' => now()->addMinutes(self::RETRY_GRACE_MINUTES),
         ]);
 
-        $this->deliver($row);
+        if (! $this->inRequest()) {
+            $this->deliver($row);
+        } else {
+            app()->terminating(function () use ($row): void {
+                $fresh = MailOutbox::query()->find($row->getKey());
+                if ($fresh instanceof MailOutbox) {
+                    $this->deliver($fresh);
+                }
+            });
+        }
 
         return $row;
+    }
+
+    /** True while a routed web or API request is being answered (the app then runs its terminating callbacks). */
+    private function inRequest(): bool
+    {
+        return app()->bound('request') && request()->route() !== null;
     }
 
     /**

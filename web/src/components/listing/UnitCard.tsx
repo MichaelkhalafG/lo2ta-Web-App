@@ -2,7 +2,7 @@ import { Arrow } from "@/components/Arrow";
 import { DimensionLine } from "@/components/DimensionLine";
 import { AreaIcon, BedIcon, KeyIcon } from "@/components/Icons";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { Link } from "@/i18n/navigation";
+import { IntentLink } from "@/components/IntentLink";
 import { money, monthYear, type UnitCard as Card } from "@/lib/listing";
 
 /*
@@ -59,7 +59,7 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
   const badges = unit.is_verified || unit.deal_tag || unit.is_reserved;
 
   const photo = (
-    <Link href={href} tabIndex={-1} aria-hidden="true" className={`lk-photo block rounded-sm ${badges && !list ? "lk-photo-fade" : ""}`}>
+    <IntentLink href={href} tabIndex={-1} aria-hidden="true" className={`lk-photo block rounded-sm ${badges && !list ? "lk-photo-fade" : ""}`}>
       {unit.cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- a fixed-size WebP from core; next/image would add a second copy
         <img src={unit.cover.src} alt="" width={unit.cover.width} height={unit.cover.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="absolute inset-0 size-full object-cover" />
@@ -74,7 +74,7 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
         </span>
       ) : null}
       {unit.cover?.is_project_image && !list ? <span className="lk-chip absolute end-3.5 bottom-3.5 z-10 text-text-2">{words.projectImage}</span> : null}
-    </Link>
+    </IntentLink>
   );
 
   const meta = (
@@ -99,9 +99,9 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
   const title = (
     <h3 className={list ? "text-[1.0625rem] leading-[1.55] font-medium" : "line-clamp-2 text-[1.0625rem] leading-[1.55] font-medium"}>
       {/* The inline padding lifts the tap area to 26 px without moving the line (H13, 24 px minimum). */}
-      <Link href={href} className="py-[3px] hover:opacity-82">
+      <IntentLink href={href} className="py-[3px] hover:opacity-82">
         {unit.title}
-      </Link>
+      </IntentLink>
     </h3>
   );
   const place = (
@@ -155,10 +155,10 @@ export function UnitCard({ unit, words, list = false, priority = false }: { unit
           </span>
         ) : null}
       </span>
-      <Link href={href} className="inline-flex min-h-control-md shrink-0 items-center gap-3 text-[0.875rem] font-medium whitespace-nowrap text-text-1 hover:opacity-82">
+      <IntentLink href={href} className="inline-flex min-h-control-md shrink-0 items-center gap-3 text-[0.875rem] font-medium whitespace-nowrap text-text-1 hover:opacity-82">
         {words.open}
         <Arrow className="w-4" />
-      </Link>
+      </IntentLink>
     </div>
   );
 

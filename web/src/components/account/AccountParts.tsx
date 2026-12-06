@@ -7,6 +7,7 @@ import type { Account, Budget } from "@/lib/account";
 import { budgetAction, logoutAction, profileAction, resendAction, type FormState } from "@/lib/actions/account";
 import type { AreaTree, Choices, CompoundItem } from "@/lib/core";
 import { useFocusFirstError } from "@/lib/useFocusFirstError";
+import { LinkPending } from "../LinkPending";
 import { Field, Notice, Submit } from "./Form";
 
 const initial: FormState = {};
@@ -43,8 +44,9 @@ export function AccountNav() {
         {items.map((item) => {
           const current = pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`));
           return (
-            <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined} className="lk-tab min-h-11 text-body">
+            <Link key={item.href} href={item.href} aria-current={current ? "page" : undefined} className="lk-tab relative min-h-11 text-body">
               {item.label}
+              <LinkPending />
             </Link>
           );
         })}

@@ -35,6 +35,14 @@ after every deploy.
   PDF caps (16 MB per object stream, 32 MB per file) are sized for this.
 - `max_execution_time` at least `120`.
 - Extensions needed: `gd` with WebP, `fileinfo`, `zlib`, `openssl` (PDF decryption for the check), `mbstring`.
+- **OPcache on** (hPanel's default; check it in the PHP information page). Without it every request compiles the
+  framework again: measured locally on 2026-12-06, an empty request took about 300 ms without OPcache and about
+  30 ms with it, and every core call of the site pays that cost.
+- **After every deploy (and after any change to `.env`): `php artisan optimize`** (caches the configuration, the
+  routes, the events and the Blade views). Without the view cache, the first e-mail after a deploy compiles its
+  templates in the request (a first registration took 7.6 s locally, the next one under 1 s). `php artisan
+  optimize:clear` undoes it. The code reads settings only through `config()` (no `env()` outside `config/`), and the
+  two closure routes cache on this Laravel version.
 
 ## 3. API allow-list in `core/public/.htaccess` (handover 2.4)
 

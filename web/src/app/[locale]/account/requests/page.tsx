@@ -24,9 +24,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/account/
 /** My requests (PLAN 1.2 "my requests", 2.3): the buyer's unit requests and their state. */
 export default async function AccountRequestsPage({ params }: PageProps<"/[locale]/account/requests">) {
   const locale = await pageLocale(params);
-  await requireAccount(locale, "/account/requests");
-  const t = await getTranslations("account.requests");
-  const result = await core<{ data: MyRequest[] }>("GET", "me/requests", locale, { auth: true });
+  // The sign-in check and the page's own read run side by side (speed pass of 2026-12-06): a missing session still
+  // sends the visitor to sign-in, and a signed-in visitor no longer waits for two core calls in a row.
+  const [, t, result] = await Promise.all([
+    requireAccount(locale, "/account/requests"),
+    getTranslations("account.requests"),
+    core<{ data: MyRequest[] }>("GET", "me/requests", locale, { auth: true }),
+  ]);
   const rows = result.ok ? result.data.data : [];
 
   return (
