@@ -107,6 +107,11 @@
     color-scheme: dark;
     touch-action: manipulation;
   }
+  /* Our own show/hide button is the only eye on a password field (2026-12-06): Edge's built-in one is hidden. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
   /* Links in table cells: 24 px tall targets at least (H13, WCAG 2.5.8). */
   td a {
     display: inline-flex;

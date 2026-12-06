@@ -23,7 +23,10 @@ export function PasswordField({
         <Field
             {...shell}
             render={(attrs) => (
-                <div className="relative">
+                // A password reads left to right in both languages (Michael, 2026-12-06): the input and its button
+                // share one left-to-right box, so the input's end padding and the button sit on the same side and the
+                // icon never covers the text.
+                <div dir="ltr" className="relative">
                     <Input
                         {...attrs}
                         type={revealed ? 'text' : 'password'}

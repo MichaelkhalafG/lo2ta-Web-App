@@ -5,3 +5,9 @@
  * Public site styles. Brand values live in ../styles/lokta-theme.css (checked against the design tokens by
  * scripts/check-tokens.mjs). Layout uses logical utilities only; `pnpm lint:rtl` enforces it.
  */
+
+/* Our own show/hide button is the only eye on a password field (2026-12-06): Edge's built-in one is hidden. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}

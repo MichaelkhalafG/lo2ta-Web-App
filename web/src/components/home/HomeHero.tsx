@@ -31,8 +31,9 @@ const ROOF = 50;
 const CODE = "LK-NC-0124";
 
 /**
- * The home hero (REV 5 boards). Wide screens, from 1280 px: one ruled sheet across the page (a rule every floor, the
- * contract floor in gold), faint skyline blocks under the headline at the reading start, and at the reading end the
+ * The home hero (REV 5 boards). Wide screens, from 1280 px: one ruled sheet across the page (a faint rule every floor;
+ * the contract floor's rule is no longer gold, Michael 2026-12-06: it cut across the whole hero), faint skyline blocks
+ * under the headline at the reading start, and at the reading end the
  * Lokta building drawn to scale: its full height is today's price for a similar unit, its body the contract price,
  * and the gold-tinted top floors the buyer's find (today minus the contract). A vertical dimension beside it and the
  * three figures, the verified stamp on its corner, the لقطة tag at the contract floor; under the sheet, the example's
@@ -105,7 +106,7 @@ export function HomeHero({ contract, today, words }: { contract: number; today: 
               key={top}
               aria-hidden="true"
               className="absolute -inset-x-gutter h-px"
-              style={{ top, background: top === contractTop ? "rgb(212 176 106 / 0.5)" : i === 0 ? "rgb(169 180 195 / 0.16)" : "rgb(169 180 195 / 0.075)" }}
+              style={{ top, background: i === 0 ? "rgb(169 180 195 / 0.16)" : "rgb(169 180 195 / 0.075)" }}
             />
           ))}
 

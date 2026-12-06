@@ -1275,6 +1275,13 @@ us in the public site's language (Michael 2026-12-05: Claude Design designed onl
 | Q40 | Note 6 rewrote about 376 approved Arabic strings into MSA (D247) | A. Keep them (built). B. Revert any string from the log | **A, built.** The log lists each before and after so any one can be restored. **Michael 2026-12-05: A, keep them. Closed** |
 | Q41 | Staff passwords require 12 characters but no letter or number; site accounts now require both (D244) | A. Keep the staff rule (built; the length is the stronger guard). B. Add letters and numbers to the staff rule too | A was taken first (safe, reversible). **Michael 2026-12-05: B. Built: StaffPasswords::rule() (12 characters, a letter and a number) on the set-password link and on changing your own password, admin:create checks the same, the dashboard's live checks show all three, tests in StaffTest and ReferenceDataTest. Closed** |
 
+**Part Z (design round of 2026-12-06, Michael's brief: stage A quick fixes, speed and three directions; stage B after his choice):**
+
+| # | Decision | Source | Change |
+|---|---|---|---|
+| D255 | Password fields (site sign-in, register and reset; dashboard sign-in, set-password link and own account): the input and its show/hide button share one left-to-right box, so the input's end padding and the button are on the same side (the right) in both languages and the icon never covers the text; Edge's own reveal and clear buttons are hidden so there is only one eye | Michael 2026-12-06 (A1) | 2 components, 2 style rules |
+| D256 | The home hero's contract-floor rule is no longer gold: it was the one line crossing the whole hero; it is now the same faint rule as the other floors (the find, the tag and the building's top floors keep the gold) | Michael 2026-12-06 (A1) | 1 line |
+
 ---
 
 ## 3. Data model (Q6: option A in 3.1, 3.2 and 3.3; in 3.4 A blocks and B warns; decided 2026-11-17)
