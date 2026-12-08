@@ -231,6 +231,7 @@ html:has([data-preview="d"]) { color-scheme: light; }
    The live base #0A0D12 and its text greys; B's night teal (#0B1F26) for the numbers band; teal the owner who sells,
    lilac the buyer; gold #D4B06A (the live gold, AA on every dark surface) for the money figures and the main action;
    the live paper band (#E6E1D6) for the seller, the page's one light band. Big figures in Alexandria ExtraLight.
+   Round 3: the comparison is with the regular resale market only (no competitor named, no placeholders).
    Pairs checked in lokta-tools-r33/contrast-e.py. */
 body:has([data-preview="e"]) { background: #0A0D12; }
 [data-preview="e"] {
@@ -296,7 +297,15 @@ body:has([data-preview="e"]) { background: #0A0D12; }
 .pe-table th[scope="row"] { width: 30%; }
 .pe-lokta-col { background: #161C25; }
 .pe-table thead .pe-lokta-col { border-start-start-radius: 14px; border-start-end-radius: 14px; box-shadow: inset 0 2px 0 #D4B06A; }
-.pe-tbc { display: inline-flex; align-items: center; min-height: 2rem; padding-inline: 0.75rem; border: 1px dashed #F0A452; border-radius: 6px; color: #F0A452; font-size: 0.8125rem; white-space: nowrap; }
+.pe-fig-cmp { font-size: clamp(2.25rem, 1.6rem + 1.6vw, 3rem); }
+/* Phones: Lokta's half of a comparison card, under a hairline. */
+.pe-row-lokta { border-block-start: 1px solid rgb(174 185 200 / 0.14); }
+/* The card's paid share (round 3): the owner's paid part in the seller's teal over a muted track, 8 px, round ends,
+   outlined in the live line-strong grey (3.3:1 on the card) so the remaining part shows its length;
+   the share is also written above it. Teal, not gold: gold is the card's contract price, so a gold bar would read as
+   part of the price; teal is the owner's side, the share the owner has already paid. */
+.pe-paidtrack { height: 0.5rem; border-radius: 999px; background: #2E3846; box-shadow: inset 0 0 0 1px #5C6B80; overflow: hidden; }
+.pe-paidbar { height: 100%; border-radius: 999px; background: #5FD0D3; }
 
 @media (prefers-reduced-motion: reduce) {
   .pv-btn { transition: none; }

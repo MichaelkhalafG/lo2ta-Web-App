@@ -9,15 +9,16 @@ import { CardPhoto, cardFacts, DRAFT, egp, Num, PreviewNav, PreviewStrip } from 
  * who sells (teal) and 1% for the buyer (lilac), drawn large over B's dusk skyline, where the Lokta tower is the one
  * lit in gold. Straight after it, on a night-teal band the skyline stands on, the seller's reason to sell through
  * Lokta as three large figures from the calculator's engine (600,000 / 1,450,000 / +850,000), each over its bar of
- * what was paid (B). Then Lokta's own figures against the alternatives, with every competitor figure a marked
- * placeholder; the cards; and the live paper seller band. No rate or amount is written here: each comes from the
- * engine with the live settings.
+ * what was paid (B). Then Lokta against the regular resale market (brokers and classified ads), in words on the
+ * market's side and Lokta's own figures on ours (round 3: no competitor is named, no competitor figure is shown);
+ * the cards, each with the owner's paid share as a bar (the original card's line, round 3); and the live paper
+ * seller band. No rate or amount is written here: each comes from the engine with the live settings.
  */
 
 const SELLER = "للمالك";
 const BUYER = "للمشترين";
-/** Where a competitor's figure would go: never estimated; Michael supplies it with its source. */
-const TBC = "يحتاج تأكيد";
+/** The comparison's draft mark: new copy, read by the partner lawyer before anything is published. */
+const LEGAL_DRAFT = "نص مقترح للمعاينة، تراجعه الشريكة المحامية قبل النشر.";
 
 /**
  * B's skyline at dusk, the full width of the hero, standing on the night band below it. Every tower has its window
@@ -108,24 +109,98 @@ function Outcome({ label, amount, value, tone, bar, note, big = false }: { label
   );
 }
 
-/** A competitor's cell: a marked placeholder, never a figure of ours. */
-function Tbc() {
-  return <span className="pe-tbc">{TBC}</span>;
+/**
+ * The owner's paid share inside a card (round 3): the original card's paid-against-remaining line (Phase 5), drawn as a
+ * bar for the dark base. The share is written as text above it ("paid 30% of the contract price"), so the colour is
+ * never the only carrier; the bar itself is decorative.
+ */
+function PaidBar({ share, paid, total }: { share: number; paid: number; total: number | null }) {
+  const at = Math.min(100, Math.max(0, Math.round(share)));
+
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-small">
+        <span>
+          دفع المالك <Num className="pb-seller font-medium">{at}%</Num> من سعر التعاقد
+        </span>
+        {total !== null ? (
+          <span className="pv-muted">
+            <Num>{egp(paid)}</Num> من <Num>{egp(total)}</Num>
+          </span>
+        ) : null}
+      </p>
+      <div className="pe-paidtrack" aria-hidden="true">
+        <div className="pe-paidbar" style={{ width: `${at}%` }} />
+      </div>
+    </div>
+  );
+}
+
+/** One side of a comparison row: the market's words, or Lokta's words and figures. */
+type Side = { text: string; figures?: { value: string; tone: string; label: string }[] };
+
+function LoktaCell({ side }: { side: Side }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {side.figures ? (
+        <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+          {side.figures.map((f) => (
+            <span key={f.label} className="flex flex-col gap-1.5">
+              <span dir="ltr" className={`pe-fig pe-fig-cmp ${f.tone} text-end`}>
+                {f.value}
+              </span>
+              <span className="pv-muted text-small">{f.label}</span>
+            </span>
+          ))}
+        </div>
+      ) : null}
+      <span>{side.text}</span>
+    </div>
+  );
 }
 
 export function DirectionE({ d }: { d: PreviewData }) {
   const { seller, buyer, result: r } = d;
   const buyerNow = EXAMPLE.paid_amount + buyer.fee;
-  const rows = [
-    { label: "عمولة البائع", lokta: <span className="pe-fig pe-fig-sm pb-seller">{d.rates.seller}</span> },
-    { label: "عمولة المشتري", lokta: <span className="pe-fig pe-fig-sm pb-buyer">{d.rates.buyer}</span> },
-    { label: "متى تُدفع العمولة", lokta: <span>عند إتمام التنازل فقط</span> },
+  // Lokta against the regular resale market (round 3). The market's side is words only: no broker rate or amount is
+  // stated. Lokta's figures come from the engine and the business values.
+  const rows: { label: string; market: string; lokta: Side }[] = [
     {
-      label: "ما يبقى للبائع في المثال أعلاه",
-      lokta: <span className="pe-fig pe-fig-sm pv-gold">{egp(seller.transfer.net)}</span>,
+      label: "السعر",
+      market: "السمسار يرفع السعر، وكثيرًا ما يُطلب من المشتري أوفر فوق ما دفعه المالك.",
+      lokta: { text: "تدفع للمالك ما دفعه فعلًا، لا أكثر، ونطابق المبلغ على إيصالات السداد." },
+    },
+    {
+      label: "الأرقام",
+      market: "كلام البائع والسمسار، ولا شيء يثبت ما دُفع وما تبقّى.",
+      lokta: { text: "نراجع العقد والمدفوع والمتبقي على مستندات العقد والسداد الرسمية." },
+    },
+    {
+      label: "الإجراءات",
+      market: "السمسار يعرّفك على البائع، ثم ينتهي دوره.",
+      lokta: { text: "نتابع معك كل خطوة في التنازل، حتى التوقيع والسداد." },
+    },
+    {
+      label: "العمولة",
+      market: "عمولة للسمسار من الطرفين، وقد تتكرر مع كل وسيط في الطريق.",
+      lokta: {
+        figures: [
+          { value: d.rates.seller, tone: "pb-seller", label: "على البائع" },
+          { value: d.rates.buyer, tone: "pb-buyer", label: "على المشتري" },
+        ],
+        text: "ولا تُدفع إلا عند إتمام التنازل.",
+      },
+    },
+    {
+      label: "ما يبقى للبائع",
+      market: "ما يتبقّى بعد السعر الذي يتفق عليه السمسار، وبعد عمولته.",
+      lokta: {
+        figures: [{ value: egp(seller.transfer.net), tone: "pv-gold", label: `في المثال أعلاه، من ${egp(EXAMPLE.paid_amount)} دفعها` }],
+        text: `بعد رسوم التنازل للمطوّر (${egp(seller.transfer.transfer_fee)})، وبلا عمولة من لقطه.`,
+      },
     },
   ];
-  const others = ["aqarexit", "الوسطاء"];
+  const MARKET = "سوق إعادة البيع المعتاد";
 
   return (
     <div data-preview="e" className="pv-dark">
@@ -236,17 +311,15 @@ export function DirectionE({ d }: { d: PreviewData }) {
           </div>
         </section>
 
-        {/* Lokta's own figures against the alternatives. A competitor's figure is never estimated: each cell is a
-            marked placeholder until Michael supplies it with its source. A table on wide screens, one card per row
-            on phones. */}
+        {/* Lokta against the regular resale market (brokers and classified ads): a two-column table on wide screens,
+            one card per row on phones. The market's side is words only; Lokta's figures are as large as the band's. */}
         <section aria-labelledby="pe-compare" className="px-gutter-mobile py-14 md:px-gutter md:py-20">
           <div className="mb-8 flex flex-col gap-1.5">
             <h2 id="pe-compare" className="text-h2-m font-light md:text-h2">
-              لقطه والبدائل، بالأرقام
+              لقطه وسوق إعادة البيع المعتاد
             </h2>
-            <p className="pv-muted text-small">
-              {DRAFT} الخانات المعلّمة «{TBC}» تنتظر رقمًا موثّقًا بمصدره قبل النشر.
-            </p>
+            <p className="pv-muted max-w-[44rem] text-body">السماسرة وإعلانات المبوّبة من جهة، وما نفعله نحن من جهة أخرى.</p>
+            <p className="pv-muted text-small">{LEGAL_DRAFT}</p>
           </div>
           <table className="pe-table hidden md:table">
             <thead>
@@ -254,14 +327,12 @@ export function DirectionE({ d }: { d: PreviewData }) {
                 <th scope="col" className="pv-muted text-small font-normal">
                   <span className="sr-only">البند</span>
                 </th>
+                <th scope="col" className="pv-muted text-h3 font-normal">
+                  {MARKET}
+                </th>
                 <th scope="col" className="pe-lokta-col text-h3 font-medium">
                   لقطه
                 </th>
-                {others.map((o) => (
-                  <th key={o} scope="col" className="pv-muted text-h3 font-normal">
-                    {o}
-                  </th>
-                ))}
               </tr>
             </thead>
             <tbody>
@@ -270,33 +341,29 @@ export function DirectionE({ d }: { d: PreviewData }) {
                   <th scope="row" className="pv-muted text-body font-normal">
                     {row.label}
                   </th>
-                  <td className="pe-lokta-col">{row.lokta}</td>
-                  {others.map((o) => (
-                    <td key={o}>
-                      <Tbc />
-                    </td>
-                  ))}
+                  <td className="pv-muted">{row.market}</td>
+                  <td className="pe-lokta-col">
+                    <LoktaCell side={row.lokta} />
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
           <ul className="flex flex-col gap-3 md:hidden">
             {rows.map((row) => (
-              <li key={row.label} className="pe-row flex flex-col gap-3 p-5">
-                <p className="pv-muted text-small">{row.label}</p>
-                <dl className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-4">
-                    <dt className="font-medium">لقطه</dt>
-                    <dd>{row.lokta}</dd>
+              <li key={row.label} className="pe-row flex flex-col gap-4 p-5">
+                <p className="text-h3">{row.label}</p>
+                <dl className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1">
+                    <dt className="pv-muted text-small">{MARKET}</dt>
+                    <dd className="pv-muted">{row.market}</dd>
                   </div>
-                  {others.map((o) => (
-                    <div key={o} className="flex items-center justify-between gap-4">
-                      <dt className="pv-muted">{o}</dt>
-                      <dd>
-                        <Tbc />
-                      </dd>
-                    </div>
-                  ))}
+                  <div className="pe-row-lokta flex flex-col gap-2 pt-4">
+                    <dt className="text-small font-medium">لقطه</dt>
+                    <dd>
+                      <LoktaCell side={row.lokta} />
+                    </dd>
+                  </div>
                 </dl>
               </li>
             ))}
@@ -342,6 +409,7 @@ export function DirectionE({ d }: { d: PreviewData }) {
                       <span className="pv-muted text-small">{d.words.contractPrice}</span>
                       <Num className="pv-gold text-price-card-m md:text-price-card">{f.contract === null ? "—" : egp(f.contract)}</Num>
                     </div>
+                    <PaidBar share={f.share} paid={f.pay} total={f.contract} />
                     <div className="pv-rule grid grid-cols-2 gap-3 border-t pt-3">
                       <div className="flex flex-col">
                         <span className="pb-buyer text-small font-medium">{d.words.payOwner}</span>
