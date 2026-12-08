@@ -162,6 +162,71 @@ html:has([data-preview]) { scroll-padding-top: 6rem; }
 /* C: the bar's lower edge is a row of paid cells. */
 .pv-nav.pc-navbar { border-block-end: 4px solid transparent; border-image: repeating-linear-gradient(to left, var(--pv-acc3) 0 14px, transparent 14px 18px) 4; }
 
+/* ---------- D · B merged with the live design (Stage B, 2026-12-07) ----------
+   Cream base for reading; one night-teal band per page (the worked example) plus dark panels; teal is the owner who
+   sells, lilac the buyer (B); gold #D4B06A fills the main action and the لقطة tag (live), gold text on cream is
+   #7D5B1D (AA). Radii as the live tokens: 10 controls, 14 photos, 16 panels, 20 large blocks.
+   Pairs checked in lokta-tools-r33/contrast-d.py. */
+body:has([data-preview="d"]) { background: #F9F0E6; }
+html:has([data-preview="d"]) { color-scheme: light; }
+[data-preview="d"] {
+  --pv-paper2: #F1E4D2; --pv-line: #D3C3AB;
+  --pv-night: #0B1F26; --pv-night2: #12303A; --pv-on-night: #EAF2F2; --pv-on-night2: #A3BDC2;
+  --pv-act: #0B6B70; --pv-act-d: #5FD0D3;     /* the owner who sells: teal */
+  --pv-acc3: #5741BF; --pv-acc3-d: #C2B4FF;   /* the buyer: lilac */
+  --pv-gold-d: #E9C57E; --pv-goldfill: #D4B06A;
+  --radius-pv: 10px;
+}
+/* Focus: ink on light surfaces, the night's light text on dark ones (neutral, so it never reads as a side). */
+[data-preview="d"], [data-preview="d"] :is(.pv-light, .pv-light2) { --s-focus: var(--pv-ink); }
+[data-preview="d"] :is(.pv-dark, .pv-dark2) { --s-focus: var(--pv-on-night); }
+[data-preview="d"] :is(a, button, summary):focus-visible { outline-color: var(--s-focus); }
+
+.pv-nav.pd-navbar { background: rgb(249 240 230 / 0.92); backdrop-filter: blur(10px); border-block-end: 1px solid var(--pv-line); }
+.pd-btn-gold { background: var(--pv-goldfill); color: var(--pv-ink); }
+.pd-btn-gold:hover { background: color-mix(in srgb, var(--pv-goldfill) 84%, white); }
+.pd-btn-seller { color: var(--s-act); box-shadow: inset 0 0 0 1.5px currentColor; }
+.pd-btn-seller:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.pd-btn-seller-fill { background: var(--pv-act); color: var(--pv-cream); }
+.pd-btn-seller-fill:hover { background: color-mix(in srgb, var(--pv-act) 88%, black); }
+.pd-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; box-shadow: inset 0 -1.5px 0 currentColor; }
+.pd-link:hover { box-shadow: inset 0 -2.5px 0 currentColor; }
+.pd-panel { border-radius: 16px; }
+.pd-panel-sm { border-radius: 10px; }
+.pd-card { border-radius: 16px; overflow: hidden; }
+.pd-photo { border-radius: 14px; background: var(--pv-line); }
+.pd-verified { display: inline-flex; align-items: center; min-height: 1.75rem; padding-inline: 0.75rem; border-radius: 6px; background: var(--pv-ink); color: var(--pv-cream); font-size: 0.8125rem; }
+[data-preview="d"] .pv-chip[data-active] { background: var(--pv-acc3); border-color: var(--pv-acc3); color: var(--pv-cream); }
+.pd-stamp {
+  position: relative; display: grid; place-items: center; width: 7.25rem; height: 7.25rem; border-radius: 999px;
+  border: 2px solid currentColor; color: var(--pv-ink); background: var(--pv-cream);
+}
+/* The hero sheet: faint floor rules, B's towers as quiet neighbours, the Lokta building in ink with gold find floors. */
+.pd-rule-top { background: rgb(81 73 61 / 0.24); }
+.pd-rule { background: rgb(81 73 61 / 0.12); }
+.pd-tower { fill: rgb(20 18 14 / 0.035); }
+.pd-tower-top { stroke: rgb(20 18 14 / 0.22); stroke-dasharray: 4 4; }
+.pd-tower-window { fill: rgb(20 18 14 / 0.06); }
+.pd-b-roof { stroke: rgb(20 18 14 / 0.45); }
+.pd-b-find { fill: rgb(212 176 106 / 0.24); }
+.pd-b-find-edge { stroke: #A8833B; stroke-width: 1.2; }
+.pd-b-body { fill: rgb(255 255 255 / 0.45); }
+.pd-b-body-edge { stroke: var(--pv-ink); stroke-width: 1.4; }
+.pd-b-find-floor { stroke: rgb(168 131 59 / 0.55); }
+.pd-b-floor { stroke: rgb(20 18 14 / 0.28); }
+.pd-b-find-window { stroke: #A8833B; }
+.pd-b-window { stroke: rgb(20 18 14 / 0.4); }
+.pd-dim { background: var(--pv-ink2); }
+.pd-dim-body { background: var(--pv-ink); }
+.pd-dim-find { background: #A8833B; }
+.pd-facade { border: 1.4px solid var(--pv-ink); background: rgb(255 255 255 / 0.4); }
+.pd-facade-find { background: rgb(212 176 106 / 0.24); border-inline-start: 1px solid #A8833B; }
+.pd-f-window { border-color: rgb(20 18 14 / 0.4); }
+.pd-f-find-window { border-color: #A8833B; }
+/* The example's bars on the night band: what was paid, what cancelling refunds (dimmer), what selling leaves (teal). */
+.pd-bar-paid { color: var(--pv-on-night2); }
+.pd-bar-cancel { color: rgb(163 189 194 / 0.5); }
+
 @media (prefers-reduced-motion: reduce) {
   .pv-btn { transition: none; }
 }

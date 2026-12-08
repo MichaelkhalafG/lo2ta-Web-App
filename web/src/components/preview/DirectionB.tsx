@@ -96,8 +96,9 @@ export function DirectionB({ d }: { d: PreviewData }) {
                 <Link prefetch={false} href="/opportunities" className="pv-btn pb-btn-buyer">
                   {d.hero.primary}
                 </Link>
+                {/* The approved home.hero.cta_secondary, exactly (Michael 2026-12-07); the sticky bar keeps the menu's label. */}
                 <Link prefetch={false} href="/sell" className="pv-btn pv-btn-primary">
-                  {d.nav.sell}
+                  {d.hero.secondary}
                 </Link>
               </div>
               <p className="flex flex-wrap gap-5">

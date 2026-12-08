@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { DirectionA } from "@/components/preview/DirectionA";
 import { DirectionB } from "@/components/preview/DirectionB";
 import { DirectionC } from "@/components/preview/DirectionC";
+import { DirectionD } from "@/components/preview/DirectionD";
 import "@/components/preview/preview.css";
 import { previewData } from "@/lib/preview";
 
@@ -11,9 +12,10 @@ import { previewData } from "@/lib/preview";
  * The design round's three direction previews (A3, 2026-12-06): /preview/a, /b and /c, in Arabic only. Never indexed
  * (noindex, nofollow, whatever the site's setting), linked from nowhere and absent from the sitemaps, which list
  * their pages explicitly. Static, refreshed hourly (the worked example is one cached call to the calculator).
+ * Stage B (2026-12-07): /preview/d, preview B merged with the live design, for Michael's approval before any rollout.
  */
 
-const DIRECTIONS = ["a", "b", "c"] as const;
+const DIRECTIONS = ["a", "b", "c", "d"] as const;
 type Direction = (typeof DIRECTIONS)[number];
 
 export const revalidate = 3600;
@@ -42,7 +44,7 @@ export default async function PreviewPage({ params }: PageProps<"/[locale]/previ
   }
   setRequestLocale("ar");
   const d = await previewData("ar");
-  const View = { a: DirectionA, b: DirectionB, c: DirectionC }[direction as Direction];
+  const View = { a: DirectionA, b: DirectionB, c: DirectionC, d: DirectionD }[direction as Direction];
 
   return <View d={d} />;
 }

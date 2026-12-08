@@ -49,10 +49,14 @@ const IDEAS = {
   a: { name: "الورقة والحبر", line: "الصفحة كأوراق الصفقة نفسها: ورق بلون كريم الشعار، وحبر أزرق للتوقيع والأفعال، وختم أخضر للتوثيق، والأرقام مكتوبة كما في العقد. بخلاف aqarexit لا تعتمد على شعارات وصور، بل تعرض المستند نفسه." },
   b: { name: "المدينة عند المساء", line: "المدن الجديدة عند الغروب: أقسام بلون الليل وشرائط بضوء النهار، والفيروزي للبائع والليلكي للمشتري، فيعرف كل طرف أرقامه من لونها. بخلاف aqarexit لكل طرف لون، بدل صفحة واحدة تخاطب الجميع." },
   c: { name: "جدول السداد", line: "كل وحدة جدول أقساط يُقرأ بالعين: ما دُفع بالنعناعي وما تبقّى فارغًا، خانةً خانة، والرمّاني للأفعال. بخلاف aqarexit الهوية رسم الأرقام نفسه، لا الصور ولا الشارات." },
+  d: { name: "B مع التصميم الحالي", line: "أرضية كريمية للقراءة، وقسم واحد بلون الليل للمثال بالأرقام. الفيروزي للمالك والليلكي للمشتري، والذهبي للأرقام الحاسمة والزر الرئيسي. في الأعلى اللوحة المسطّرة الحالية ومبنى لقطه بمقياس السعر، وحوله أبراج المساء بنوافذها." },
 } as const;
 
-/** The strip above each preview: which direction this is, its idea, and links to the other two. */
-export function PreviewStrip({ direction }: { direction: "a" | "b" | "c" }) {
+/** Which previews a strip links to: A and C keep their three links; from 2026-12-07 B and D link to each other. */
+const STRIP_LINKS = { a: ["a", "b", "c"], b: ["b", "d"], c: ["a", "b", "c"], d: ["b", "d"] } as const;
+
+/** The strip above each preview: which direction this is, its idea, and links to the others. */
+export function PreviewStrip({ direction }: { direction: "a" | "b" | "c" | "d" }) {
   const idea = IDEAS[direction];
 
   return (
@@ -65,7 +69,7 @@ export function PreviewStrip({ direction }: { direction: "a" | "b" | "c" }) {
           {idea.line}
         </p>
         <nav aria-label="اتجاهات المعاينة" className="flex gap-1">
-          {(["a", "b", "c"] as const).map((x) => (
+          {STRIP_LINKS[direction].map((x) => (
             <Link prefetch={false}
               key={x}
               href={`/preview/${x}`}
@@ -85,7 +89,20 @@ export function PreviewStrip({ direction }: { direction: "a" | "b" | "c" }) {
  * The sticky bar: the logo, the main links, sign in and the sell action; on phones the links fold into a menu
  * (details/summary, so it works before and without JavaScript).
  */
-export function PreviewNav({ d, surface, logo, className = "" }: { d: PreviewData; surface: string; logo: "light" | "dark"; className?: string }) {
+export function PreviewNav({
+  d,
+  surface,
+  logo,
+  className = "",
+  sellClass = "pv-btn pv-btn-primary",
+}: {
+  d: PreviewData;
+  surface: string;
+  logo: "light" | "dark";
+  className?: string;
+  /** The sell action's look (D: the seller's teal, outlined). */
+  sellClass?: string;
+}) {
   const links = [
     { href: "/opportunities", label: d.nav.opportunities, current: true },
     { href: "/compounds", label: d.nav.compounds },
@@ -113,7 +130,7 @@ export function PreviewNav({ d, surface, logo, className = "" }: { d: PreviewDat
           <Link prefetch={false} href="/login" className="pv-navlink hidden sm:inline-flex">
             {d.nav.login}
           </Link>
-          <Link prefetch={false} href="/sell" className="pv-btn pv-btn-primary">
+          <Link prefetch={false} href="/sell" className={sellClass}>
             {d.nav.sell}
           </Link>
           <details className="relative lg:hidden">

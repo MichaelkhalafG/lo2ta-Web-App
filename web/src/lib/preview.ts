@@ -9,7 +9,8 @@ import { unitList } from "./listingServer";
 import { percent, type BuyerResult, type SellerResult } from "./tools";
 
 /*
- * The design round's preview pages (A3, 2026-12-06; /preview/a, /b, /c, Arabic only, noindex, out of the sitemap).
+ * The design round's preview pages (A3, 2026-12-06; /preview/a, /b, /c, and D, the merge of B with the live design,
+ * 2026-12-07; Arabic only, noindex, out of the sitemap).
  * Everything they show is real: approved texts, the live unit count and cards, and a worked example computed by the
  * exit calculator's engine in core (the public calculator's own endpoints) from the current settings, so no rate is
  * written into a page. The example's inputs are illustrative and the page says so.
@@ -17,6 +18,9 @@ import { percent, type BuyerResult, type SellerResult } from "./tools";
 
 /** The worked example's inputs: a unit of EGP 6,000,000, of which 1,500,000 paid over 3 years, nothing overdue. */
 export const EXAMPLE = { total_price: 6_000_000, paid_amount: 1_500_000, years_paid: 3, overdue_amount: 0 };
+
+/** Preview D's hero sheet: the live home's illustrative figures (app/[locale]/page.tsx, EXAMPLE), labelled as an example. */
+export const HERO_SHEET = { contract: 4_848_000, today: 6_900_000, code: "LK-NC-0124" };
 
 /** One POST to the calculator, cached for an hour (the inputs are fixed, so it is one call an hour at most). */
 async function calc<T>(path: string, body: Record<string, number>, locale: Locale): Promise<T> {
@@ -46,7 +50,22 @@ export type PreviewData = {
   units: UnitCard[];
   meta: ListMeta;
   words: CardWords;
-  hero: { title: [string, string, string]; lead: string; primary: string; exampleNote: string; contract: string };
+  hero: {
+    title: [string, string, string];
+    lead: string;
+    primary: string;
+    /** home.hero.cta_secondary, exactly as approved (Michael 2026-12-07: never reworded, previews included). */
+    secondary: string;
+    exampleNote: string;
+    contract: string;
+    find: string;
+    today: string;
+    stamp: string;
+    sheet: string;
+    currency: string;
+  };
+  /** The home's seller band, approved texts as they are (home.seller.body included, never reworded). */
+  sellerBand: { kicker: string; title: string; body: string; cta: string; note: string; steps: { title: string; text: string }[] };
   nav: { opportunities: string; compounds: string; calculator: string; buyers: string; sell: string; login: string; home: string; skip: string; menu: string };
   opportunities: { title: string; intro: string; count: string; types: { code: string; label: string }[] };
   fees: string;
@@ -57,7 +76,7 @@ export type PreviewData = {
 };
 
 export async function previewData(locale: Locale): Promise<PreviewData> {
-  const [seller, buyer, list, words, home, faq, opp, t, tv, tb, nav, page] = await Promise.all([
+  const [seller, buyer, list, words, home, faq, opp, t, tv, tb, nav, page, common, unit] = await Promise.all([
     calc<SellerResult>("calculator/seller", EXAMPLE, locale),
     // The buyer's fee on the same contract price (the buyer tab; its "price today" input is not used here).
     calc<BuyerResult>("calculator/buyer", { contract_price: EXAMPLE.total_price, price_today: EXAMPLE.total_price }, locale),
@@ -71,6 +90,8 @@ export async function previewData(locale: Locale): Promise<PreviewData> {
     getTranslations({ locale, namespace: "tools.buyer.result" }),
     getTranslations({ locale, namespace: "nav" }),
     getTranslations({ locale, namespace: "listing.page" }),
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "listing.unit" }),
   ]);
   const s = seller.settings;
   const bp = (k: string) => (typeof s[k] === "number" ? (s[k] as number) : 0);
@@ -98,8 +119,22 @@ export async function previewData(locale: Locale): Promise<PreviewData> {
       title: [text(home, "home.hero.title_1"), text(home, "home.hero.title_2"), text(home, "home.hero.title_3")],
       lead: text(home, "home.hero.lead"),
       primary: text(home, "home.hero.cta_primary"),
+      secondary: text(home, "home.hero.cta_secondary"),
       exampleNote: text(home, "home.hero.example_note"),
       contract: text(home, "home.hero.contract_label"),
+      find: text(home, "home.hero.find_label"),
+      today: text(home, "home.hero.today_label"),
+      stamp: text(home, "home.trust.stamp"),
+      sheet: unit("code"),
+      currency: common("currency"),
+    },
+    sellerBand: {
+      kicker: text(home, "home.seller.kicker"),
+      title: text(home, "home.seller.title"),
+      body: text(home, "home.seller.body"),
+      cta: text(home, "home.seller.cta"),
+      note: text(home, "home.seller.note"),
+      steps: [1, 2, 3, 4, 5, 6].map((n) => ({ title: text(home, `home.seller.step${n}`), text: text(home, `home.seller.step${n}_text`) })),
     },
     nav: {
       opportunities: nav("opportunities"),
