@@ -50,13 +50,14 @@ const IDEAS = {
   b: { name: "المدينة عند المساء", line: "المدن الجديدة عند الغروب: أقسام بلون الليل وشرائط بضوء النهار، والفيروزي للبائع والليلكي للمشتري، فيعرف كل طرف أرقامه من لونها. بخلاف aqarexit لكل طرف لون، بدل صفحة واحدة تخاطب الجميع." },
   c: { name: "جدول السداد", line: "كل وحدة جدول أقساط يُقرأ بالعين: ما دُفع بالنعناعي وما تبقّى فارغًا، خانةً خانة، والرمّاني للأفعال. بخلاف aqarexit الهوية رسم الأرقام نفسه، لا الصور ولا الشارات." },
   d: { name: "B مع التصميم الحالي", line: "أرضية كريمية للقراءة، وقسم واحد بلون الليل للمثال بالأرقام. الفيروزي للمالك والليلكي للمشتري، والذهبي للأرقام الحاسمة والزر الرئيسي. في الأعلى اللوحة المسطّرة الحالية ومبنى لقطه بمقياس السعر، وحوله أبراج المساء بنوافذها." },
+  e: { name: "الأرقام أولًا، على الأرضية الداكنة", line: "أرضية الموقع الحالية الداكنة مع ألوان B: الفيروزي للمالك والليلكي للمشتري وشريط بلون الليل. العمولتان والمثال بالأرقام في أعلى الصفحة وبحجم كبير، وأبراج المساء في الخلفية ومبنى لقطه مضاء بالذهبي." },
 } as const;
 
-/** Which previews a strip links to: A and C keep their three links; from 2026-12-07 B and D link to each other. */
-const STRIP_LINKS = { a: ["a", "b", "c"], b: ["b", "d"], c: ["a", "b", "c"], d: ["b", "d"] } as const;
+/** Which previews a strip links to: A and C keep their three links; from 2026-12-07 B and D link to each other, E to both. */
+const STRIP_LINKS = { a: ["a", "b", "c"], b: ["b", "d"], c: ["a", "b", "c"], d: ["b", "d"], e: ["b", "d", "e"] } as const;
 
 /** The strip above each preview: which direction this is, its idea, and links to the others. */
-export function PreviewStrip({ direction }: { direction: "a" | "b" | "c" | "d" }) {
+export function PreviewStrip({ direction }: { direction: "a" | "b" | "c" | "d" | "e" }) {
   const idea = IDEAS[direction];
 
   return (

@@ -9,8 +9,8 @@ import { unitList } from "./listingServer";
 import { percent, type BuyerResult, type SellerResult } from "./tools";
 
 /*
- * The design round's preview pages (A3, 2026-12-06; /preview/a, /b, /c, and D, the merge of B with the live design,
- * 2026-12-07; Arabic only, noindex, out of the sitemap).
+ * The design round's preview pages (A3, 2026-12-06; /preview/a, /b, /c; D, the merge of B with the live design, and E,
+ * the same merge on the live dark base with the numbers first, 2026-12-07; Arabic only, noindex, out of the sitemap).
  * Everything they show is real: approved texts, the live unit count and cards, and a worked example computed by the
  * exit calculator's engine in core (the public calculator's own endpoints) from the current settings, so no rate is
  * written into a page. The example's inputs are illustrative and the page says so.
@@ -71,6 +71,8 @@ export type PreviewData = {
   fees: string;
   /** "عمولة لقطه (1%)", from the buyer tab's words and the engine's rate. */
   buyerFeeLabel: string;
+  /** Lokta's own rates, from the engine: the seller's (its lokta_fee on the example, 0) and the buyer's (fee_bp). */
+  rates: { seller: string; buyer: string };
   result: Record<"cancelTitle" | "sellTitle" | "paid" | "deduction" | "basisTotal" | "refund" | "refundLump" | "receive" | "transferFee" | "transferFeeNote" | "loktaFee" | "net" | "difference", string>;
   labels: Record<"cancellation" | "refund" | "late_fee" | "transfer_fee", string>;
 };
@@ -155,6 +157,7 @@ export async function previewData(locale: Locale): Promise<PreviewData> {
     },
     fees: text(faq, "faq.a1"),
     buyerFeeLabel: tb("fee", { rate: percent(buyer.fee_bp) }),
+    rates: { seller: percent(Math.round((seller.transfer.lokta_fee * 10_000) / EXAMPLE.total_price)), buyer: percent(buyer.fee_bp) },
     result: {
       cancelTitle: t("cancelTitle"),
       sellTitle: t("sellTitle"),
